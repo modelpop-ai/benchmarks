@@ -2,23 +2,23 @@
   "schemaVersion": 1,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-08T05:54:42.877Z",
+  "syncedAtIso": "2026-12-08T08:24:03.873Z",
   "marketComparisons": [
     {
       "model": "seedance-2.5 / seedance-2.5-cn",
       "category": "Video",
-      "modelpopRate": "480p ~$0.081/s · 720p ~$0.181/s (-cn: $0.069 / $0.156/s, unlocks 4K)",
-      "competitorRange": "Official & major resellers $0.11–$0.63/s (Kie.ai ~$0.085/s, ArgoLink ~$0.087/s)",
+      "modelpopRate": "Token-settled: $8.4/1M Std (~$0.081/s 480p · ~$0.181/s 720p) · $7.2/1M -cn (~$0.069 / ~$0.156/s, unlocks 4K)",
+      "competitorRange": "Official $0.11–$0.63/s · Protoface $0.184/s (720p) · Kie.ai ~$0.085/s (480p)",
       "tenUsdYield": "~11–12 clips (5s 720p)",
-      "failurePolicy": "$0 automatic refund"
+      "failurePolicy": "$0 automatic release (no cancel trap)"
     },
     {
       "model": "wan3.0-video / wan3.0-video-prime",
       "category": "Video",
       "modelpopRate": "480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)",
-      "competitorRange": "Official $0.07–$0.14/s · OpenArt $0.70/5s · HeyGen $0.82/5s",
+      "competitorRange": "Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s",
       "tenUsdYield": "~34 clips (5s 720P)",
-      "failurePolicy": "$0 automatic refund"
+      "failurePolicy": "$0 automatic release"
     },
     {
       "model": "MiniMax-H3 / MiniMax-H3-Max",

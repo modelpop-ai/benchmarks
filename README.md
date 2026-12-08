@@ -11,22 +11,31 @@ Open-source, zero-dependency benchmark CLI and automatically synced pricing data
 
 | Model | Category | ModelPop Live Price | Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
-| `seedance-2.5 / seedance-2.5-cn` | Video | **480p ~$0.081/s · 720p ~$0.181/s (-cn: $0.069 / $0.156/s, unlocks 4K)** | Official & major resellers $0.11–$0.63/s (Kie.ai ~$0.085/s, ArgoLink ~$0.087/s) | ~11–12 clips (5s 720p) |
-| `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)** | Official $0.07–$0.14/s · OpenArt $0.70/5s · HeyGen $0.82/5s | ~34 clips (5s 720P) |
+| `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.081/s 480p · ~$0.181/s 720p) · $7.2/1M -cn (~$0.069 / ~$0.156/s, unlocks 4K)** | Official $0.11–$0.63/s · Protoface $0.184/s (720p) · Kie.ai ~$0.085/s (480p) | ~11–12 clips (5s 720p) |
+| `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)** | Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s | ~34 clips (5s 720P) |
 | `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s** | Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s | ~30 clips (5s 768P) |
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s · OpenArt $1.40/5s | ~40 clips (5s 720p) |
 | `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans) | 222 grids (888 imgs) |
 | `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20 | ~1,111 images (Flare) |
 | `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img | ~416–555 images (1K) |
 
-## Reproduce Latency & TTFT From Your Own Machine
+## Reproduce Video Delivery, Image Latency, Chat TTFT & $0 Billing Locally
 
 ```bash
 git clone https://github.com/modelpop-ai/benchmarks.git
 cd benchmarks
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs \
-  --models gpt-6.1-terra,gemini-4-argon,deepseek-v4.1-flash,claude-sonnet-5 \
-  --runs 3
+
+# Async video submission, completion rate, P50/P95 render latency & file reachability
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
+
+# Image generation speed & output verification
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
+
+# Streaming LLM TTFT & end-to-end latency
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
+
+# Deterministic fail-closed $0 billing verification
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 ```
 
 Share your independent results openly in [GitHub Discussions](https://github.com/modelpop-ai/modelpop-examples/discussions).

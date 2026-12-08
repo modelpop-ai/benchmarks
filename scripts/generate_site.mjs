@@ -61,18 +61,18 @@ const MARKET_COST_COMPARISONS = [
   {
     model: 'seedance-2.5 / seedance-2.5-cn',
     category: 'Video',
-    modelpopRate: '480p ~$0.081/s · 720p ~$0.181/s (-cn: $0.069 / $0.156/s, unlocks 4K)',
-    competitorRange: 'Official & major resellers $0.11–$0.63/s (Kie.ai ~$0.085/s, ArgoLink ~$0.087/s)',
+    modelpopRate: 'Token-settled: $8.4/1M Std (~$0.081/s 480p · ~$0.181/s 720p) · $7.2/1M -cn (~$0.069 / ~$0.156/s, unlocks 4K)',
+    competitorRange: 'Official $0.11–$0.63/s · Protoface $0.184/s (720p) · Kie.ai ~$0.085/s (480p)',
     tenUsdYield: '~11–12 clips (5s 720p)',
-    failurePolicy: '$0 automatic refund',
+    failurePolicy: '$0 automatic release (no cancel trap)',
   },
   {
     model: 'wan3.0-video / wan3.0-video-prime',
     category: 'Video',
     modelpopRate: '480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)',
-    competitorRange: 'Official $0.07–$0.14/s · OpenArt $0.70/5s · HeyGen $0.82/5s',
+    competitorRange: 'Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s',
     tenUsdYield: '~34 clips (5s 720P)',
-    failurePolicy: '$0 automatic refund',
+    failurePolicy: '$0 automatic release',
   },
   {
     model: 'MiniMax-H3 / MiniMax-H3-Max',
@@ -261,12 +261,23 @@ function renderHtml(dataset) {
       </table>
     </div>
 
-    <h2>3. Reproduce Independently (Zero-Dependency Node.js CLI)</h2>
+    <h2>3. Reproduce Independently (Video, Image, Chat &amp; $0 Refund Verification CLI)</h2>
     <div class="card">
-      <p style="margin-top:0;color:var(--muted)">Verify TTFT, streaming throughput, and HTTP success rate from your own server. Need a $2 evaluation key first? Request one publicly in <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">GitHub Discussions #2</a>.</p>
+      <p style="margin-top:0;color:var(--muted)">Verify async video completion rate, P50/P95 render times, downloadable output files, streaming LLM TTFT, and fail-closed $0 billing directly from your own machine. Need a $2 evaluation key first? Request one publicly in <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">GitHub Discussions #2</a>.</p>
       <pre>git clone https://github.com/modelpop-ai/benchmarks.git
 cd benchmarks
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --models gpt-6.1-terra,gemini-4-argon,deepseek-v4.1-flash,claude-sonnet-5 --runs 3</pre>
+
+# 1. Async video delivery &amp; P95 render-time benchmark (Seedance 2.5, Wan 3.0, MiniMax H3, Grok 1.5)
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
+
+# 2. Image generation latency benchmark (GPT Image 2.6, NanoBanana Pro, Seedream 5.5)
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
+
+# 3. Streaming chat TTFT benchmark
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
+
+# 4. Deterministic $0 fail-closed rejection &amp; zero-billing audit
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund</pre>
     </div>
 
     <h2>4. Full Live Catalog Snapshot (Synced from <code>modelpop.dev/llms.txt</code>)</h2>
@@ -307,14 +318,23 @@ Open-source, zero-dependency benchmark CLI and automatically synced pricing data
 | :--- | :---: | :--- | :--- | :---: |
 ${rows}
 
-## Reproduce Latency & TTFT From Your Own Machine
+## Reproduce Video Delivery, Image Latency, Chat TTFT & $0 Billing Locally
 
 \`\`\`bash
 git clone https://github.com/modelpop-ai/benchmarks.git
 cd benchmarks
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs \\
-  --models gpt-6.1-terra,gemini-4-argon,deepseek-v4.1-flash,claude-sonnet-5 \\
-  --runs 3
+
+# Async video submission, completion rate, P50/P95 render latency & file reachability
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
+
+# Image generation speed & output verification
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
+
+# Streaming LLM TTFT & end-to-end latency
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
+
+# Deterministic fail-closed $0 billing verification
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 \`\`\`
 
 Share your independent results openly in [GitHub Discussions](https://github.com/modelpop-ai/modelpop-examples/discussions).
