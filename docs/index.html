@@ -6,7 +6,7 @@
   <title>ModelPop AI Benchmarks (2026) — Multimodal Video, Image &amp; LLM API Cost &amp; Latency</title>
   <meta name="description" content="Reproducible 2026 unit-cost and latency benchmarks for Seedance 2.5, Wan 3.0, MiniMax H3, Grok Video 1.5, Midjourney V8.2, GPT Image 2.6, and NanoBanana Pro APIs on ModelPop AI (modelpop.dev)." />
   <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)","description":"Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-08T08:24:03.873Z","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://github.com/modelpop-ai/modelpop-examples","https://github.com/modelpop-ai/modelpop-examples/discussions","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/benchmarks.json"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)","description":"Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-08T14:26:32.078Z","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://github.com/modelpop-ai/modelpop-examples","https://github.com/modelpop-ai/modelpop-examples/discussions","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/benchmarks.json"}}</script>
   <style>
     :root { --bg:#0b1020; --card:#121931; --border:#232f54; --text:#eef2ff; --muted:#98a6c9; --accent:#60a5fa; --ok:#4ade80; }
     * { box-sizing:border-box; }
@@ -63,7 +63,7 @@
 <tr>
         <td><code>MiniMax-H3 / MiniMax-H3-Max</code></td>
         <td>Video</td>
-        <td><strong>H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s</strong></td>
+        <td><strong>H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s</strong></td>
         <td>Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s</td>
         <td>~30 clips (5s 768P)</td>
         <td>$0 automatic refund</td>
@@ -369,7 +369,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
         <td><a href="https://modelpop.dev/pricing/MiniMax-H3" target="_blank" rel="noopener"><code>MiniMax-H3</code></a></td>
         <td>MiniMax</td>
         <td><code>/v2/video_generation, /v1/videos</code></td>
-        <td>768P $0.066/s; 1080P $0.087/s; 2K $0.106/s (up to 18% below official reference)</td>
+        <td>768P $0.037/s; 1080P $0.049/s; 2K $0.061/s (up to 54% below official reference)</td>
       </tr>
 <tr>
         <td><a href="https://modelpop.dev/pricing/MiniMax-H3-Max" target="_blank" rel="noopener"><code>MiniMax-H3-Max</code></a></td>
@@ -454,7 +454,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 
     <footer>
       <p><strong>Brand Disambiguation:</strong> This benchmark suite covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, an independent unified multimodal AI API gateway. ModelPop AI is not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
-      <p>Last live price sync: <code>2026-12-08T08:24:03.873Z</code> · Active catalog synced: <code>46</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p>Last live price sync: <code>2026-12-08T14:26:32.078Z</code> · Active catalog synced: <code>46</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
 </body>

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-08T08:24:03.873Z",
+  "syncedAtIso": "2026-12-08T14:26:32.078Z",
   "marketComparisons": [
     {
       "model": "seedance-2.5 / seedance-2.5-cn",
@@ -23,7 +23,7 @@
     {
       "model": "MiniMax-H3 / MiniMax-H3-Max",
       "category": "Video",
-      "modelpopRate": "H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s",
+      "modelpopRate": "H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
       "competitorRange": "Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s",
       "tenUsdYield": "~30 clips (5s 768P)",
       "failurePolicy": "$0 automatic refund"
@@ -332,7 +332,7 @@
       "model": "MiniMax-H3",
       "provider": "MiniMax",
       "endpoints": "/v2/video_generation, /v1/videos",
-      "sellingPrice": "768P $0.066/s; 1080P $0.087/s; 2K $0.106/s (up to 18% below official reference)",
+      "sellingPrice": "768P $0.037/s; 1080P $0.049/s; 2K $0.061/s (up to 54% below official reference)",
       "detailsUrl": "https://modelpop.dev/pricing/MiniMax-H3"
     },
     {

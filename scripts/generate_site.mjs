@@ -77,7 +77,7 @@ const MARKET_COST_COMPARISONS = [
   {
     model: 'MiniMax-H3 / MiniMax-H3-Max',
     category: 'Video',
-    modelpopRate: 'H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s',
+    modelpopRate: 'H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s',
     competitorRange: 'Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s',
     tenUsdYield: '~30 clips (5s 768P)',
     failurePolicy: '$0 automatic refund',
