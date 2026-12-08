@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "service": "ModelPop AI",
+  "site": "https://modelpop.dev",
+  "syncedAtIso": "2026-12-08T05:54:42.877Z",
+  "marketComparisons": [
+    {
+      "model": "seedance-2.5 / seedance-2.5-cn",
+      "category": "Video",
+      "modelpopRate": "480p ~$0.081/s · 720p ~$0.181/s (-cn: $0.069 / $0.156/s, unlocks 4K)",
+      "competitorRange": "Official & major resellers $0.11–$0.63/s (Kie.ai ~$0.085/s, ArgoLink ~$0.087/s)",
+      "tenUsdYield": "~11–12 clips (5s 720p)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
+      "model": "wan3.0-video / wan3.0-video-prime",
+      "category": "Video",
+      "modelpopRate": "480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)",
+      "competitorRange": "Official $0.07–$0.14/s · OpenArt $0.70/5s · HeyGen $0.82/5s",
+      "tenUsdYield": "~34 clips (5s 720P)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
+      "model": "MiniMax-H3 / MiniMax-H3-Max",
+      "category": "Video",
+      "modelpopRate": "H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s",
+      "competitorRange": "Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s",
+      "tenUsdYield": "~30 clips (5s 768P)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
+      "model": "grok-imagine-video-1.5",
+      "category": "Video",
+      "modelpopRate": "480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s",
+      "competitorRange": "Official $0.14/s · OpenArt $1.40/5s",
+      "tenUsdYield": "~40 clips (5s 720p)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
+      "model": "midjourney-imagine / v8.2 / v7",
+      "category": "Image",
+      "modelpopRate": "Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)",
+      "competitorRange": "Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans)",
+      "tenUsdYield": "222 grids (888 imgs)",
+      "failurePolicy": "$0 automatic refund (No Discord)"
+    },
+    {
+      "model": "gpt-image-2.6-flare / sunburst",
+      "category": "Image",
+      "modelpopRate": "Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016",
+      "competitorRange": "Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20",
+      "tenUsdYield": "~1,111 images (Flare)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
+      "model": "nano-banana-pro / nano-banana-2.1",
+      "category": "Image",
+      "modelpopRate": "Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img",
+      "competitorRange": "Official & web suites $0.14–$0.245/img",
+      "tenUsdYield": "~416–555 images (1K)",
+      "failurePolicy": "$0 automatic refund"
+    }
+  ],
+  "speedBenchmarks": [
+    {
+      "model": "gpt-6.1-terra",
+      "modality": "Text / Chat",
+      "measuredLatency": "2.84 s",
+      "previousBaseline": "10.75 s",
+      "speedup": "3.8x faster",
+      "notes": "Dedicated high-speed primary routing with automatic multi-tier failover"
+    },
+    {
+      "model": "gemini-4-argon / gemini-4-neon",
+      "modality": "Text / Reasoning",
+      "measuredLatency": "1.89 – 4.51 s",
+      "previousBaseline": "8.0 – 17.0 s",
+      "speedup": "2.0x – 8.9x faster",
+      "notes": "Direct low-latency upstream primary with 5-layer RetryTimes=4 failover"
+    },
+    {
+      "model": "Seedream5.5 (2K)",
+      "modality": "Image Generation",
+      "measuredLatency": "9.3 s",
+      "previousBaseline": "45.6 s",
+      "speedup": "4.9x faster",
+      "notes": "Native 2K synchronous generation ($0.029/img)"
+    },
+    {
+      "model": "nano-banana-2.1",
+      "modality": "Image Generation",
+      "measuredLatency": "10.5 – 21.5 s",
+      "previousBaseline": "74.6 s",
+      "speedup": "3.5x – 6.5x faster",
+      "notes": "Native dynamic 1K/2K/4K tier routing ($0.018–$0.022/img)"
+    },
+    {
+      "model": "nano-banana-pro",
+      "modality": "Image Generation",
+      "measuredLatency": "17.3 – 26.7 s",
+      "previousBaseline": "35.6 s",
+      "speedup": "1.3x – 2.1x faster",
+      "notes": "High-fidelity 1K/2K/4K generation ($0.024–$0.0295/img)"
+    }
+  ],
+  "liveCatalog": [
+    {
+      "model": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "endpoints": "/v1/messages, /v1/chat/completions",
+      "sellingPrice": "Input $0.032/1M tokens; Output $0.16/1M tokens; Cache Read $0.0032/1M tokens (up to 68% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-haiku-5-5"
+    },
+    {
+      "model": "claude-opus-5",
+      "provider": "Anthropic",
+      "endpoints": "/v1/messages, /v1/chat/completions",
+      "sellingPrice": "Input $1.55/1M tokens; Output $7.75/1M tokens; Cache Read $0.155/1M tokens (up to 69% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "endpoints": "/v1/messages, /v1/chat/completions",
+      "sellingPrice": "Input $1.25/1M tokens; Output $6.25/1M tokens; Cache Read $0.0625/1M tokens (up to 69% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5-5"
+    },
+    {
+      "model": "claude-sonnet-5",
+      "provider": "Anthropic",
+      "endpoints": "/v1/messages, /v1/chat/completions",
+      "sellingPrice": "Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.062/1M tokens (up to 69% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "endpoints": "/v1/messages, /v1/chat/completions",
+      "sellingPrice": "Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens (up to 69% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5-5"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.35/1M tokens; Output $1.05/1M tokens; Cache Read $0.0115/1M tokens (up to 48% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepSeek",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.08/1M tokens; Output $0.32/1M tokens; Cache Read $0.0016/1M tokens (up to 47% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "provider": "Gemini",
+      "endpoints": "/v1beta/models/gemini-3.8-flash:generateContent, /v1/chat/completions",
+      "sellingPrice": "Input $0.19/1M tokens; Output $0.95/1M tokens; Cache Read $0.019/1M tokens (up to 75% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-3.8-flash"
+    },
+    {
+      "model": "gemini-4-argon",
+      "provider": "Gemini",
+      "endpoints": "/v1beta/models/gemini-4-argon:generateContent, /v1/chat/completions",
+      "sellingPrice": "Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens (up to 87% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-argon"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "provider": "Gemini",
+      "endpoints": "/v1beta/models/gemini-4-carbon:generateContent, /v1/chat/completions",
+      "sellingPrice": "Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens (up to 87% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-carbon"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "provider": "Gemini",
+      "endpoints": "/v1beta/models/gemini-4-hydrogen:generateContent, /v1/chat/completions",
+      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens (up to 73% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-hydrogen"
+    },
+    {
+      "model": "gemini-4-neon",
+      "provider": "Gemini",
+      "endpoints": "/v1beta/models/gemini-4-neon:generateContent, /v1/chat/completions",
+      "sellingPrice": "Input $1.4/1M tokens; Output $7/1M tokens; Cache Read $0.07/1M tokens (up to 53% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-neon"
+    },
+    {
+      "model": "gpt-6-astra",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $2.05/1M tokens; Output $10.25/1M tokens; Cache Read $0.205/1M tokens (up to 80% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6-astra"
+    },
+    {
+      "model": "gpt-6-sol",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.04/1M tokens (up to 80% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6-sol"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens (up to 80% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.1-sol"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.19/1M tokens; Output $0.95/1M tokens; Cache Read $0.0095/1M tokens (up to 81% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.1-terra"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $1.8/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens (up to 78% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-astra"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "endpoints": "/v1/chat/completions",
+      "sellingPrice": "Input $0.44/1M tokens; Output $2.2/1M tokens; Cache Read $0.022/1M tokens (up to 78% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-sol"
+    },
+    {
+      "model": "grok-4.6",
+      "provider": "X",
+      "endpoints": "/v1/chat/completions, /v1/responses",
+      "sellingPrice": "Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens (up to 74% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/grok-4.6"
+    },
+    {
+      "model": "grok-4.7",
+      "provider": "X",
+      "endpoints": "/v1/chat/completions, /v1/responses",
+      "sellingPrice": "Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens (up to 74% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/grok-4.7"
+    },
+    {
+      "model": "grok-4.7-build-fast",
+      "provider": "X",
+      "endpoints": "/v1/chat/completions, /v1/responses",
+      "sellingPrice": "Input $0.95/1M tokens; Output $2.85/1M tokens; Cache Read $0.2375/1M tokens (up to 76% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/grok-4.7-build-fast"
+    },
+    {
+      "model": "gpt-image-2.5-sunburst",
+      "provider": "OpenAI",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.012/img; 2K $0.012/img; 4K $0.016/img (up to 86% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-image-2.5-sunburst"
+    },
+    {
+      "model": "gpt-image-2.6-flare",
+      "provider": "OpenAI",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.009/img; 2K $0.009/img; 4K $0.012/img (up to 90% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-image-2.6-flare"
+    },
+    {
+      "model": "gpt-image-2.6-sunburst",
+      "provider": "OpenAI",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.012/img; 2K $0.012/img; 4K $0.016/img (up to 86% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst"
+    },
+    {
+      "model": "midjourney-imagine",
+      "provider": "Midjourney",
+      "endpoints": "/generations, /v1/images/generations",
+      "sellingPrice": "4-image grid $0.045/grid (up to 33% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/midjourney-imagine"
+    },
+    {
+      "model": "midjourney-imagine-v7",
+      "provider": "Midjourney",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.045/img (up to 33% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/midjourney-imagine-v7"
+    },
+    {
+      "model": "midjourney-imagine-v8.2",
+      "provider": "Midjourney",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.045/img; 2K $0.056/img (up to 34% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/midjourney-imagine-v8.2"
+    },
+    {
+      "model": "nano-banana-2.1",
+      "provider": "NanoBanana",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.018/img; 2K $0.018/img; 4K $0.022/img (up to 81% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/nano-banana-2.1"
+    },
+    {
+      "model": "nano-banana-pro",
+      "provider": "NanoBanana",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.024/img; 2K $0.027/img; 4K $0.0295/img (up to 88% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/nano-banana-pro"
+    },
+    {
+      "model": "Seedream5.0pro",
+      "provider": "Doubao",
+      "endpoints": "/v1/images/generations, /api/v3/images/generations",
+      "sellingPrice": "≤1.5K $0.029/img; >1.5K (2K) $0.058/img; input_image $0.002/img (up to 36% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/Seedream5.0pro"
+    },
+    {
+      "model": "Seedream5.5",
+      "provider": "Doubao",
+      "endpoints": "/v1/images/generations, /api/v3/images/generations",
+      "sellingPrice": "≤1.5K $0.017/img; >1.5K (2K) $0.029/img; input_image $0.0068/img (up to 17% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/Seedream5.5"
+    },
+    {
+      "model": "grok-imagine-video-1.5",
+      "provider": "X",
+      "endpoints": "/v1/videos/generations, /v1/videos",
+      "sellingPrice": "480p $0.029/s; 720p $0.049/s; 1080p $0.088/s (up to 65% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/grok-imagine-video-1.5"
+    },
+    {
+      "model": "MiniMax-H3",
+      "provider": "MiniMax",
+      "endpoints": "/v2/video_generation, /v1/videos",
+      "sellingPrice": "768P $0.066/s; 1080P $0.087/s; 2K $0.106/s (up to 18% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/MiniMax-H3"
+    },
+    {
+      "model": "MiniMax-H3-Max",
+      "provider": "MiniMax",
+      "endpoints": "/v2/video_generation, /v1/videos",
+      "sellingPrice": "768P $0.076/s; 1080P $0.098/s; 2K $0.12/s; 4K $0.144/s (up to 5% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/MiniMax-H3-Max"
+    },
+    {
+      "model": "seedance-2.0",
+      "provider": "Seedance",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $5.5/1M tokens; 480p·video $3.4/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens; 1080p·none $6.05/1M tokens; 1080p·video $3.7/1M tokens (up to 21% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0"
+    },
+    {
+      "model": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $5.58/1M tokens; 480p·video $3.39/1M tokens; 720p·none $5.56/1M tokens; 720p·video $3.43/1M tokens; 1080p·none $6.13/1M tokens; 1080p·video $3.74/1M tokens; 4k·none $3.19/1M tokens; 4k·video $1.9/1M tokens (up to 21% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-cn"
+    },
+    {
+      "model": "seedance-2.0-fast",
+      "provider": "Seedance",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $3.95/1M tokens; 480p·video $2.35/1M tokens; 720p·none $3.95/1M tokens; 720p·video $2.35/1M tokens (up to 29% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-fast"
+    },
+    {
+      "model": "seedance-2.0-fast-cn",
+      "provider": "Seedance-cn",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $3.4/1M tokens; 480p·video $2/1M tokens; 720p·none $3.4/1M tokens; 720p·video $2/1M tokens (up to 39% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-fast-cn"
+    },
+    {
+      "model": "seedance-2.0-mini",
+      "provider": "Seedance",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $2.25/1M tokens; 480p·video $1.35/1M tokens; 720p·none $2.25/1M tokens; 720p·video $1.35/1M tokens (up to 36% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-mini"
+    },
+    {
+      "model": "seedance-2.0-mini-cn",
+      "provider": "Seedance-cn",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $1.8/1M tokens; 480p·video $1.1/1M tokens; 720p·none $1.8/1M tokens; 720p·video $1.1/1M tokens (up to 49% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-mini-cn"
+    },
+    {
+      "model": "seedance-2.5",
+      "provider": "Seedance",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $8.4/1M tokens; 480p·video $5/1M tokens; 720p·none $8.4/1M tokens; 720p·video $5/1M tokens; 1080p·none $9.2/1M tokens; 1080p·video $5.5/1M tokens (up to 22% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5"
+    },
+    {
+      "model": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $7.2/1M tokens; 480p·video $4.3/1M tokens; 720p·none $7.2/1M tokens; 720p·video $4.3/1M tokens; 1080p·none $7.9/1M tokens; 1080p·video $4.75/1M tokens; 4k·none $3.2/1M tokens; 4k·video $1.95/1M tokens (up to 33% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5-cn"
+    },
+    {
+      "model": "seedance-2.5-flash",
+      "provider": "Seedance",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $6.8/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens (up to 21% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5-flash"
+    },
+    {
+      "model": "seedance-2.5-flash-cn",
+      "provider": "Seedance-cn",
+      "endpoints": "/api/v3/contents/generations/tasks, /v1/videos",
+      "sellingPrice": "480p·none $5.75/1M tokens; 480p·video $3.55/1M tokens; 720p·none $5.75/1M tokens; 720p·video $3.55/1M tokens (up to 18% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5-flash-cn"
+    },
+    {
+      "model": "wan3.0-video",
+      "provider": "Alibaba",
+      "endpoints": "/v1/videos, /api/v1/services/aigc/video-generation/video-synthesis",
+      "sellingPrice": "480P $0.029/s; 720P $0.058/s; 1080P $0.116/s (up to 17% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/wan3.0-video"
+    },
+    {
+      "model": "wan3.0-video-prime",
+      "provider": "Alibaba",
+      "endpoints": "/v1/videos, /api/v1/services/aigc/video-generation/video-synthesis",
+      "sellingPrice": "480P $0.046/s; 720P $0.098/s; 1080P $0.19/s (up to 32% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/wan3.0-video-prime"
+    }
+  ]
+}

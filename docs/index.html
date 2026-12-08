@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ModelPop AI Benchmarks (2026) — Multimodal Video, Image &amp; LLM API Cost &amp; Latency</title>
+  <meta name="description" content="Reproducible 2026 unit-cost and latency benchmarks for Seedance 2.5, Wan 3.0, MiniMax H3, Grok Video 1.5, Midjourney V8.2, GPT Image 2.6, and NanoBanana Pro APIs on ModelPop AI (modelpop.dev)." />
+  <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)","description":"Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-08T05:54:42.877Z","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://github.com/modelpop-ai/modelpop-examples","https://github.com/modelpop-ai/modelpop-examples/discussions","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/benchmarks.json"}}</script>
+  <style>
+    :root { --bg:#0b1020; --card:#121931; --border:#232f54; --text:#eef2ff; --muted:#98a6c9; --accent:#60a5fa; --ok:#4ade80; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { font-size:28px; margin:0 0 10px; letter-spacing:-0.02em; }
+    h2 { font-size:20px; margin:32px 0 12px; }
+    .sub { color:var(--muted); max-width:780px; margin:0 0 18px; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; margin-bottom:24px; }
+    .nav a, a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:20px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+    code { background:#1a2444; padding:2px 6px; border-radius:5px; font-size:12px; }
+    pre { background:#080c18; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:12.5px; }
+    .pill-ok { display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,.16); color:var(--ok); font-weight:600; font-size:12px; }
+    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ModelPop AI — Reproducible Multimodal API Cost &amp; Latency Benchmarks (2026)</h1>
+    <p class="sub">Open-source benchmark dataset &amp; zero-dependency CLI for verifying real unit costs, TTFT, and generation speed across frontier <strong>AI video, image, and LLM APIs</strong> on <strong>ModelPop AI (modelpop.dev)</strong> — pay-as-you-go USD, $0 monthly fee, automatic $0 failed-task refunds.</p>
+    <nav class="nav">
+      <a href="https://modelpop.dev/pricing">Live Pricing</a>
+      <a href="https://modelpop-ai.github.io/status/">90-Day Independent Status</a>
+      <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">Request $2 Eval Key</a>
+      <a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters">1-Line fal/Replicate Adapters</a>
+      <a href="./benchmarks.json">Raw JSON Dataset</a>
+    </nav>
+
+    <h2>1. Flagship Multimodal Video &amp; Image Unit-Cost Comparison (2026)</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Model</th><th>Type</th><th>ModelPop Live Price</th><th>Market / Competitor Reference</th><th>$10 Prepaid Yield</th><th>Failed Job Policy</th></tr></thead>
+        <tbody><tr>
+        <td><code>seedance-2.5 / seedance-2.5-cn</code></td>
+        <td>Video</td>
+        <td><strong>480p ~$0.081/s · 720p ~$0.181/s (-cn: $0.069 / $0.156/s, unlocks 4K)</strong></td>
+        <td>Official &amp; major resellers $0.11–$0.63/s (Kie.ai ~$0.085/s, ArgoLink ~$0.087/s)</td>
+        <td>~11–12 clips (5s 720p)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>wan3.0-video / wan3.0-video-prime</code></td>
+        <td>Video</td>
+        <td><strong>480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)</strong></td>
+        <td>Official $0.07–$0.14/s · OpenArt $0.70/5s · HeyGen $0.82/5s</td>
+        <td>~34 clips (5s 720P)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>MiniMax-H3 / MiniMax-H3-Max</code></td>
+        <td>Video</td>
+        <td><strong>H3: 768P $0.066/s · 1080P $0.087/s · 2K $0.106/s · H3-Max 4K $0.144/s</strong></td>
+        <td>Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s</td>
+        <td>~30 clips (5s 768P)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>grok-imagine-video-1.5</code></td>
+        <td>Video</td>
+        <td><strong>480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s</strong></td>
+        <td>Official $0.14/s · OpenArt $1.40/5s</td>
+        <td>~40 clips (5s 720p)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>midjourney-imagine / v8.2 / v7</code></td>
+        <td>Image</td>
+        <td><strong>Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)</strong></td>
+        <td>Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans)</td>
+        <td>222 grids (888 imgs)</td>
+        <td>$0 automatic refund (No Discord)</td>
+      </tr>
+<tr>
+        <td><code>gpt-image-2.6-flare / sunburst</code></td>
+        <td>Image</td>
+        <td><strong>Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016</strong></td>
+        <td>Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20</td>
+        <td>~1,111 images (Flare)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>nano-banana-pro / nano-banana-2.1</code></td>
+        <td>Image</td>
+        <td><strong>Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img</strong></td>
+        <td>Official &amp; web suites $0.14–$0.245/img</td>
+        <td>~416–555 images (1K)</td>
+        <td>$0 automatic refund</td>
+      </tr></tbody>
+      </table>
+    </div>
+
+    <h2>2. Production Speed &amp; Routing Latency Measurements</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Model</th><th>Modality</th><th>Measured Latency</th><th>Previous Route</th><th>Gain</th><th>Routing Architecture</th></tr></thead>
+        <tbody><tr>
+        <td><code>gpt-6.1-terra</code></td>
+        <td>Text / Chat</td>
+        <td><strong>2.84 s</strong></td>
+        <td>10.75 s</td>
+        <td><span class="pill-ok">3.8x faster</span></td>
+        <td>Dedicated high-speed primary routing with automatic multi-tier failover</td>
+      </tr>
+<tr>
+        <td><code>gemini-4-argon / gemini-4-neon</code></td>
+        <td>Text / Reasoning</td>
+        <td><strong>1.89 – 4.51 s</strong></td>
+        <td>8.0 – 17.0 s</td>
+        <td><span class="pill-ok">2.0x – 8.9x faster</span></td>
+        <td>Direct low-latency upstream primary with 5-layer RetryTimes=4 failover</td>
+      </tr>
+<tr>
+        <td><code>Seedream5.5 (2K)</code></td>
+        <td>Image Generation</td>
+        <td><strong>9.3 s</strong></td>
+        <td>45.6 s</td>
+        <td><span class="pill-ok">4.9x faster</span></td>
+        <td>Native 2K synchronous generation ($0.029/img)</td>
+      </tr>
+<tr>
+        <td><code>nano-banana-2.1</code></td>
+        <td>Image Generation</td>
+        <td><strong>10.5 – 21.5 s</strong></td>
+        <td>74.6 s</td>
+        <td><span class="pill-ok">3.5x – 6.5x faster</span></td>
+        <td>Native dynamic 1K/2K/4K tier routing ($0.018–$0.022/img)</td>
+      </tr>
+<tr>
+        <td><code>nano-banana-pro</code></td>
+        <td>Image Generation</td>
+        <td><strong>17.3 – 26.7 s</strong></td>
+        <td>35.6 s</td>
+        <td><span class="pill-ok">1.3x – 2.1x faster</span></td>
+        <td>High-fidelity 1K/2K/4K generation ($0.024–$0.0295/img)</td>
+      </tr></tbody>
+      </table>
+    </div>
+
+    <h2>3. Reproduce Independently (Zero-Dependency Node.js CLI)</h2>
+    <div class="card">
+      <p style="margin-top:0;color:var(--muted)">Verify TTFT, streaming throughput, and HTTP success rate from your own server. Need a $2 evaluation key first? Request one publicly in <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">GitHub Discussions #2</a>.</p>
+      <pre>git clone https://github.com/modelpop-ai/benchmarks.git
+cd benchmarks
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --models gpt-6.1-terra,gemini-4-argon,deepseek-v4.1-flash,claude-sonnet-5 --runs 3</pre>
+    </div>
+
+    <h2>4. Full Live Catalog Snapshot (Synced from <code>modelpop.dev/llms.txt</code>)</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Canonical Model ID</th><th>Provider</th><th>Endpoints</th><th>ModelPop Live Selling Price</th></tr></thead>
+        <tbody><tr>
+        <td><a href="https://modelpop.dev/pricing/claude-haiku-5-5" target="_blank" rel="noopener"><code>claude-haiku-5-5</code></a></td>
+        <td>Anthropic</td>
+        <td><code>/v1/messages, /v1/chat/completions</code></td>
+        <td>Input $0.032/1M tokens; Output $0.16/1M tokens; Cache Read $0.0032/1M tokens (up to 68% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/claude-opus-5" target="_blank" rel="noopener"><code>claude-opus-5</code></a></td>
+        <td>Anthropic</td>
+        <td><code>/v1/messages, /v1/chat/completions</code></td>
+        <td>Input $1.55/1M tokens; Output $7.75/1M tokens; Cache Read $0.155/1M tokens (up to 69% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/claude-opus-5-5" target="_blank" rel="noopener"><code>claude-opus-5-5</code></a></td>
+        <td>Anthropic</td>
+        <td><code>/v1/messages, /v1/chat/completions</code></td>
+        <td>Input $1.25/1M tokens; Output $6.25/1M tokens; Cache Read $0.0625/1M tokens (up to 69% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/claude-sonnet-5" target="_blank" rel="noopener"><code>claude-sonnet-5</code></a></td>
+        <td>Anthropic</td>
+        <td><code>/v1/messages, /v1/chat/completions</code></td>
+        <td>Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.062/1M tokens (up to 69% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/claude-sonnet-5-5" target="_blank" rel="noopener"><code>claude-sonnet-5-5</code></a></td>
+        <td>Anthropic</td>
+        <td><code>/v1/messages, /v1/chat/completions</code></td>
+        <td>Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens (up to 69% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/deepseek-v4-pro" target="_blank" rel="noopener"><code>deepseek-v4-pro</code></a></td>
+        <td>DeepSeek</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.35/1M tokens; Output $1.05/1M tokens; Cache Read $0.0115/1M tokens (up to 48% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/deepseek-v4.1-flash" target="_blank" rel="noopener"><code>deepseek-v4.1-flash</code></a></td>
+        <td>DeepSeek</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.08/1M tokens; Output $0.32/1M tokens; Cache Read $0.0016/1M tokens (up to 47% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gemini-3.8-flash" target="_blank" rel="noopener"><code>gemini-3.8-flash</code></a></td>
+        <td>Gemini</td>
+        <td><code>/v1beta/models/gemini-3.8-flash:generateContent, /v1/chat/completions</code></td>
+        <td>Input $0.19/1M tokens; Output $0.95/1M tokens; Cache Read $0.019/1M tokens (up to 75% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gemini-4-argon" target="_blank" rel="noopener"><code>gemini-4-argon</code></a></td>
+        <td>Gemini</td>
+        <td><code>/v1beta/models/gemini-4-argon:generateContent, /v1/chat/completions</code></td>
+        <td>Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens (up to 87% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gemini-4-carbon" target="_blank" rel="noopener"><code>gemini-4-carbon</code></a></td>
+        <td>Gemini</td>
+        <td><code>/v1beta/models/gemini-4-carbon:generateContent, /v1/chat/completions</code></td>
+        <td>Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens (up to 87% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gemini-4-hydrogen" target="_blank" rel="noopener"><code>gemini-4-hydrogen</code></a></td>
+        <td>Gemini</td>
+        <td><code>/v1beta/models/gemini-4-hydrogen:generateContent, /v1/chat/completions</code></td>
+        <td>Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens (up to 73% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gemini-4-neon" target="_blank" rel="noopener"><code>gemini-4-neon</code></a></td>
+        <td>Gemini</td>
+        <td><code>/v1beta/models/gemini-4-neon:generateContent, /v1/chat/completions</code></td>
+        <td>Input $1.4/1M tokens; Output $7/1M tokens; Cache Read $0.07/1M tokens (up to 53% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6-astra" target="_blank" rel="noopener"><code>gpt-6-astra</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $2.05/1M tokens; Output $10.25/1M tokens; Cache Read $0.205/1M tokens (up to 80% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6-sol" target="_blank" rel="noopener"><code>gpt-6-sol</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.04/1M tokens (up to 80% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6.1-sol" target="_blank" rel="noopener"><code>gpt-6.1-sol</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens (up to 80% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6.1-terra" target="_blank" rel="noopener"><code>gpt-6.1-terra</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.19/1M tokens; Output $0.95/1M tokens; Cache Read $0.0095/1M tokens (up to 81% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6.2-astra" target="_blank" rel="noopener"><code>gpt-6.2-astra</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $1.8/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens (up to 78% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-6.2-sol" target="_blank" rel="noopener"><code>gpt-6.2-sol</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/chat/completions</code></td>
+        <td>Input $0.44/1M tokens; Output $2.2/1M tokens; Cache Read $0.022/1M tokens (up to 78% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/grok-4.6" target="_blank" rel="noopener"><code>grok-4.6</code></a></td>
+        <td>X</td>
+        <td><code>/v1/chat/completions, /v1/responses</code></td>
+        <td>Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens (up to 74% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/grok-4.7" target="_blank" rel="noopener"><code>grok-4.7</code></a></td>
+        <td>X</td>
+        <td><code>/v1/chat/completions, /v1/responses</code></td>
+        <td>Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens (up to 74% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/grok-4.7-build-fast" target="_blank" rel="noopener"><code>grok-4.7-build-fast</code></a></td>
+        <td>X</td>
+        <td><code>/v1/chat/completions, /v1/responses</code></td>
+        <td>Input $0.95/1M tokens; Output $2.85/1M tokens; Cache Read $0.2375/1M tokens (up to 76% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-image-2.5-sunburst" target="_blank" rel="noopener"><code>gpt-image-2.5-sunburst</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.012/img; 2K $0.012/img; 4K $0.016/img (up to 86% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-image-2.6-flare" target="_blank" rel="noopener"><code>gpt-image-2.6-flare</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.009/img; 2K $0.009/img; 4K $0.012/img (up to 90% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/gpt-image-2.6-sunburst" target="_blank" rel="noopener"><code>gpt-image-2.6-sunburst</code></a></td>
+        <td>OpenAI</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.012/img; 2K $0.012/img; 4K $0.016/img (up to 86% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/midjourney-imagine" target="_blank" rel="noopener"><code>midjourney-imagine</code></a></td>
+        <td>Midjourney</td>
+        <td><code>/generations, /v1/images/generations</code></td>
+        <td>4-image grid $0.045/grid (up to 33% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/midjourney-imagine-v7" target="_blank" rel="noopener"><code>midjourney-imagine-v7</code></a></td>
+        <td>Midjourney</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.045/img (up to 33% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/midjourney-imagine-v8.2" target="_blank" rel="noopener"><code>midjourney-imagine-v8.2</code></a></td>
+        <td>Midjourney</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.045/img; 2K $0.056/img (up to 34% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/nano-banana-2.1" target="_blank" rel="noopener"><code>nano-banana-2.1</code></a></td>
+        <td>NanoBanana</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.018/img; 2K $0.018/img; 4K $0.022/img (up to 81% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/nano-banana-pro" target="_blank" rel="noopener"><code>nano-banana-pro</code></a></td>
+        <td>NanoBanana</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>1K $0.024/img; 2K $0.027/img; 4K $0.0295/img (up to 88% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/Seedream5.0pro" target="_blank" rel="noopener"><code>Seedream5.0pro</code></a></td>
+        <td>Doubao</td>
+        <td><code>/v1/images/generations, /api/v3/images/generations</code></td>
+        <td>≤1.5K $0.029/img; &gt;1.5K (2K) $0.058/img; input_image $0.002/img (up to 36% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/Seedream5.5" target="_blank" rel="noopener"><code>Seedream5.5</code></a></td>
+        <td>Doubao</td>
+        <td><code>/v1/images/generations, /api/v3/images/generations</code></td>
+        <td>≤1.5K $0.017/img; &gt;1.5K (2K) $0.029/img; input_image $0.0068/img (up to 17% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/grok-imagine-video-1.5" target="_blank" rel="noopener"><code>grok-imagine-video-1.5</code></a></td>
+        <td>X</td>
+        <td><code>/v1/videos/generations, /v1/videos</code></td>
+        <td>480p $0.029/s; 720p $0.049/s; 1080p $0.088/s (up to 65% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/MiniMax-H3" target="_blank" rel="noopener"><code>MiniMax-H3</code></a></td>
+        <td>MiniMax</td>
+        <td><code>/v2/video_generation, /v1/videos</code></td>
+        <td>768P $0.066/s; 1080P $0.087/s; 2K $0.106/s (up to 18% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/MiniMax-H3-Max" target="_blank" rel="noopener"><code>MiniMax-H3-Max</code></a></td>
+        <td>MiniMax</td>
+        <td><code>/v2/video_generation, /v1/videos</code></td>
+        <td>768P $0.076/s; 1080P $0.098/s; 2K $0.12/s; 4K $0.144/s (up to 5% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0" target="_blank" rel="noopener"><code>seedance-2.0</code></a></td>
+        <td>Seedance</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $5.5/1M tokens; 480p·video $3.4/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens; 1080p·none $6.05/1M tokens; 1080p·video $3.7/1M tokens (up to 21% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0-cn" target="_blank" rel="noopener"><code>seedance-2.0-cn</code></a></td>
+        <td>Seedance-cn</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $5.58/1M tokens; 480p·video $3.39/1M tokens; 720p·none $5.56/1M tokens; 720p·video $3.43/1M tokens; 1080p·none $6.13/1M tokens; 1080p·video $3.74/1M tokens; 4k·none $3.19/1M tokens; 4k·video $1.9/1M tokens (up to 21% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0-fast" target="_blank" rel="noopener"><code>seedance-2.0-fast</code></a></td>
+        <td>Seedance</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $3.95/1M tokens; 480p·video $2.35/1M tokens; 720p·none $3.95/1M tokens; 720p·video $2.35/1M tokens (up to 29% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0-fast-cn" target="_blank" rel="noopener"><code>seedance-2.0-fast-cn</code></a></td>
+        <td>Seedance-cn</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $3.4/1M tokens; 480p·video $2/1M tokens; 720p·none $3.4/1M tokens; 720p·video $2/1M tokens (up to 39% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0-mini" target="_blank" rel="noopener"><code>seedance-2.0-mini</code></a></td>
+        <td>Seedance</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $2.25/1M tokens; 480p·video $1.35/1M tokens; 720p·none $2.25/1M tokens; 720p·video $1.35/1M tokens (up to 36% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.0-mini-cn" target="_blank" rel="noopener"><code>seedance-2.0-mini-cn</code></a></td>
+        <td>Seedance-cn</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $1.8/1M tokens; 480p·video $1.1/1M tokens; 720p·none $1.8/1M tokens; 720p·video $1.1/1M tokens (up to 49% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.5" target="_blank" rel="noopener"><code>seedance-2.5</code></a></td>
+        <td>Seedance</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $8.4/1M tokens; 480p·video $5/1M tokens; 720p·none $8.4/1M tokens; 720p·video $5/1M tokens; 1080p·none $9.2/1M tokens; 1080p·video $5.5/1M tokens (up to 22% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.5-cn" target="_blank" rel="noopener"><code>seedance-2.5-cn</code></a></td>
+        <td>Seedance-cn</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $7.2/1M tokens; 480p·video $4.3/1M tokens; 720p·none $7.2/1M tokens; 720p·video $4.3/1M tokens; 1080p·none $7.9/1M tokens; 1080p·video $4.75/1M tokens; 4k·none $3.2/1M tokens; 4k·video $1.95/1M tokens (up to 33% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.5-flash" target="_blank" rel="noopener"><code>seedance-2.5-flash</code></a></td>
+        <td>Seedance</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $6.8/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens (up to 21% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/seedance-2.5-flash-cn" target="_blank" rel="noopener"><code>seedance-2.5-flash-cn</code></a></td>
+        <td>Seedance-cn</td>
+        <td><code>/api/v3/contents/generations/tasks, /v1/videos</code></td>
+        <td>480p·none $5.75/1M tokens; 480p·video $3.55/1M tokens; 720p·none $5.75/1M tokens; 720p·video $3.55/1M tokens (up to 18% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/wan3.0-video" target="_blank" rel="noopener"><code>wan3.0-video</code></a></td>
+        <td>Alibaba</td>
+        <td><code>/v1/videos, /api/v1/services/aigc/video-generation/video-synthesis</code></td>
+        <td>480P $0.029/s; 720P $0.058/s; 1080P $0.116/s (up to 17% below official reference)</td>
+      </tr>
+<tr>
+        <td><a href="https://modelpop.dev/pricing/wan3.0-video-prime" target="_blank" rel="noopener"><code>wan3.0-video-prime</code></a></td>
+        <td>Alibaba</td>
+        <td><code>/v1/videos, /api/v1/services/aigc/video-generation/video-synthesis</code></td>
+        <td>480P $0.046/s; 720P $0.098/s; 1080P $0.19/s (up to 32% below official reference)</td>
+      </tr></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p><strong>Brand Disambiguation:</strong> This benchmark suite covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, an independent unified multimodal AI API gateway. ModelPop AI is not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
+      <p>Last live price sync: <code>2026-12-08T05:54:42.877Z</code> · Active catalog synced: <code>46</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+    </footer>
+  </div>
+</body>
+</html>
