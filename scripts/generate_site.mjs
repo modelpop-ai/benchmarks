@@ -59,6 +59,14 @@ const VERIFIED_SPEED_BENCHMARKS = [
 
 const MARKET_COST_COMPARISONS = [
   {
+    model: 'happywan (Alibaba Wan 4)',
+    category: 'Video',
+    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 50 ref imgs)',
+    competitorRange: 'Official Alibaba $0.05 / $0.10 / $0.20 per s (44% lower on ModelPop)',
+    tenUsdYield: '~35 clips (5s 720P) / ~71 clips (480P)',
+    failurePolicy: '$0 automatic release (ledger-verified)',
+  },
+  {
     model: 'seedance-2.5 / seedance-2.5-cn',
     category: 'Video',
     modelpopRate: 'Token-settled: $8.4/1M Std (~$0.081/s 480p · ~$0.181/s 720p) · $7.2/1M -cn (~$0.069 / ~$0.156/s, unlocks 4K)',
@@ -79,7 +87,7 @@ const MARKET_COST_COMPARISONS = [
     category: 'Video',
     modelpopRate: 'H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s',
     competitorRange: 'Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s',
-    tenUsdYield: '~30 clips (5s 768P)',
+    tenUsdYield: '~54 clips (5s 768P)',
     failurePolicy: '$0 automatic refund',
   },
   {
@@ -253,7 +261,14 @@ function renderHtml(dataset) {
       </table>
     </div>
 
-    <h2>2. Production Speed &amp; Routing Latency Measurements</h2>
+    <h2>2. Production Speed, 30-Day Async Video Reliability &amp; $0 Refund Proof</h2>
+    ${
+      dataset.productionReliability
+        ? `<div class="card">
+      <p style="margin-top:0"><strong>Live 30-Day Async Production Telemetry</strong> (synced from <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener"><code>/api/public/reliability</code></a>): Overall delivery <strong>${escapeHtml(dataset.productionReliability.overall?.delivery_rate_pct)}%</strong> (${escapeHtml(dataset.productionReliability.overall?.delivered_jobs)}/${escapeHtml(dataset.productionReliability.overall?.total_terminal_jobs)} jobs) · Video delivery <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.delivery_rate_pct)}%</strong> (${escapeHtml(dataset.productionReliability.by_modality?.video?.delivered_jobs)}/${escapeHtml(dataset.productionReliability.by_modality?.video?.total_terminal_jobs)} jobs, P50 <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.p50_finish_seconds)}s</strong> / P95 <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.p95_finish_seconds)}s</strong>) · Failed-job <code>$0</code> auto-refunds: <span class="pill-ok">${escapeHtml(dataset.productionReliability.refund_settlement?.auto_refunded_jobs_30d)}/${escapeHtml(dataset.productionReliability.refund_settlement?.failed_jobs_30d)} (${escapeHtml(dataset.productionReliability.refund_settlement?.auto_refund_rate_pct)}% ledger-matched)</span></p>
+    </div>`
+        : ''
+    }
     <div class="card">
       <table>
         <thead><tr><th>Model</th><th>Modality</th><th>Measured Latency</th><th>Previous Route</th><th>Gain</th><th>Routing Architecture</th></tr></thead>
@@ -303,11 +318,16 @@ function renderReadme(dataset) {
     .map((r) => `| \`${r.model}\` | ${r.category} | **${r.modelpopRate}** | ${r.competitorRange} | ${r.tenUsdYield} |`)
     .join('\n')
 
+  const relLine = dataset.productionReliability
+    ? `\n## Live 30-Day Async Media Reliability & $0 Refund Proof (\`/api/public/reliability\`)\n\n- **Overall 30d Delivery:** \`${dataset.productionReliability.overall?.delivery_rate_pct}%\` (\`${dataset.productionReliability.overall?.delivered_jobs}/${dataset.productionReliability.overall?.total_terminal_jobs}\` terminal jobs)\n- **Video 30d Delivery:** \`${dataset.productionReliability.by_modality?.video?.delivery_rate_pct}%\` (\`${dataset.productionReliability.by_modality?.video?.delivered_jobs}/${dataset.productionReliability.by_modality?.video?.total_terminal_jobs}\`, P50 \`${dataset.productionReliability.by_modality?.video?.p50_finish_seconds}s\` / P95 \`${dataset.productionReliability.by_modality?.video?.p95_finish_seconds}s\`)\n- **Failed-Job $0 Auto-Refund Proof:** \`${dataset.productionReliability.refund_settlement?.auto_refunded_jobs_30d}/${dataset.productionReliability.refund_settlement?.failed_jobs_30d}\` (\`${dataset.productionReliability.refund_settlement?.auto_refund_rate_pct}%\` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)\n`
+    : ''
+
   return `# ModelPop AI — Reproducible Multimodal API Cost & Latency Benchmarks (2026)
 
 > **Live Benchmark Dashboard:** https://modelpop-ai.github.io/benchmarks/  
 > **Raw JSON Dataset:** https://modelpop-ai.github.io/benchmarks/benchmarks.json  
-> **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
+> **Independent 90-Day Uptime & Reliability Monitor:** https://modelpop-ai.github.io/status/  
+> **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 > **Request a $2 Evaluation Key:** https://github.com/modelpop-ai/modelpop-examples/discussions/2
 
 Open-source, zero-dependency benchmark CLI and automatically synced pricing dataset for verifying **ModelPop AI (\`https://modelpop.dev\`)** across frontier **video, image, and LLM APIs**.
@@ -317,6 +337,7 @@ Open-source, zero-dependency benchmark CLI and automatically synced pricing data
 | Model | Category | ModelPop Live Price | Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
 ${rows}
+${relLine}
 
 ## Reproduce Video Delivery, Image Latency, Chat TTFT & $0 Billing Locally
 
@@ -359,6 +380,20 @@ async function main() {
   const llmsText = await llmsRes.text()
   const liveCatalog = parseLlmsModels(llmsText)
 
+  let productionReliability = null
+  try {
+    const relRes = await fetch('https://modelpop.dev/api/public/reliability', {
+      headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/1.0' },
+      signal: AbortSignal.timeout(15000),
+    })
+    if (relRes.ok) {
+      const relJson = await relRes.json()
+      if (relJson?.success && relJson?.data) productionReliability = relJson.data
+    }
+  } catch {
+    // Non-fatal: keep benchmark build resilient if telemetry endpoint is transiently unavailable
+  }
+
   const dataset = {
     schemaVersion: 1,
     service: 'ModelPop AI',
@@ -366,6 +401,7 @@ async function main() {
     syncedAtIso: new Date().toISOString(),
     marketComparisons: MARKET_COST_COMPARISONS,
     speedBenchmarks: VERIFIED_SPEED_BENCHMARKS,
+    productionReliability,
     liveCatalog,
   }
 

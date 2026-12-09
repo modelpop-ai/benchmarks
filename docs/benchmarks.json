@@ -2,8 +2,16 @@
   "schemaVersion": 1,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-08T14:26:32.078Z",
+  "syncedAtIso": "2026-12-09T08:33:01.983Z",
   "marketComparisons": [
+    {
+      "model": "happywan (Alibaba Wan 4)",
+      "category": "Video",
+      "modelpopRate": "480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 50 ref imgs)",
+      "competitorRange": "Official Alibaba $0.05 / $0.10 / $0.20 per s (44% lower on ModelPop)",
+      "tenUsdYield": "~35 clips (5s 720P) / ~71 clips (480P)",
+      "failurePolicy": "$0 automatic release (ledger-verified)"
+    },
     {
       "model": "seedance-2.5 / seedance-2.5-cn",
       "category": "Video",
@@ -25,7 +33,7 @@
       "category": "Video",
       "modelpopRate": "H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
       "competitorRange": "Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s",
-      "tenUsdYield": "~30 clips (5s 768P)",
+      "tenUsdYield": "~54 clips (5s 768P)",
       "failurePolicy": "$0 automatic refund"
     },
     {
@@ -103,6 +111,92 @@
       "notes": "High-fidelity 1K/2K/4K generation ($0.024–$0.0295/img)"
     }
   ],
+  "productionReliability": {
+    "schema_version": "1.0",
+    "window_days": 30,
+    "generated_at": "2026-12-09T08:32:52Z",
+    "cache_ttl_seconds": 300,
+    "thresholds": {
+      "min_overall_samples": 30,
+      "min_modality_samples": 30,
+      "min_model_samples": 20,
+      "policy": "Delivery rates and P50/P95 render times publish automatically once each scope reaches its trailing 30-day minimum terminal job threshold to avoid noisy small-sample statistics."
+    },
+    "overall": {
+      "status": "active",
+      "total_terminal_jobs": 58,
+      "delivered_jobs": 55,
+      "failed_jobs": 3,
+      "delivery_rate_pct": 94.83,
+      "p50_finish_seconds": 145,
+      "p95_finish_seconds": 346
+    },
+    "by_modality": {
+      "video": {
+        "status": "active",
+        "total_terminal_jobs": 45,
+        "delivered_jobs": 43,
+        "failed_jobs": 2,
+        "delivery_rate_pct": 95.56,
+        "p50_finish_seconds": 152,
+        "p95_finish_seconds": 346
+      },
+      "image": {
+        "status": "collecting_baseline",
+        "min_samples_required": 30
+      }
+    },
+    "models": [],
+    "models_collecting_baseline_count": 18,
+    "refund_settlement": {
+      "status": "verified",
+      "window_days": 30,
+      "failed_jobs_30d": 3,
+      "auto_refunded_jobs_30d": 3,
+      "auto_refund_rate_pct": 100,
+      "policy_url": "https://modelpop.dev/refund-policy",
+      "recent_anonymized_proofs": [
+        {
+          "task_hash": "mp_a42a477821",
+          "settled_date": "2026-12-01",
+          "model": "seedance-2.0-mini",
+          "modality": "Video",
+          "reserved_usd": 0.1081,
+          "released_usd": 0.1081,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
+        {
+          "task_hash": "mp_5015da481b",
+          "settled_date": "2026-12-01",
+          "model": "midjourney-imagine",
+          "modality": "Image",
+          "reserved_usd": 0.1,
+          "released_usd": 0.1,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
+        {
+          "task_hash": "mp_a80ad5ebc0",
+          "settled_date": "2026-11-27",
+          "model": "wan3.0-video",
+          "modality": "Video",
+          "reserved_usd": 0.058,
+          "released_usd": 0.058,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        }
+      ]
+    },
+    "privacy_guarantees": [
+      "Aggregate 30-day async media telemetry only; zero user IDs, API keys, prompts, or generated media URLs.",
+      "Task hashes are one-way salted SHA-256 prefixes that cannot be reversed to internal task or account IDs.",
+      "Only canonical enabled public catalog models are counted; internal test slugs are excluded."
+    ]
+  },
   "liveCatalog": [
     {
       "model": "claude-haiku-5-5",
@@ -327,6 +421,13 @@
       "endpoints": "/v1/videos/generations, /v1/videos",
       "sellingPrice": "480p $0.029/s; 720p $0.049/s; 1080p $0.088/s (up to 65% below official reference)",
       "detailsUrl": "https://modelpop.dev/pricing/grok-imagine-video-1.5"
+    },
+    {
+      "model": "happywan",
+      "provider": "Alibaba",
+      "endpoints": "/v1/videos, /generations, /v1/responses",
+      "sellingPrice": "480P $0.028/s; 720P $0.056/s; 1080P $0.112/s (up to 44% below official reference)",
+      "detailsUrl": "https://modelpop.dev/pricing/happywan"
     },
     {
       "model": "MiniMax-H3",
