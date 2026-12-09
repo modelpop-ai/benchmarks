@@ -69,9 +69,9 @@ const MARKET_COST_COMPARISONS = [
   {
     model: 'seedance-2.5 / seedance-2.5-cn',
     category: 'Video',
-    modelpopRate: 'Token-settled: $8.4/1M Std (~$0.081/s 480p · ~$0.181/s 720p) · $7.2/1M -cn (~$0.069 / ~$0.156/s, unlocks 4K)',
-    competitorRange: 'Official $0.11–$0.63/s · Protoface $0.184/s (720p) · Kie.ai ~$0.085/s (480p)',
-    tenUsdYield: '~11–12 clips (5s 720p)',
+    modelpopRate: 'Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s 720p · ~$0.93 w/ 5s ref · 4K ~$0.622/s)',
+    competitorRange: 'Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s',
+    tenUsdYield: '~11–13 clips (5s 720p)',
     failurePolicy: '$0 automatic release (no cancel trap)',
   },
   {
