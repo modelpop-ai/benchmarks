@@ -8,11 +8,11 @@
 
 Open-source, zero-dependency benchmark CLI and automatically synced pricing dataset for verifying **ModelPop AI (`https://modelpop.dev`)** across frontier **video, image, and LLM APIs**.
 
-## 2026 Multimodal Unit-Cost Snapshot (Synced `2026-12-09`)
+## 2026 Multimodal Unit-Cost Snapshot (Synced `2026-12-10`)
 
 | Model | Category | ModelPop Live Price | Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
-| `happywan (Alibaba Wan 4)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 50 ref imgs)** | Official Alibaba $0.05 / $0.10 / $0.20 per s (44% lower on ModelPop) | ~35 clips (5s 720P) / ~71 clips (480P) |
+| `happywan (Alibaba Wan 4 / Black Falcon)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s, $2.52/45s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Official Global $0.0413/$0.0825/$0.165/s (32% off) · Official Intl & Kie.ai $0.05/$0.10/$0.20/s (44% off) · Protoface 480P $0.0425/s (34% off) · WaveSpeedAI 480P $0.0475/s (41% off) | ~35 clips (5s 720P) / ~71 clips (480P) |
 | `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s 720p · ~$0.93 w/ 5s ref · 4K ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
 | `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)** | Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s | ~34 clips (5s 720P) |
 | `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s | ~54 clips (5s 768P) |

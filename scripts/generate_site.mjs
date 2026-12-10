@@ -59,10 +59,10 @@ const VERIFIED_SPEED_BENCHMARKS = [
 
 const MARKET_COST_COMPARISONS = [
   {
-    model: 'happywan (Alibaba Wan 4)',
+    model: 'happywan (Alibaba Wan 4 / Black Falcon)',
     category: 'Video',
-    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 50 ref imgs)',
-    competitorRange: 'Official Alibaba $0.05 / $0.10 / $0.20 per s (44% lower on ModelPop)',
+    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s, $2.52/45s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)',
+    competitorRange: 'Official Global $0.0413/$0.0825/$0.165/s (32% off) · Official Intl & Kie.ai $0.05/$0.10/$0.20/s (44% off) · Protoface 480P $0.0425/s (34% off) · WaveSpeedAI 480P $0.0475/s (41% off)',
     tenUsdYield: '~35 clips (5s 720P) / ~71 clips (480P)',
     failurePolicy: '$0 automatic release (ledger-verified)',
   },
