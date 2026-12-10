@@ -115,6 +115,14 @@ const MARKET_COST_COMPARISONS = [
     failurePolicy: '$0 automatic refund',
   },
   {
+    model: 'nano-banana-3 (Google Flagship)',
+    category: 'Image',
+    modelpopRate: '1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)',
+    competitorRange: 'Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off)',
+    tenUsdYield: '~526 imgs (1K/2K) / ~416 (4K)',
+    failurePolicy: '$0 automatic refund',
+  },
+  {
     model: 'nano-banana-pro / nano-banana-2.1',
     category: 'Image',
     modelpopRate: 'Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img',
