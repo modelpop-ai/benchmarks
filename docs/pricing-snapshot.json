@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 2,
+  "syncedAtIso": "2026-12-10T10:03:12.963Z",
+  "sources": {
+    "modelpopPricingApi": "https://modelpop.dev/api/pricing",
+    "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
+    "modelpopReliabilityApi": "https://modelpop.dev/api/public/reliability",
+    "openRouterModelsApi": "https://openrouter.ai/api/v1/models"
+  },
+  "feeAssumptions": {
+    "modelpopTopUpFeePct": 0,
+    "modelpopMinPrepaidUsd": 5,
+    "openRouterTopUpFeePct": 5.5,
+    "llmBlendedRatioInputToOutput": "3:1"
+  },
+  "counts": {
+    "modelpopLiveModels": 48,
+    "openRouterLiveModels": 474,
+    "matchedLiveLlms": 19,
+    "auditedMediaModels": 9
+  },
+  "liveLlmComparisons": [
+    {
+      "model": "claude-sonnet-5-5",
+      "openRouterId": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 0.62,
+      "modelpopOutput1M": 3.1,
+      "modelpopCacheRead1M": 0.031,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 8.1,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5-5",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "openRouterId": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 1.25,
+      "modelpopOutput1M": 6.25,
+      "modelpopCacheRead1M": 0.0625,
+      "openRouterListInput1M": 4,
+      "openRouterListOutput1M": 20,
+      "openRouterEffInput1M": 4.22,
+      "openRouterEffOutput1M": 21.1,
+      "savingsVsOpenRouterEffPct": 70.4,
+      "tenUsdBlendedTokensM": 4,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5-5",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-opus-5.5"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "openRouterId": "anthropic/claude-haiku-5.5",
+      "label": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 0.032,
+      "modelpopOutput1M": 0.16,
+      "modelpopCacheRead1M": 0.0032,
+      "openRouterListInput1M": 0.1,
+      "openRouterListOutput1M": 0.5,
+      "openRouterEffInput1M": 0.1055,
+      "openRouterEffOutput1M": 0.5275,
+      "savingsVsOpenRouterEffPct": 69.7,
+      "tenUsdBlendedTokensM": 156.3,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-haiku-5-5",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+    },
+    {
+      "model": "claude-sonnet-5",
+      "openRouterId": "anthropic/claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 0.62,
+      "modelpopOutput1M": 3.1,
+      "modelpopCacheRead1M": 0.062,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 8.1,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-sonnet-5"
+    },
+    {
+      "model": "claude-opus-5",
+      "openRouterId": "anthropic/claude-opus-5",
+      "label": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 1.55,
+      "modelpopOutput1M": 7.75,
+      "modelpopCacheRead1M": 0.155,
+      "openRouterListInput1M": 5,
+      "openRouterListOutput1M": 25,
+      "openRouterEffInput1M": 5.275,
+      "openRouterEffOutput1M": 26.375,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 3.2,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-opus-5"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "openRouterId": "openai/gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 1.8,
+      "modelpopOutput1M": 9,
+      "modelpopCacheRead1M": 0.09,
+      "openRouterListInput1M": 8,
+      "openRouterListOutput1M": 40,
+      "openRouterEffInput1M": 8.44,
+      "openRouterEffOutput1M": 42.2,
+      "savingsVsOpenRouterEffPct": 78.7,
+      "tenUsdBlendedTokensM": 2.8,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-astra",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6.2-astra"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "openRouterId": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 0.44,
+      "modelpopOutput1M": 2.2,
+      "modelpopCacheRead1M": 0.022,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 79.1,
+      "tenUsdBlendedTokensM": 11.4,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-sol",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6.2-sol"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "openRouterId": "openai/gpt-6.1-sol",
+      "label": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 0.4,
+      "modelpopOutput1M": 2,
+      "modelpopCacheRead1M": 0.02,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 81,
+      "tenUsdBlendedTokensM": 12.5,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.1-sol",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6.1-sol"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "openRouterId": "openai/gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 0.19,
+      "modelpopOutput1M": 0.95,
+      "modelpopCacheRead1M": 0.0095,
+      "openRouterListInput1M": 1,
+      "openRouterListOutput1M": 5,
+      "openRouterEffInput1M": 1.055,
+      "openRouterEffOutput1M": 5.275,
+      "savingsVsOpenRouterEffPct": 82,
+      "tenUsdBlendedTokensM": 26.3,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.1-terra",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6.1-terra"
+    },
+    {
+      "model": "gpt-6-astra",
+      "openRouterId": "openai/gpt-6-astra",
+      "label": "GPT-6 Astra",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 2.05,
+      "modelpopOutput1M": 10.25,
+      "modelpopCacheRead1M": 0.205,
+      "openRouterListInput1M": 10,
+      "openRouterListOutput1M": 50,
+      "openRouterEffInput1M": 10.55,
+      "openRouterEffOutput1M": 52.75,
+      "savingsVsOpenRouterEffPct": 80.6,
+      "tenUsdBlendedTokensM": 2.4,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6-astra",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6-astra"
+    },
+    {
+      "model": "gpt-6-sol",
+      "openRouterId": "openai/gpt-6-sol",
+      "label": "GPT-6 Sol",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 0.4,
+      "modelpopOutput1M": 2,
+      "modelpopCacheRead1M": 0.04,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 81,
+      "tenUsdBlendedTokensM": 12.5,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6-sol",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6-sol"
+    },
+    {
+      "model": "gemini-4-argon",
+      "openRouterId": "google/gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "vendor": "Google",
+      "modelpopInput1M": 0.52,
+      "modelpopOutput1M": 2.6,
+      "modelpopCacheRead1M": 0.026,
+      "openRouterListInput1M": 4,
+      "openRouterListOutput1M": 20,
+      "openRouterEffInput1M": 4.22,
+      "openRouterEffOutput1M": 21.1,
+      "savingsVsOpenRouterEffPct": 87.7,
+      "tenUsdBlendedTokensM": 9.6,
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-argon",
+      "openRouterUrl": "https://openrouter.ai/google/gemini-4-argon"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "openRouterId": "google/gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "modelpopInput1M": 0.52,
+      "modelpopOutput1M": 2.6,
+      "modelpopCacheRead1M": 0.026,
+      "openRouterListInput1M": 4,
+      "openRouterListOutput1M": 20,
+      "openRouterEffInput1M": 4.22,
+      "openRouterEffOutput1M": 21.1,
+      "savingsVsOpenRouterEffPct": 87.7,
+      "tenUsdBlendedTokensM": 9.6,
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-carbon",
+      "openRouterUrl": "https://openrouter.ai/google/gemini-4-carbon"
+    },
+    {
+      "model": "gemini-4-neon",
+      "openRouterId": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "vendor": "Google",
+      "modelpopInput1M": 1.4,
+      "modelpopOutput1M": 7,
+      "modelpopCacheRead1M": 0.07,
+      "openRouterListInput1M": 3,
+      "openRouterListOutput1M": 15,
+      "openRouterEffInput1M": 3.165,
+      "openRouterEffOutput1M": 15.825,
+      "savingsVsOpenRouterEffPct": 55.8,
+      "tenUsdBlendedTokensM": 3.6,
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-neon",
+      "openRouterUrl": "https://openrouter.ai/google/gemini-4-neon"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "openRouterId": "google/gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "modelpopInput1M": 0.4,
+      "modelpopOutput1M": 2,
+      "modelpopCacheRead1M": 0.02,
+      "openRouterListInput1M": 1.5,
+      "openRouterListOutput1M": 7.5,
+      "openRouterEffInput1M": 1.5825,
+      "openRouterEffOutput1M": 7.9125,
+      "savingsVsOpenRouterEffPct": 74.7,
+      "tenUsdBlendedTokensM": 12.5,
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-4-hydrogen",
+      "openRouterUrl": "https://openrouter.ai/google/gemini-4-hydrogen"
+    },
+    {
+      "model": "grok-4.7",
+      "openRouterId": "x-ai/grok-4.7",
+      "label": "Grok 4.7",
+      "vendor": "xAI",
+      "modelpopInput1M": 0.52,
+      "modelpopOutput1M": 1.56,
+      "modelpopCacheRead1M": 0.13,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 6,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 6.33,
+      "savingsVsOpenRouterEffPct": 75.4,
+      "tenUsdBlendedTokensM": 12.8,
+      "detailsUrl": "https://modelpop.dev/pricing/grok-4.7",
+      "openRouterUrl": "https://openrouter.ai/x-ai/grok-4.7"
+    },
+    {
+      "model": "grok-4.6",
+      "openRouterId": "x-ai/grok-4.6",
+      "label": "Grok 4.6",
+      "vendor": "xAI",
+      "modelpopInput1M": 0.52,
+      "modelpopOutput1M": 1.56,
+      "modelpopCacheRead1M": 0.13,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 6,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 6.33,
+      "savingsVsOpenRouterEffPct": 75.4,
+      "tenUsdBlendedTokensM": 12.8,
+      "detailsUrl": "https://modelpop.dev/pricing/grok-4.6",
+      "openRouterUrl": "https://openrouter.ai/x-ai/grok-4.6"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "openRouterId": "deepseek/deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "vendor": "DeepSeek",
+      "modelpopInput1M": 0.35,
+      "modelpopOutput1M": 1.05,
+      "modelpopCacheRead1M": 0.0115,
+      "openRouterListInput1M": 0.89,
+      "openRouterListOutput1M": 1.5069,
+      "openRouterEffInput1M": 0.9389,
+      "openRouterEffOutput1M": 1.5898,
+      "savingsVsOpenRouterEffPct": 52.3,
+      "tenUsdBlendedTokensM": 19,
+      "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
+      "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "openRouterId": "deepseek/deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "vendor": "DeepSeek",
+      "modelpopInput1M": 0.08,
+      "modelpopOutput1M": 0.32,
+      "modelpopCacheRead1M": 0.0016,
+      "openRouterListInput1M": 0.12,
+      "openRouterListOutput1M": 0.48,
+      "openRouterEffInput1M": 0.1266,
+      "openRouterEffOutput1M": 0.5064,
+      "savingsVsOpenRouterEffPct": 36.8,
+      "tenUsdBlendedTokensM": 71.4,
+      "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
+      "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+    }
+  ],
+  "auditedMediaComparisons": [
+    {
+      "id": "happywan",
+      "model": "happywan (Alibaba Wan 4)",
+      "category": "Video",
+      "unit": "5s 720P clip",
+      "modelpopUnitUsd": 0.28,
+      "benchmarkCompetitorName": "Alibaba Intl / Kie.ai",
+      "benchmarkCompetitorUsd": 0.5,
+      "modelpopRate": "480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)",
+      "competitorRange": "Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%)",
+      "tenUsdYield": "~35 clips (5s 720P) / ~71 clips (480P)",
+      "failurePolicy": "$0 automatic release (ledger-verified)",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Live Pricing",
+          "url": "https://modelpop.dev/pricing/happywan"
+        },
+        {
+          "label": "HappyWan vs Seedance Audit",
+          "url": "https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026"
+        }
+      ]
+    },
+    {
+      "id": "seedance-2.5",
+      "model": "seedance-2.5 / seedance-2.5-cn",
+      "category": "Video",
+      "unit": "5s 720p clip (no ref)",
+      "modelpopUnitUsd": 0.91,
+      "benchmarkCompetitorName": "WaveSpeedAI",
+      "benchmarkCompetitorUsd": 1.62,
+      "modelpopRate": "Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)",
+      "competitorRange": "Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s",
+      "tenUsdYield": "~11–13 clips (5s 720p)",
+      "failurePolicy": "$0 automatic release (no cancel trap)",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Seedance 2.5",
+          "url": "https://modelpop.dev/pricing/seedance-2.5"
+        },
+        {
+          "label": "Protoface Announcement",
+          "url": "https://www.protoface.com/newsroom/protofcae-announces-cheapest-seedance-2-5-4k"
+        },
+        {
+          "label": "WaveSpeedAI Spec",
+          "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video"
+        },
+        {
+          "label": "Kie.ai Pricing",
+          "url": "https://kie.ai/seedance-2-5?model=bytedance%2Fseedance-2-5"
+        }
+      ]
+    },
+    {
+      "id": "wan3.0-video",
+      "model": "wan3.0-video / wan3.0-video-prime",
+      "category": "Video",
+      "unit": "5s 720P clip",
+      "modelpopUnitUsd": 0.29,
+      "benchmarkCompetitorName": "Official Alibaba",
+      "benchmarkCompetitorUsd": 0.7,
+      "modelpopRate": "480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)",
+      "competitorRange": "Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s",
+      "tenUsdYield": "~34 clips (5s 720P)",
+      "failurePolicy": "$0 automatic release",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Wan 3.0",
+          "url": "https://modelpop.dev/pricing/wan3.0-video"
+        },
+        {
+          "label": "Protoface Wan 3.0",
+          "url": "https://www.protoface.com/models/alibaba-wan-3.0"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax-H3",
+      "model": "MiniMax-H3 / MiniMax-H3-Max",
+      "category": "Video",
+      "unit": "5s 768P clip",
+      "modelpopUnitUsd": 0.185,
+      "benchmarkCompetitorName": "Official MiniMax",
+      "benchmarkCompetitorUsd": 0.4,
+      "modelpopRate": "H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
+      "competitorRange": "Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s",
+      "tenUsdYield": "~54 clips (5s 768P)",
+      "failurePolicy": "$0 automatic refund",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop MiniMax-H3",
+          "url": "https://modelpop.dev/pricing/MiniMax-H3"
+        },
+        {
+          "label": "Protoface MiniMax-H3",
+          "url": "https://www.protoface.com/models/minimax-minimax-h3"
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-video-1.5",
+      "model": "grok-imagine-video-1.5",
+      "category": "Video",
+      "unit": "5s 720p clip",
+      "modelpopUnitUsd": 0.245,
+      "benchmarkCompetitorName": "Official xAI",
+      "benchmarkCompetitorUsd": 0.7,
+      "modelpopRate": "480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s",
+      "competitorRange": "Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%)",
+      "tenUsdYield": "~40 clips (5s 720p)",
+      "failurePolicy": "$0 automatic refund",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Grok Video 1.5",
+          "url": "https://modelpop.dev/pricing/grok-imagine-video-1.5"
+        }
+      ]
+    },
+    {
+      "id": "nano-banana-3",
+      "model": "nano-banana-3 (Google Flagship)",
+      "category": "Image",
+      "unit": "1 image (Native 2K)",
+      "modelpopUnitUsd": 0.019,
+      "benchmarkCompetitorName": "Google Official (2K)",
+      "benchmarkCompetitorUsd": 0.0504,
+      "modelpopRate": "1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)",
+      "competitorRange": "Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+",
+      "tenUsdYield": "~526 imgs (1K/2K) / ~416 (4K)",
+      "failurePolicy": "$0 automatic refund",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Nano Banana 3",
+          "url": "https://modelpop.dev/pricing/nano-banana-3"
+        },
+        {
+          "label": "Full Nano Banana 3 Audit",
+          "url": "https://modelpop.dev/blog/nano-banana-3-api-pricing-comparison-guide-2026"
+        }
+      ]
+    },
+    {
+      "id": "midjourney-imagine",
+      "model": "midjourney-imagine / v8.2 / v7",
+      "category": "Image",
+      "unit": "4-image grid (No Discord)",
+      "modelpopUnitUsd": 0.045,
+      "benchmarkCompetitorName": "Typical REST Wrapper",
+      "benchmarkCompetitorUsd": 0.08,
+      "modelpopRate": "Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)",
+      "competitorRange": "Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans)",
+      "tenUsdYield": "222 grids (888 imgs)",
+      "failurePolicy": "$0 automatic refund (No Discord)",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop Midjourney",
+          "url": "https://modelpop.dev/pricing/midjourney-imagine"
+        },
+        {
+          "label": "Midjourney REST Guide",
+          "url": "https://modelpop.dev/blog/midjourney-api-without-discord-pricing-2026"
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "model": "gpt-image-2.6-flare / sunburst",
+      "category": "Image",
+      "unit": "1 image (1K/2K)",
+      "modelpopUnitUsd": 0.009,
+      "benchmarkCompetitorName": "Official / Web Suites",
+      "benchmarkCompetitorUsd": 0.09,
+      "modelpopRate": "Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016",
+      "competitorRange": "Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20",
+      "tenUsdYield": "~1,111 images (Flare)",
+      "failurePolicy": "$0 automatic refund",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop GPT Image 2.6",
+          "url": "https://modelpop.dev/pricing/gpt-image-2.6-flare"
+        }
+      ]
+    },
+    {
+      "id": "nano-banana-pro",
+      "model": "nano-banana-pro / nano-banana-2.1",
+      "category": "Image",
+      "unit": "1 image (1K)",
+      "modelpopUnitUsd": 0.024,
+      "benchmarkCompetitorName": "Official / Web Suites",
+      "benchmarkCompetitorUsd": 0.14,
+      "modelpopRate": "Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img",
+      "competitorRange": "Official & web suites $0.14–$0.245/img (-80% to -88%)",
+      "tenUsdYield": "~416–555 images (1K)",
+      "failurePolicy": "$0 automatic refund",
+      "auditedDate": "2026-12-10",
+      "sources": [
+        {
+          "label": "ModelPop NanoBanana Pro",
+          "url": "https://modelpop.dev/pricing/nano-banana-pro"
+        }
+      ]
+    }
+  ],
+  "competitorWinsAndBoundaries": [
+    {
+      "scenario": "Lowest MiniMax-H3 768p Video Per-Second Rate",
+      "betterChoice": "Protoface ($0.036/s)",
+      "detail": "Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney."
+    },
+    {
+      "scenario": "Google Nano Banana 3 1K Async Batch (24h SLA)",
+      "betterChoice": "Google Official Batch API ($0.0168/1K)",
+      "detail": "If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch."
+    },
+    {
+      "scenario": "Lowest DeepSeek V4.1 Flash Spot Variant",
+      "betterChoice": "OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)",
+      "detail": "OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%."
+    },
+    {
+      "scenario": "SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing",
+      "betterChoice": "Google Vertex AI / AWS Bedrock / Direct Official APIs",
+      "detail": "Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly."
+    },
+    {
+      "scenario": "Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs",
+      "betterChoice": "Replicate or fal.ai",
+      "detail": "ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters."
+    },
+    {
+      "scenario": "300+ Long-Tail Open-Weight LLMs or BYOK Routing",
+      "betterChoice": "OpenRouter or LiteLLM Self-Hosted",
+      "detail": "If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider)."
+    }
+  ],
+  "productionReliability": {
+    "schema_version": "1.0",
+    "window_days": 30,
+    "generated_at": "2026-12-10T09:58:28Z",
+    "cache_ttl_seconds": 300,
+    "thresholds": {
+      "min_overall_samples": 30,
+      "min_modality_samples": 30,
+      "min_model_samples": 20,
+      "policy": "Delivery rates and P50/P95 render times publish automatically once each scope reaches its trailing 30-day minimum terminal job threshold to avoid noisy small-sample statistics."
+    },
+    "overall": {
+      "status": "active",
+      "total_terminal_jobs": 58,
+      "delivered_jobs": 55,
+      "failed_jobs": 3,
+      "delivery_rate_pct": 94.83,
+      "p50_finish_seconds": 145,
+      "p95_finish_seconds": 346
+    },
+    "by_modality": {
+      "video": {
+        "status": "active",
+        "total_terminal_jobs": 45,
+        "delivered_jobs": 43,
+        "failed_jobs": 2,
+        "delivery_rate_pct": 95.56,
+        "p50_finish_seconds": 152,
+        "p95_finish_seconds": 346
+      },
+      "image": {
+        "status": "collecting_baseline",
+        "min_samples_required": 30
+      }
+    },
+    "models": [],
+    "models_collecting_baseline_count": 18,
+    "refund_settlement": {
+      "status": "verified",
+      "window_days": 30,
+      "failed_jobs_30d": 3,
+      "auto_refunded_jobs_30d": 3,
+      "auto_refund_rate_pct": 100,
+      "policy_url": "https://modelpop.dev/refund-policy",
+      "recent_anonymized_proofs": [
+        {
+          "task_hash": "mp_a42a477821",
+          "settled_date": "2026-12-01",
+          "model": "seedance-2.0-mini",
+          "modality": "Video",
+          "reserved_usd": 0.1081,
+          "released_usd": 0.1081,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
+        {
+          "task_hash": "mp_5015da481b",
+          "settled_date": "2026-12-01",
+          "model": "midjourney-imagine",
+          "modality": "Image",
+          "reserved_usd": 0.1,
+          "released_usd": 0.1,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
+        {
+          "task_hash": "mp_a80ad5ebc0",
+          "settled_date": "2026-11-27",
+          "model": "wan3.0-video",
+          "modality": "Video",
+          "reserved_usd": 0.058,
+          "released_usd": 0.058,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        }
+      ]
+    },
+    "privacy_guarantees": [
+      "Aggregate 30-day async media telemetry only; zero user IDs, API keys, prompts, or generated media URLs.",
+      "Task hashes are one-way salted SHA-256 prefixes that cannot be reversed to internal task or account IDs.",
+      "Only canonical enabled public catalog models are counted; internal test slugs are excluded."
+    ]
+  }
+}

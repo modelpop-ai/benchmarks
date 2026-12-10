@@ -1,26 +1,51 @@
-# ModelPop AI — Reproducible Multimodal API Cost & Latency Benchmarks (2026)
+# 2026 Multimodal AI API Pricing Tracker & Reproducible Benchmarks (Daily Live Sync)
 
-> **Live Benchmark Dashboard:** https://modelpop-ai.github.io/benchmarks/  
-> **Raw JSON Dataset:** https://modelpop-ai.github.io/benchmarks/benchmarks.json  
-> **Independent 90-Day Uptime & Reliability Monitor:** https://modelpop-ai.github.io/status/  
+> **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Machine-Readable Daily Snapshots:** [`pricing-snapshot.json`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [`pricing-table.csv`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [`benchmarks.json`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
+> **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` ([`/.well-known/mcp.json`](https://modelpop.dev/.well-known/mcp.json))  
+> **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
-> **Request a $2 Evaluation Key:** https://github.com/modelpop-ai/modelpop-examples/discussions/2
 
-Open-source, zero-dependency benchmark CLI and automatically synced pricing dataset for verifying **ModelPop AI (`https://modelpop.dev`)** across frontier **video, image, and LLM APIs**.
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 474 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack).
 
-## 2026 Multimodal Unit-Cost Snapshot (Synced `2026-12-10`)
+---
 
-| Model | Category | ModelPop Live Price | Market / Competitor Reference | $10 Prepaid Yield |
+## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-10`)
+
+*Auto-fetched live via `node scripts/generate_site.mjs` (zero API key required). Blended savings & `$10` yield use a 3:1 input:output workload.*
+
+| Model | ModelPop Live (In / Out / 1M) | OpenRouter List (In / Out / 1M) | OpenRouter Effective (+5.5% fee) | Savings vs OR | $10 Yield (3:1) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `claude-sonnet-5-5` | **$0.62 / $3.10** | $2.00 / $10.00 | $2.11 / $10.55 | **-70.6%** | ~8.1M tokens |
+| `claude-opus-5-5` | **$1.25 / $6.25** | $4.00 / $20.00 | $4.22 / $21.10 | **-70.4%** | ~4M tokens |
+| `claude-haiku-5-5` | **$0.032 / $0.16** | $0.10 / $0.50 | $0.11 / $0.53 | **-69.7%** | ~156.3M tokens |
+| `claude-sonnet-5` | **$0.62 / $3.10** | $2.00 / $10.00 | $2.11 / $10.55 | **-70.6%** | ~8.1M tokens |
+| `claude-opus-5` | **$1.55 / $7.75** | $5.00 / $25.00 | $5.28 / $26.38 | **-70.6%** | ~3.2M tokens |
+| `gpt-6.2-astra` | **$1.80 / $9.00** | $8.00 / $40.00 | $8.44 / $42.20 | **-78.7%** | ~2.8M tokens |
+| `gpt-6.2-sol` | **$0.44 / $2.20** | $2.00 / $10.00 | $2.11 / $10.55 | **-79.1%** | ~11.4M tokens |
+| `gpt-6.1-sol` | **$0.40 / $2.00** | $2.00 / $10.00 | $2.11 / $10.55 | **-81%** | ~12.5M tokens |
+| `gpt-6.1-terra` | **$0.19 / $0.95** | $1.00 / $5.00 | $1.05 / $5.28 | **-82%** | ~26.3M tokens |
+| `gpt-6-astra` | **$2.05 / $10.25** | $10.00 / $50.00 | $10.55 / $52.75 | **-80.6%** | ~2.4M tokens |
+| `gpt-6-sol` | **$0.40 / $2.00** | $2.00 / $10.00 | $2.11 / $10.55 | **-81%** | ~12.5M tokens |
+| `gemini-4-argon` | **$0.52 / $2.60** | $4.00 / $20.00 | $4.22 / $21.10 | **-87.7%** | ~9.6M tokens |
+
+*(Full 19-model live comparison available in [`docs/pricing-snapshot.json`](./docs/pricing-snapshot.json) and [`docs/pricing-table.csv`](./docs/pricing-table.csv).)*
+
+---
+
+## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-10`)
+
+| Model | Category | ModelPop Live Price | Audited Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
-| `happywan (Alibaba Wan 4 / Black Falcon)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s, $2.52/45s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Official Global $0.0413/$0.0825/$0.165/s (32% off) · Official Intl & Kie.ai $0.05/$0.10/$0.20/s (44% off) · Protoface 480P $0.0425/s (34% off) · WaveSpeedAI 480P $0.0475/s (41% off) | ~35 clips (5s 720P) / ~71 clips (480P) |
-| `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s 720p · ~$0.93 w/ 5s ref · 4K ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
-| `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)** | Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s | ~34 clips (5s 720P) |
-| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s | ~54 clips (5s 768P) |
-| `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s · OpenArt $1.40/5s | ~40 clips (5s 720p) |
-| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans) | 222 grids (888 imgs) |
-| `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20 | ~1,111 images (Flare) |
-| `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)** | Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off) | ~526 imgs (1K/2K) / ~416 (4K) |
-| `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img | ~416–555 images (1K) |
+| `happywan (Alibaba Wan 4)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%) | ~35 clips (5s 720P) / ~71 clips (480P) |
+| `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
+| `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)** | Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s | ~34 clips (5s 720P) |
+| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s | ~54 clips (5s 768P) |
+| `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%) | ~40 clips (5s 720p) |
+| `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)** | Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+ | ~526 imgs (1K/2K) / ~416 (4K) |
+| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
+| `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20 | ~1,111 images (Flare) |
+| `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img (-80% to -88%) | ~416–555 images (1K) |
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
@@ -29,31 +54,47 @@ Open-source, zero-dependency benchmark CLI and automatically synced pricing data
 - **Failed-Job $0 Auto-Refund Proof:** `3/3` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
 
-## Reproduce Video Delivery, Image Latency, Chat TTFT & $0 Billing Locally
+---
+
+## 3. Honest Engineering Boundaries — Where Competitors Win
+
+| Workload / Requirement | Better Choice | Why |
+| :--- | :--- | :--- |
+| Lowest MiniMax-H3 768p Video Per-Second Rate | **Protoface ($0.036/s)** | Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney. |
+| Google Nano Banana 3 1K Async Batch (24h SLA) | **Google Official Batch API ($0.0168/1K)** | If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch. |
+| Lowest DeepSeek V4.1 Flash Spot Variant | **OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)** | OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%. |
+| SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing | **Google Vertex AI / AWS Bedrock / Direct Official APIs** | Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly. |
+| Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs | **Replicate or fal.ai** | ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters. |
+| 300+ Long-Tail Open-Weight LLMs or BYOK Routing | **OpenRouter or LiteLLM Self-Hosted** | If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider). |
+
+---
+
+## 4. Reproduce Independently ($0 Pricing Sync + Live Latency CLI)
 
 ```bash
 git clone https://github.com/modelpop-ai/benchmarks.git
 cd benchmarks
 
-# Async video submission, completion rate, P50/P95 render latency & file reachability
+# 1. Re-fetch live ModelPop + OpenRouter pricing & rebuild JSON/CSV/HTML ($0, no API key needed)
+node scripts/generate_site.mjs
+
+# 2. Verify live async video delivery, P50/P95 render times & file reachability
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
 
-# Image generation speed & output verification
+# 3. Verify image latency, streaming LLM TTFT & fail-closed $0 billing
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
-
-# Streaming LLM TTFT & end-to-end latency
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
-
-# Deterministic fail-closed $0 billing verification
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 ```
 
-Share your independent results openly in [GitHub Discussions](https://github.com/modelpop-ai/modelpop-examples/discussions).
+---
 
 ## Ecosystem Links
-- Live Pricing & Catalog: https://modelpop.dev/pricing
-- Drop-In 1-Line `fal.subscribe()` & `replicate.run()` Adapters: https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
-- Official Glama-Verified MCP Server: https://github.com/modelpop-ai/modelpop-mcp-server
-- n8n Community Node: https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Interactive API Cost Calculator:** https://modelpop.dev/calculator
+- **Live Pricing & Catalog:** https://modelpop.dev/pricing
+- **Hosted Remote HTTP MCP (`POST https://modelpop.dev/mcp`):** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"`
+- **Local Stdio MCP Server (npm / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **1-Line `fal.subscribe()` & `replicate.run()` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
+- **n8n Community Node:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
-*Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with ModeLoop, ModelPort, or ModelAPI.*
+*Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*

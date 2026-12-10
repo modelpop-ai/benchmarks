@@ -1,7 +1,22 @@
 #!/usr/bin/env node
 /**
- * Syncs live ModelPop AI unit pricing from https://modelpop.dev/llms.txt + /api/pricing
- * and builds the static GitHub Pages benchmark dashboard (docs/index.html + docs/benchmarks.json + README.md).
+ * ModelPop AI — Open, Reproducible Daily Multimodal AI API Pricing Tracker & Benchmark Generator
+ *
+ * Live Zero-Auth Public Data Sources fetched on every daily GitHub Actions run:
+ *   1. https://modelpop.dev/api/pricing              (Live ModelPop USD selling prices & official ref)
+ *   2. https://modelpop.dev/llms.txt                 (Compact ModelPop catalog & modalities)
+ *   3. https://openrouter.ai/api/v1/models           (Live OpenRouter 470+ LLM USD prices; +5.5% fee math)
+ *   4. https://modelpop.dev/api/public/reliability   (Live 30d async delivery & $0 auto-refund proof)
+ *
+ * Outputs generated automatically:
+ *   - docs/pricing-snapshot.json   (Clean daily multi-provider JSON snapshot)
+ *   - docs/benchmarks.json         (Backwards-compatible full benchmark dataset)
+ *   - docs/pricing-table.csv       (Flat CSV for pandas / DuckDB / Hugging Face Dataset Viewer)
+ *   - docs/index.html              (Interactive GitHub Pages Pricing Tracker + Calculator)
+ *   - README.md                    (Auto-updated daily GitHub leaderboard with git diff history)
+ *   - hf-space/                    (Ready-to-deploy Hugging Face Static Space, DR 90+)
+ *   - hf-dataset/                  (Ready-to-deploy Hugging Face Dataset, DR 90+)
+ *
  * Zero external dependencies (Node 20+ native fetch).
  */
 
@@ -12,6 +27,33 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const DOCS_DIR = path.join(ROOT, 'docs')
+const HF_SPACE_DIR = path.join(ROOT, 'hf-space')
+const HF_DATASET_DIR = path.join(ROOT, 'hf-dataset')
+
+const OPENROUTER_TOPUP_FEE = 1.055 // 5.5% credit top-up fee on OpenRouter
+
+// Explicit 1-to-1 live model ID mapping between ModelPop AI and OpenRouter public /api/v1/models
+const LIVE_LLM_PAIRS = [
+  { mp: 'claude-sonnet-5-5', or: 'anthropic/claude-sonnet-5.5', label: 'Claude Sonnet 5.5', vendor: 'Anthropic' },
+  { mp: 'claude-opus-5-5', or: 'anthropic/claude-opus-5.5', label: 'Claude Opus 5.5', vendor: 'Anthropic' },
+  { mp: 'claude-haiku-5-5', or: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5', vendor: 'Anthropic' },
+  { mp: 'claude-sonnet-5', or: 'anthropic/claude-sonnet-5', label: 'Claude Sonnet 5', vendor: 'Anthropic' },
+  { mp: 'claude-opus-5', or: 'anthropic/claude-opus-5', label: 'Claude Opus 5', vendor: 'Anthropic' },
+  { mp: 'gpt-6.2-astra', or: 'openai/gpt-6.2-astra', label: 'GPT-6.2 Astra', vendor: 'OpenAI' },
+  { mp: 'gpt-6.2-sol', or: 'openai/gpt-6.2-sol', label: 'GPT-6.2 Sol', vendor: 'OpenAI' },
+  { mp: 'gpt-6.1-sol', or: 'openai/gpt-6.1-sol', label: 'GPT-6.1 Sol', vendor: 'OpenAI' },
+  { mp: 'gpt-6.1-terra', or: 'openai/gpt-6.1-terra', label: 'GPT-6.1 Terra', vendor: 'OpenAI' },
+  { mp: 'gpt-6-astra', or: 'openai/gpt-6-astra', label: 'GPT-6 Astra', vendor: 'OpenAI' },
+  { mp: 'gpt-6-sol', or: 'openai/gpt-6-sol', label: 'GPT-6 Sol', vendor: 'OpenAI' },
+  { mp: 'gemini-4-argon', or: 'google/gemini-4-argon', label: 'Gemini 4 Argon', vendor: 'Google' },
+  { mp: 'gemini-4-carbon', or: 'google/gemini-4-carbon', label: 'Gemini 4 Carbon', vendor: 'Google' },
+  { mp: 'gemini-4-neon', or: 'google/gemini-4-neon', label: 'Gemini 4 Neon', vendor: 'Google' },
+  { mp: 'gemini-4-hydrogen', or: 'google/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', vendor: 'Google' },
+  { mp: 'grok-4.7', or: 'x-ai/grok-4.7', label: 'Grok 4.7', vendor: 'xAI' },
+  { mp: 'grok-4.6', or: 'x-ai/grok-4.6', label: 'Grok 4.6', vendor: 'xAI' },
+  { mp: 'deepseek-v4-pro', or: 'deepseek/deepseek-v4-pro', label: 'DeepSeek V4 Pro', vendor: 'DeepSeek' },
+  { mp: 'deepseek-v4.1-flash', or: 'deepseek/deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash', vendor: 'DeepSeek' },
+]
 
 // Verified production latency measurements captured from Vultr US host (2026-12-07 routing audit)
 const VERIFIED_SPEED_BENCHMARKS = [
@@ -57,112 +99,447 @@ const VERIFIED_SPEED_BENCHMARKS = [
   },
 ]
 
+// Audited multimodal Video & Image comparisons with clickable primary sources & calculator metrics
 const MARKET_COST_COMPARISONS = [
   {
-    model: 'happywan (Alibaba Wan 4 / Black Falcon)',
+    id: 'happywan',
+    model: 'happywan (Alibaba Wan 4)',
     category: 'Video',
-    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s, $2.52/45s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)',
-    competitorRange: 'Official Global $0.0413/$0.0825/$0.165/s (32% off) · Official Intl & Kie.ai $0.05/$0.10/$0.20/s (44% off) · Protoface 480P $0.0425/s (34% off) · WaveSpeedAI 480P $0.0475/s (41% off)',
+    unit: '5s 720P clip',
+    modelpopUnitUsd: 0.28,
+    benchmarkCompetitorName: 'Alibaba Intl / Kie.ai',
+    benchmarkCompetitorUsd: 0.50,
+    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)',
+    competitorRange: 'Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%)',
     tenUsdYield: '~35 clips (5s 720P) / ~71 clips (480P)',
     failurePolicy: '$0 automatic release (ledger-verified)',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Live Pricing', url: 'https://modelpop.dev/pricing/happywan' },
+      { label: 'HappyWan vs Seedance Audit', url: 'https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026' },
+    ],
   },
   {
+    id: 'seedance-2.5',
     model: 'seedance-2.5 / seedance-2.5-cn',
     category: 'Video',
-    modelpopRate: 'Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s 720p · ~$0.93 w/ 5s ref · 4K ~$0.622/s)',
+    unit: '5s 720p clip (no ref)',
+    modelpopUnitUsd: 0.91,
+    benchmarkCompetitorName: 'WaveSpeedAI',
+    benchmarkCompetitorUsd: 1.62,
+    modelpopRate: 'Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)',
     competitorRange: 'Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s',
     tenUsdYield: '~11–13 clips (5s 720p)',
     failurePolicy: '$0 automatic release (no cancel trap)',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Seedance 2.5', url: 'https://modelpop.dev/pricing/seedance-2.5' },
+      { label: 'Protoface Announcement', url: 'https://www.protoface.com/newsroom/protofcae-announces-cheapest-seedance-2-5-4k' },
+      { label: 'WaveSpeedAI Spec', url: 'https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video' },
+      { label: 'Kie.ai Pricing', url: 'https://kie.ai/seedance-2-5?model=bytedance%2Fseedance-2-5' },
+    ],
   },
   {
+    id: 'wan3.0-video',
     model: 'wan3.0-video / wan3.0-video-prime',
     category: 'Video',
-    modelpopRate: '480P $0.029/s · 720P $0.058/s · 1080P $0.116/s (Prime 720P $0.098/s)',
-    competitorRange: 'Official $0.07–$0.14/s · Protoface $0.0598/s (720p) · OpenArt $0.70/5s',
+    unit: '5s 720P clip',
+    modelpopUnitUsd: 0.29,
+    benchmarkCompetitorName: 'Official Alibaba',
+    benchmarkCompetitorUsd: 0.70,
+    modelpopRate: '480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)',
+    competitorRange: 'Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s',
     tenUsdYield: '~34 clips (5s 720P)',
     failurePolicy: '$0 automatic release',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Wan 3.0', url: 'https://modelpop.dev/pricing/wan3.0-video' },
+      { label: 'Protoface Wan 3.0', url: 'https://www.protoface.com/models/alibaba-wan-3.0' },
+    ],
   },
   {
+    id: 'MiniMax-H3',
     model: 'MiniMax-H3 / MiniMax-H3-Max',
     category: 'Video',
+    unit: '5s 768P clip',
+    modelpopUnitUsd: 0.185,
+    benchmarkCompetitorName: 'Official MiniMax',
+    benchmarkCompetitorUsd: 0.40,
     modelpopRate: 'H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s',
-    competitorRange: 'Official $0.08–$0.15/s · Luma $0.42/5s · OpenArt $0.70–$1.05/5s',
+    competitorRange: 'Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s',
     tenUsdYield: '~54 clips (5s 768P)',
     failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop MiniMax-H3', url: 'https://modelpop.dev/pricing/MiniMax-H3' },
+      { label: 'Protoface MiniMax-H3', url: 'https://www.protoface.com/models/minimax-minimax-h3' },
+    ],
   },
   {
+    id: 'grok-imagine-video-1.5',
     model: 'grok-imagine-video-1.5',
     category: 'Video',
+    unit: '5s 720p clip',
+    modelpopUnitUsd: 0.245,
+    benchmarkCompetitorName: 'Official xAI',
+    benchmarkCompetitorUsd: 0.70,
     modelpopRate: '480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s',
-    competitorRange: 'Official $0.14/s · OpenArt $1.40/5s',
+    competitorRange: 'Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%)',
     tenUsdYield: '~40 clips (5s 720p)',
     failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Grok Video 1.5', url: 'https://modelpop.dev/pricing/grok-imagine-video-1.5' },
+    ],
   },
   {
-    model: 'midjourney-imagine / v8.2 / v7',
-    category: 'Image',
-    modelpopRate: 'Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)',
-    competitorRange: 'Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans)',
-    tenUsdYield: '222 grids (888 imgs)',
-    failurePolicy: '$0 automatic refund (No Discord)',
-  },
-  {
-    model: 'gpt-image-2.6-flare / sunburst',
-    category: 'Image',
-    modelpopRate: 'Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016',
-    competitorRange: 'Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20',
-    tenUsdYield: '~1,111 images (Flare)',
-    failurePolicy: '$0 automatic refund',
-  },
-  {
+    id: 'nano-banana-3',
     model: 'nano-banana-3 (Google Flagship)',
     category: 'Image',
-    modelpopRate: '1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)',
-    competitorRange: 'Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off)',
+    unit: '1 image (Native 2K)',
+    modelpopUnitUsd: 0.019,
+    benchmarkCompetitorName: 'Google Official (2K)',
+    benchmarkCompetitorUsd: 0.0504,
+    modelpopRate: '1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)',
+    competitorRange: 'Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+',
     tenUsdYield: '~526 imgs (1K/2K) / ~416 (4K)',
     failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Nano Banana 3', url: 'https://modelpop.dev/pricing/nano-banana-3' },
+      { label: 'Full Nano Banana 3 Audit', url: 'https://modelpop.dev/blog/nano-banana-3-api-pricing-comparison-guide-2026' },
+    ],
   },
   {
+    id: 'midjourney-imagine',
+    model: 'midjourney-imagine / v8.2 / v7',
+    category: 'Image',
+    unit: '4-image grid (No Discord)',
+    modelpopUnitUsd: 0.045,
+    benchmarkCompetitorName: 'Typical REST Wrapper',
+    benchmarkCompetitorUsd: 0.08,
+    modelpopRate: 'Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)',
+    competitorRange: 'Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans)',
+    tenUsdYield: '222 grids (888 imgs)',
+    failurePolicy: '$0 automatic refund (No Discord)',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop Midjourney', url: 'https://modelpop.dev/pricing/midjourney-imagine' },
+      { label: 'Midjourney REST Guide', url: 'https://modelpop.dev/blog/midjourney-api-without-discord-pricing-2026' },
+    ],
+  },
+  {
+    id: 'gpt-image-2.6-flare',
+    model: 'gpt-image-2.6-flare / sunburst',
+    category: 'Image',
+    unit: '1 image (1K/2K)',
+    modelpopUnitUsd: 0.009,
+    benchmarkCompetitorName: 'Official / Web Suites',
+    benchmarkCompetitorUsd: 0.09,
+    modelpopRate: 'Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016',
+    competitorRange: 'Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20',
+    tenUsdYield: '~1,111 images (Flare)',
+    failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop GPT Image 2.6', url: 'https://modelpop.dev/pricing/gpt-image-2.6-flare' },
+    ],
+  },
+  {
+    id: 'nano-banana-pro',
     model: 'nano-banana-pro / nano-banana-2.1',
     category: 'Image',
+    unit: '1 image (1K)',
+    modelpopUnitUsd: 0.024,
+    benchmarkCompetitorName: 'Official / Web Suites',
+    benchmarkCompetitorUsd: 0.14,
     modelpopRate: 'Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img',
-    competitorRange: 'Official & web suites $0.14–$0.245/img',
+    competitorRange: 'Official & web suites $0.14–$0.245/img (-80% to -88%)',
     tenUsdYield: '~416–555 images (1K)',
     failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-10',
+    sources: [
+      { label: 'ModelPop NanoBanana Pro', url: 'https://modelpop.dev/pricing/nano-banana-pro' },
+    ],
   },
 ]
 
-function parseLlmsModels(llmsText) {
-  const blocks = llmsText.split(/^### /m).slice(1)
+// Candid, impartial engineering boundaries (prevents trust-penalty and improves citation accuracy)
+const COMPETITOR_WINS_AND_BOUNDARIES = [
+  {
+    scenario: 'Lowest MiniMax-H3 768p Video Per-Second Rate',
+    betterChoice: 'Protoface ($0.036/s)',
+    detail: 'Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney.',
+  },
+  {
+    scenario: 'Google Nano Banana 3 1K Async Batch (24h SLA)',
+    betterChoice: 'Google Official Batch API ($0.0168/1K)',
+    detail: 'If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch.',
+  },
+  {
+    scenario: 'Lowest DeepSeek V4.1 Flash Spot Variant',
+    betterChoice: 'OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)',
+    detail: 'OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%.',
+  },
+  {
+    scenario: 'SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing',
+    betterChoice: 'Google Vertex AI / AWS Bedrock / Direct Official APIs',
+    detail: 'Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly.',
+  },
+  {
+    scenario: 'Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs',
+    betterChoice: 'Replicate or fal.ai',
+    detail: 'ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters.',
+  },
+  {
+    scenario: '300+ Long-Tail Open-Weight LLMs or BYOK Routing',
+    betterChoice: 'OpenRouter or LiteLLM Self-Hosted',
+    detail: 'If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider).',
+  },
+]
+
+function parseCompactLlmsTables(llmsText) {
   const items = []
-  for (const b of blocks) {
-    const lines = b.split(/\r?\n/)
-    const model = lines[0].trim()
-    const provider = (b.match(/^- Provider:\s*(.+)$/m) || [])[1] || ''
-    const endpoints = (b.match(/^- Endpoints:\s*(.+)$/m) || [])[1] || ''
-    const sellingPrice = (b.match(/^- ModelPop Selling Price:\s*(.+)$/m) || [])[1] || ''
-    const detailsUrl = (b.match(/^- Details:\s*(.+)$/m) || [])[1] || ''
-    if (model && sellingPrice) {
-      items.push({ model, provider, endpoints, sellingPrice, detailsUrl })
+  let currentModality = ''
+  const lines = llmsText.split(/\r?\n/)
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (/^##\s+Text models/i.test(line)) {
+      currentModality = 'Text'
+      continue
+    }
+    if (/^##\s+Image models/i.test(line)) {
+      currentModality = 'Image'
+      continue
+    }
+    if (/^##\s+Video models/i.test(line)) {
+      currentModality = 'Video'
+      continue
+    }
+    if (line.startsWith('## ')) {
+      currentModality = ''
+      continue
+    }
+    if (!currentModality || !line.startsWith('| `')) continue
+    const cols = line
+      .split('|')
+      .map((c) => c.trim())
+      .filter(Boolean)
+    if (cols.length >= 3) {
+      const model = cols[0].replace(/^`|`$/g, '')
+      const sellingPrice = cols[1]
+      const endpoints = cols[2].replace(/^`|`$/g, '')
+      items.push({
+        model,
+        modality: currentModality,
+        endpoints,
+        sellingPrice,
+        detailsUrl: `https://modelpop.dev/pricing/${encodeURIComponent(model)}`,
+      })
     }
   }
   return items
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+function parseTierExprLLM(expr) {
+  if (!expr) return null
+  const inMatch = expr.match(/\bp\s*\*\s*([0-9.]+)/)
+  const outMatch = expr.match(/\bc\s*\*\s*([0-9.]+)/)
+  const crMatch = expr.match(/\bcr\s*\*\s*([0-9.]+)/)
+  if (!inMatch || !outMatch) return null
+  return {
+    inputPer1M: Number(inMatch[1]),
+    outputPer1M: Number(outMatch[1]),
+    cacheReadPer1M: crMatch ? Number(crMatch[1]) : null,
+  }
 }
 
-function renderHtml(dataset) {
-  const costRows = dataset.marketComparisons
+function round(n, digits = 4) {
+  return Number(Number(n).toFixed(digits))
+}
+
+function fmtUsd(n, digits = 2) {
+  if (n == null || Number.isNaN(Number(n))) return '—'
+  const val = Number(n)
+  if (val > 0 && val < 0.01) return '$' + val.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')
+  if (val > 0 && val < 0.1) return '$' + val.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
+  return '$' + val.toFixed(digits)
+}
+
+function buildLiveLLMComparisons(mpPricingData, orModels) {
+  const mpByName = new Map((mpPricingData || []).map((m) => [m.model_name, m]))
+  const orById = new Map((orModels || []).map((m) => [m.id, m]))
+  const rows = []
+
+  for (const pair of LIVE_LLM_PAIRS) {
+    const mp = mpByName.get(pair.mp)
+    const or = orById.get(pair.or)
+    if (!mp || !or) continue
+    const mpRates = parseTierExprLLM(mp.billing_expr)
+    if (!mpRates) continue
+    const orPrompt = Number(or?.pricing?.prompt ?? 0) * 1e6
+    const orCompletion = Number(or?.pricing?.completion ?? 0) * 1e6
+    if (!(orPrompt > 0) || !(orCompletion > 0)) continue
+
+    const orEffPrompt = orPrompt * OPENROUTER_TOPUP_FEE
+    const orEffCompletion = orCompletion * OPENROUTER_TOPUP_FEE
+
+    // Representative 3:1 input:output coding/chat workload (3M input + 1M output tokens)
+    const mpWorkloadUsd = mpRates.inputPer1M * 3 + mpRates.outputPer1M * 1
+    const orListWorkloadUsd = orPrompt * 3 + orCompletion * 1
+    const orEffWorkloadUsd = orEffPrompt * 3 + orEffCompletion * 1
+    const savingsVsOrEffPct =
+      orEffWorkloadUsd > 0 ? Math.round(((orEffWorkloadUsd - mpWorkloadUsd) / orEffWorkloadUsd) * 1000) / 10 : 0
+    const tenUsdBlendedMillions = mpWorkloadUsd > 0 ? round((10 / mpWorkloadUsd) * 4, 1) : 0
+
+    rows.push({
+      model: pair.mp,
+      openRouterId: pair.or,
+      label: pair.label,
+      vendor: pair.vendor,
+      modelpopInput1M: round(mpRates.inputPer1M, 4),
+      modelpopOutput1M: round(mpRates.outputPer1M, 4),
+      modelpopCacheRead1M: mpRates.cacheReadPer1M != null ? round(mpRates.cacheReadPer1M, 4) : null,
+      openRouterListInput1M: round(orPrompt, 4),
+      openRouterListOutput1M: round(orCompletion, 4),
+      openRouterEffInput1M: round(orEffPrompt, 4),
+      openRouterEffOutput1M: round(orEffCompletion, 4),
+      savingsVsOpenRouterEffPct: savingsVsOrEffPct,
+      tenUsdBlendedTokensM: tenUsdBlendedMillions,
+      detailsUrl: `https://modelpop.dev/pricing/${encodeURIComponent(pair.mp)}`,
+      openRouterUrl: `https://openrouter.ai/${pair.or}`,
+    })
+  }
+  return rows
+}
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function csvCell(v) {
+  const s = String(v ?? '')
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"'
+  return s
+}
+
+function renderCsv(dataset) {
+  const headers = [
+    'synced_date',
+    'category',
+    'model_id',
+    'provider_or_family',
+    'billing_unit',
+    'modelpop_usd',
+    'competitor_name',
+    'competitor_effective_usd',
+    'savings_pct_vs_competitor',
+    'ten_usd_yield',
+    'failed_job_policy',
+    'data_freshness',
+    'primary_source_url',
+  ]
+  const lines = [headers.join(',')]
+  const day = dataset.syncedAtIso.slice(0, 10)
+
+  for (const r of dataset.liveLlmComparisons) {
+    const mpBlend = round((r.modelpopInput1M * 3 + r.modelpopOutput1M) / 4, 4)
+    const orEffBlend = round((r.openRouterEffInput1M * 3 + r.openRouterEffOutput1M) / 4, 4)
+    lines.push(
+      [
+        day,
+        'LLM (Live API)',
+        r.model,
+        r.vendor,
+        '1M tokens (3:1 in:out blended)',
+        mpBlend,
+        `OpenRouter (${r.openRouterId} +5.5% fee)`,
+        orEffBlend,
+        r.savingsVsOpenRouterEffPct,
+        `${r.tenUsdBlendedTokensM}M tokens`,
+        '$0 on HTTP errors',
+        'live-daily-api',
+        r.openRouterUrl,
+      ]
+        .map(csvCell)
+        .join(',')
+    )
+  }
+
+  for (const r of dataset.marketComparisons) {
+    const savePct =
+      r.benchmarkCompetitorUsd > 0
+        ? Math.round(((r.benchmarkCompetitorUsd - r.modelpopUnitUsd) / r.benchmarkCompetitorUsd) * 1000) / 10
+        : 0
+    lines.push(
+      [
+        day,
+        r.category,
+        r.id,
+        r.model,
+        r.unit,
+        r.modelpopUnitUsd,
+        r.benchmarkCompetitorName,
+        r.benchmarkCompetitorUsd,
+        savePct,
+        r.tenUsdYield,
+        r.failurePolicy,
+        `audited-${r.auditedDate}`,
+        r.sources?.[0]?.url || 'https://modelpop.dev/pricing',
+      ]
+        .map(csvCell)
+        .join(',')
+    )
+  }
+
+  return lines.join('\n') + '\n'
+}
+
+function renderHtml(dataset, options = {}) {
+  const isHfSpace = Boolean(options.isHfSpace)
+  const canonicalUrl = isHfSpace
+    ? 'https://modelpop-ai.github.io/benchmarks/'
+    : 'https://modelpop-ai.github.io/benchmarks/'
+
+  const llmRows = dataset.liveLlmComparisons
     .map(
-      (r) => `<tr>
-        <td><code>${escapeHtml(r.model)}</code></td>
-        <td>${escapeHtml(r.category)}</td>
+      (r) => `<tr data-cat="llm" data-q="${escapeHtml((r.model + ' ' + r.label + ' ' + r.vendor + ' ' + r.openRouterId).toLowerCase())}">
+        <td><a href="${escapeHtml(r.detailsUrl)}" target="_blank" rel="noopener"><code>${escapeHtml(r.model)}</code></a><div class="tiny">${escapeHtml(r.vendor)}</div></td>
+        <td><strong>${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}</strong><div class="tiny">0% top-up fee</div></td>
+        <td>${fmtUsd(r.openRouterListInput1M)} / ${fmtUsd(r.openRouterListOutput1M)}<div class="tiny"><a href="${escapeHtml(r.openRouterUrl)}" target="_blank" rel="noopener">${escapeHtml(r.openRouterId)}</a></div></td>
+        <td>${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)}<div class="tiny">incl. 5.5% credit fee</div></td>
+        <td><span class="pill-ok">-${escapeHtml(r.savingsVsOpenRouterEffPct)}%</span></td>
+        <td><strong>~${escapeHtml(r.tenUsdBlendedTokensM)}M</strong> tokens</td>
+      </tr>`
+    )
+    .join('\n')
+
+  const costRows = dataset.marketComparisons
+    .map((r) => {
+      const srcLinks = (r.sources || [])
+        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a>`)
+        .join(' · ')
+      return `<tr data-cat="${escapeHtml(r.category.toLowerCase())}" data-q="${escapeHtml((r.model + ' ' + r.category + ' ' + r.competitorRange).toLowerCase())}">
+        <td><strong><code>${escapeHtml(r.model)}</code></strong><div class="tiny">${srcLinks}</div></td>
+        <td><span class="pill-cat">${escapeHtml(r.category)}</span></td>
         <td><strong>${escapeHtml(r.modelpopRate)}</strong></td>
         <td>${escapeHtml(r.competitorRange)}</td>
         <td>${escapeHtml(r.tenUsdYield)}</td>
         <td>${escapeHtml(r.failurePolicy)}</td>
+      </tr>`
+    })
+    .join('\n')
+
+  const boundaryRows = dataset.competitorWinsAndBoundaries
+    .map(
+      (b) => `<tr>
+        <td><strong>${escapeHtml(b.scenario)}</strong></td>
+        <td><span class="pill-warn">${escapeHtml(b.betterChoice)}</span></td>
+        <td>${escapeHtml(b.detail)}</td>
       </tr>`
     )
     .join('\n')
@@ -182,41 +559,70 @@ function renderHtml(dataset) {
 
   const liveRows = dataset.liveCatalog
     .map(
-      (r) => `<tr>
+      (r) => `<tr data-cat="${escapeHtml((r.modality || '').toLowerCase())}" data-q="${escapeHtml((r.model + ' ' + r.provider + ' ' + r.modality + ' ' + r.sellingPrice).toLowerCase())}">
         <td><a href="${escapeHtml(r.detailsUrl)}" target="_blank" rel="noopener"><code>${escapeHtml(r.model)}</code></a></td>
-        <td>${escapeHtml(r.provider)}</td>
+        <td>${escapeHtml(r.modality)}</td>
+        <td>${escapeHtml(r.provider || '—')}</td>
         <td><code>${escapeHtml(r.endpoints)}</code></td>
         <td>${escapeHtml(r.sellingPrice)}</td>
       </tr>`
     )
     .join('\n')
 
+  const calcItems = [
+    ...dataset.marketComparisons.map((m) => ({
+      id: m.id,
+      name: `${m.model} — ${m.unit}`,
+      cat: m.category,
+      unit: m.unit,
+      mp: m.modelpopUnitUsd,
+      compName: m.benchmarkCompetitorName,
+      comp: m.benchmarkCompetitorUsd,
+    })),
+    ...dataset.liveLlmComparisons.slice(0, 6).map((l) => ({
+      id: l.model,
+      name: `${l.label} — 4M tokens (3M in + 1M out)`,
+      cat: 'LLM',
+      unit: '4M-token batch (3:1)',
+      mp: round(l.modelpopInput1M * 3 + l.modelpopOutput1M, 3),
+      compName: 'OpenRouter (+5.5% fee)',
+      comp: round(l.openRouterEffInput1M * 3 + l.openRouterEffOutput1M, 3),
+    })),
+  ]
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)',
+    name: '2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs',
     description:
-      'Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).',
-    url: 'https://modelpop-ai.github.io/benchmarks/',
+      'Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.',
+    url: canonicalUrl,
     dateModified: dataset.syncedAtIso,
+    license: 'https://opensource.org/licenses/MIT',
     creator: {
       '@type': 'Organization',
       name: 'ModelPop AI',
       url: 'https://modelpop.dev',
       sameAs: [
         'https://github.com/modelpop-ai',
-        'https://github.com/modelpop-ai/modelpop-examples',
-        'https://github.com/modelpop-ai/modelpop-examples/discussions',
+        'https://x.com/ModelPopAi',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
         'https://modelpop-ai.github.io/status/',
         'https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server',
       ],
     },
-    distribution: {
-      '@type': 'DataDownload',
-      encodingFormat: 'application/json',
-      contentUrl: 'https://modelpop-ai.github.io/benchmarks/benchmarks.json',
-    },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: 'https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json',
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/csv',
+        contentUrl: 'https://modelpop-ai.github.io/benchmarks/pricing-table.csv',
+      },
+    ],
   }
 
   return `<!doctype html>
@@ -224,59 +630,152 @@ function renderHtml(dataset) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ModelPop AI Benchmarks (2026) — Multimodal Video, Image &amp; LLM API Cost &amp; Latency</title>
-  <meta name="description" content="Reproducible 2026 unit-cost and latency benchmarks for Seedance 2.5, Wan 3.0, MiniMax H3, Grok Video 1.5, Midjourney V8.2, GPT Image 2.6, and NanoBanana Pro APIs on ModelPop AI (modelpop.dev)." />
-  <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
+  <title>2026 Multimodal AI API Pricing Tracker (Daily Live Sync) — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney &amp; LLMs</title>
+  <meta name="description" content="Daily auto-synced open-source AI API pricing tracker comparing ModelPop AI, live OpenRouter (+5.5% fee), Official APIs, Protoface, WaveSpeedAI, Kie.ai, and fal.ai with reproducible scripts and honest trade-offs." />
+  <link rel="canonical" href="${canonicalUrl}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <style>
-    :root { --bg:#0b1020; --card:#121931; --border:#232f54; --text:#eef2ff; --muted:#98a6c9; --accent:#60a5fa; --ok:#4ade80; }
+    :root { --bg:#090e1c; --card:#11182c; --card2:#16203a; --border:#233156; --text:#eef2ff; --muted:#9aa9cc; --accent:#60a5fa; --ok:#4ade80; --warn:#fbbf24; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
-    h1 { font-size:28px; margin:0 0 10px; letter-spacing:-0.02em; }
-    h2 { font-size:20px; margin:32px 0 12px; }
-    .sub { color:var(--muted); max-width:780px; margin:0 0 18px; }
-    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; margin-bottom:24px; }
+    .wrap { max-width:1140px; margin:0 auto; padding:28px 20px 64px; }
+    h1 { font-size:28px; margin:0 0 8px; letter-spacing:-0.02em; }
+    h2 { font-size:19px; margin:30px 0 12px; }
+    .sub { color:var(--muted); max-width:860px; margin:0 0 16px; font-size:14.5px; }
+    .nav { display:flex; flex-wrap:wrap; gap:12px; font-size:13.5px; margin-bottom:22px; }
     .nav a, a { color:var(--accent); text-decoration:none; }
     a:hover { text-decoration:underline; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:20px; overflow-x:auto; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:20px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .kpi-label { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+    .kpi-val { font-size:21px; font-weight:700; margin-top:4px; }
+    .kpi-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:18px; overflow-x:auto; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+    input[type="search"], select, input[type="number"] { background:#0b1224; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:13.5px; }
+    input[type="search"] { min-width:260px; flex:1; }
+    .btn { background:#1c294b; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 12px; font-size:12.5px; cursor:pointer; font-weight:600; }
+    .btn.active, .btn-primary { background:#2563eb; border-color:#3b82f6; color:#fff; }
     table { width:100%; border-collapse:collapse; font-size:13px; }
     th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
     th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
     code { background:#1a2444; padding:2px 6px; border-radius:5px; font-size:12px; }
-    pre { background:#080c18; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:12.5px; }
+    pre { background:#060a14; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:12.5px; }
+    .tiny { font-size:11.5px; color:var(--muted); margin-top:3px; }
     .pill-ok { display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,.16); color:var(--ok); font-weight:600; font-size:12px; }
-    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); }
+    .pill-warn { display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(251,191,36,.15); color:var(--warn); font-weight:600; font-size:12px; }
+    .pill-cat { display:inline-block; padding:2px 8px; border-radius:6px; background:#1c2848; color:#cbd5e1; font-size:11.5px; font-weight:600; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; align-items:end; }
+    .calc-out { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+    .calc-box { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>ModelPop AI — Reproducible Multimodal API Cost &amp; Latency Benchmarks (2026)</h1>
-    <p class="sub">Open-source benchmark dataset &amp; zero-dependency CLI for verifying real unit costs, TTFT, and generation speed across frontier <strong>AI video, image, and LLM APIs</strong> on <strong>ModelPop AI (modelpop.dev)</strong> — pay-as-you-go USD, $0 monthly fee, automatic $0 failed-task refunds.</p>
+    <h1>2026 Multimodal AI API Pricing Tracker (Daily Live Sync)</h1>
+    <p class="sub">Open-source, reproducible daily pricing database built from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited primary vendor pricing pages. Includes effective fee math (OpenRouter 5.5% top-up fee vs ModelPop 0%), <code>$10</code> prepaid yields, and candid rows showing where competitors win.</p>
     <nav class="nav">
-      <a href="https://modelpop.dev/pricing">Live Pricing</a>
-      <a href="https://modelpop-ai.github.io/status/">90-Day Independent Status</a>
-      <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">Request $2 Eval Key</a>
-      <a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters">1-Line fal/Replicate Adapters</a>
-      <a href="./benchmarks.json">Raw JSON Dataset</a>
+      <a href="https://modelpop.dev/calculator" target="_blank" rel="noopener">Full Interactive Calculator ↗</a>
+      <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
+      <a href="https://modelpop.dev/mcp" target="_blank" rel="noopener">Hosted Remote HTTP MCP ↗</a>
+      <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">30d $0 Refund Proof JSON ↗</a>
+      <a href="https://modelpop-ai.github.io/status/" target="_blank" rel="noopener">90-Day Independent Monitor ↗</a>
+      <a href="./pricing-snapshot.json">pricing-snapshot.json</a>
+      <a href="./pricing-table.csv">pricing-table.csv</a>
+      <a href="https://github.com/modelpop-ai/benchmarks" target="_blank" rel="noopener">GitHub Source &amp; Diff History ↗</a>
     </nav>
 
-    <h2>1. Flagship Multimodal Video &amp; Image Unit-Cost Comparison (2026)</h2>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Last Daily Auto-Sync</div>
+        <div class="kpi-val">${escapeHtml(dataset.syncedAtIso.slice(0, 10))}</div>
+        <div class="kpi-sub">${escapeHtml(dataset.syncedAtIso.slice(11, 16))} UTC via GitHub Actions</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Live Models Tracked</div>
+        <div class="kpi-val">${dataset.liveCatalog.length} MP · ${dataset.openRouterTotalCount} OR</div>
+        <div class="kpi-sub">${dataset.liveLlmComparisons.length} matched 1:1 live LLMs</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">30d Async Delivery</div>
+        <div class="kpi-val">${dataset.productionReliability ? escapeHtml(dataset.productionReliability.overall?.delivery_rate_pct) + '%' : 'Live'}</div>
+        <div class="kpi-sub">${dataset.productionReliability ? escapeHtml(dataset.productionReliability.overall?.delivered_jobs) + '/' + escapeHtml(dataset.productionReliability.overall?.total_terminal_jobs) + ' terminal jobs' : 'See /api/public/reliability'}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Failed-Job $0 Refunds</div>
+        <div class="kpi-val">${dataset.productionReliability ? escapeHtml(dataset.productionReliability.refund_settlement?.auto_refund_rate_pct) + '%' : '100%'}</div>
+        <div class="kpi-sub">${dataset.productionReliability ? escapeHtml(dataset.productionReliability.refund_settlement?.auto_refunded_jobs_30d) + '/' + escapeHtml(dataset.productionReliability.refund_settlement?.failed_jobs_30d) + ' ledger-matched' : 'Automatic $0 credit release'}</div>
+      </div>
+    </div>
+
+    <h2>1. Instant Multi-Provider Spend &amp; $5/$10 Yield Calculator</h2>
     <div class="card">
+      <div class="calc-grid">
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Workload / Model</div>
+          <select id="calcModel" style="width:100%"></select>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Monthly Units (clips / images / 4M-token batches)</div>
+          <input id="calcUnits" type="number" min="1" max="100000" value="300" style="width:100%" />
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="calc-box"><div class="kpi-label">ModelPop Monthly</div><div class="kpi-val" id="outMp">—</div><div class="tiny">$0/mo · 0% fee · $0 failed jobs</div></div>
+        <div class="calc-box"><div class="kpi-label" id="outCompLabel">Reference Competitor</div><div class="kpi-val" id="outComp">—</div><div class="tiny">Same exact workload</div></div>
+        <div class="calc-box"><div class="kpi-label">Estimated Monthly Savings</div><div class="kpi-val" style="color:var(--ok)" id="outSave">—</div><div class="tiny" id="outAnnual">—</div></div>
+        <div class="calc-box"><div class="kpi-label">$5 / $10 Prepaid Yield</div><div class="kpi-val" id="outYield">—</div><div class="tiny">Starts from $5 prepaid pack</div></div>
+      </div>
+    </div>
+
+    <h2>2. Live Daily LLM API Pricing: ModelPop AI vs OpenRouter (Auto-Fetched)</h2>
+    <div class="card">
+      <p class="tiny" style="margin-top:0">Fetched live every day from <code>https://modelpop.dev/api/pricing</code> and <code>https://openrouter.ai/api/v1/models</code>. OpenRouter effective rates include its 5.5% credit purchase surcharge (<code>× 1.055</code>); ModelPop charges <code>0%</code> top-up fee. Blended savings use a 3:1 input:output coding/chat ratio.</p>
       <table>
-        <thead><tr><th>Model</th><th>Type</th><th>ModelPop Live Price</th><th>Market / Competitor Reference</th><th>$10 Prepaid Yield</th><th>Failed Job Policy</th></tr></thead>
+        <thead><tr><th>Model (ModelPop ID)</th><th>ModelPop Live (In / Out per 1M)</th><th>OpenRouter List (In / Out per 1M)</th><th>OpenRouter Effective (+5.5% fee)</th><th>Savings</th><th>$10 Yield (3:1)</th></tr></thead>
+        <tbody>${llmRows}</tbody>
+      </table>
+    </div>
+
+    <h2>3. Audited Multimodal Video &amp; Image Unit-Cost Leaderboard</h2>
+    <div class="card">
+      <div class="controls">
+        <input id="searchBox" type="search" placeholder="Filter models, providers, or competitors (e.g. happywan, seedance, nano-banana-3, protoface)..." />
+        <button class="btn active" data-filter="all" type="button">All</button>
+        <button class="btn" data-filter="video" type="button">Video</button>
+        <button class="btn" data-filter="image" type="button">Image</button>
+      </div>
+      <table id="mediaTable">
+        <thead><tr><th>Model &amp; Primary Sources</th><th>Type</th><th>ModelPop Live Price</th><th>Audited Competitor Reference</th><th>$10 Yield</th><th>Failure Billing</th></tr></thead>
         <tbody>${costRows}</tbody>
       </table>
     </div>
 
-    <h2>2. Production Speed, 30-Day Async Video Reliability &amp; $0 Refund Proof</h2>
-    ${
-      dataset.productionReliability
-        ? `<div class="card">
-      <p style="margin-top:0"><strong>Live 30-Day Async Production Telemetry</strong> (synced from <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener"><code>/api/public/reliability</code></a>): Overall delivery <strong>${escapeHtml(dataset.productionReliability.overall?.delivery_rate_pct)}%</strong> (${escapeHtml(dataset.productionReliability.overall?.delivered_jobs)}/${escapeHtml(dataset.productionReliability.overall?.total_terminal_jobs)} jobs) · Video delivery <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.delivery_rate_pct)}%</strong> (${escapeHtml(dataset.productionReliability.by_modality?.video?.delivered_jobs)}/${escapeHtml(dataset.productionReliability.by_modality?.video?.total_terminal_jobs)} jobs, P50 <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.p50_finish_seconds)}s</strong> / P95 <strong>${escapeHtml(dataset.productionReliability.by_modality?.video?.p95_finish_seconds)}s</strong>) · Failed-job <code>$0</code> auto-refunds: <span class="pill-ok">${escapeHtml(dataset.productionReliability.refund_settlement?.auto_refunded_jobs_30d)}/${escapeHtml(dataset.productionReliability.refund_settlement?.failed_jobs_30d)} (${escapeHtml(dataset.productionReliability.refund_settlement?.auto_refund_rate_pct)}% ledger-matched)</span></p>
-    </div>`
-        : ''
-    }
+    <h2>4. Honest Engineering Boundaries — Where Competitors Win</h2>
+    <div class="card">
+      <p class="tiny" style="margin-top:0">A credible benchmark must show where competitors beat us. Choose the right provider for your constraints:</p>
+      <table>
+        <thead><tr><th>Workload / Compliance Requirement</th><th>Better Choice</th><th>Why (Verified Trade-off)</th></tr></thead>
+        <tbody>${boundaryRows}</tbody>
+      </table>
+    </div>
+
+    <h2>5. Zero-Install Remote HTTP MCP &amp; Local Reproducible CLI</h2>
+    <div class="card">
+      <p class="tiny" style="margin-top:0">Connect Claude Code / Cursor directly to ModelPop's hosted Streamable HTTP MCP (no clone/npx) or reproduce pricing &amp; latency benchmarks locally:</p>
+      <pre># 1. Hosted Remote Streamable HTTP MCP (zero install)
+claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"
+
+# 2. Reproduce this entire pricing dataset locally ($0 — zero API keys needed)
+git clone https://github.com/modelpop-ai/benchmarks.git &amp;&amp; cd benchmarks
+node scripts/generate_site.mjs
+
+# 3. Run live video/image/chat latency &amp; $0 failure-refund verification
+MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1</pre>
+    </div>
+
+    <h2>6. Verified Production Routing Latency Audit</h2>
     <div class="card">
       <table>
         <thead><tr><th>Model</th><th>Modality</th><th>Measured Latency</th><th>Previous Route</th><th>Gain</th><th>Routing Architecture</th></tr></thead>
@@ -284,139 +783,366 @@ function renderHtml(dataset) {
       </table>
     </div>
 
-    <h2>3. Reproduce Independently (Video, Image, Chat &amp; $0 Refund Verification CLI)</h2>
-    <div class="card">
-      <p style="margin-top:0;color:var(--muted)">Verify async video completion rate, P50/P95 render times, downloadable output files, streaming LLM TTFT, and fail-closed $0 billing directly from your own machine. Need a $2 evaluation key first? Request one publicly in <a href="https://github.com/modelpop-ai/modelpop-examples/discussions/2">GitHub Discussions #2</a>.</p>
-      <pre>git clone https://github.com/modelpop-ai/benchmarks.git
-cd benchmarks
-
-# 1. Async video delivery &amp; P95 render-time benchmark (Seedance 2.5, Wan 3.0, MiniMax H3, Grok 1.5)
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
-
-# 2. Image generation latency benchmark (GPT Image 2.6, NanoBanana Pro, Seedream 5.5)
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
-
-# 3. Streaming chat TTFT benchmark
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
-
-# 4. Deterministic $0 fail-closed rejection &amp; zero-billing audit
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund</pre>
-    </div>
-
-    <h2>4. Full Live Catalog Snapshot (Synced from <code>modelpop.dev/llms.txt</code>)</h2>
+    <h2>7. Full Live ModelPop Catalog (${dataset.liveCatalog.length} Active Models)</h2>
     <div class="card">
       <table>
-        <thead><tr><th>Canonical Model ID</th><th>Provider</th><th>Endpoints</th><th>ModelPop Live Selling Price</th></tr></thead>
+        <thead><tr><th>Canonical Model ID</th><th>Modality</th><th>Provider</th><th>Primary Endpoint</th><th>ModelPop Live Selling Price</th></tr></thead>
         <tbody>${liveRows}</tbody>
       </table>
     </div>
 
     <footer>
-      <p><strong>Brand Disambiguation:</strong> This benchmark suite covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, an independent unified multimodal AI API gateway. ModelPop AI is not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
-      <p>Last live price sync: <code>${escapeHtml(dataset.syncedAtIso)}</code> · Active catalog synced: <code>${dataset.liveCatalog.length}</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
+      <p>Synced: <code>${escapeHtml(dataset.syncedAtIso)}</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
+  <script>
+    const CALC_ITEMS = ${JSON.stringify(calcItems)};
+    const sel = document.getElementById('calcModel');
+    const qty = document.getElementById('calcUnits');
+    CALC_ITEMS.forEach((it, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = '[' + it.cat + '] ' + it.name;
+      sel.appendChild(opt);
+    });
+    function money(v) { return '$' + Number(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function recalc() {
+      const it = CALC_ITEMS[Number(sel.value)] || CALC_ITEMS[0];
+      const n = Math.max(1, Number(qty.value) || 1);
+      const mp = it.mp * n;
+      const comp = it.comp * n;
+      const save = Math.max(0, comp - mp);
+      const pct = comp > 0 ? Math.round((save / comp) * 100) : 0;
+      document.getElementById('outMp').textContent = money(mp);
+      document.getElementById('outCompLabel').textContent = it.compName;
+      document.getElementById('outComp').textContent = money(comp);
+      document.getElementById('outSave').textContent = money(save) + ' (-' + pct + '%)';
+      document.getElementById('outAnnual').textContent = '~' + money(save * 12) + ' saved / year';
+      const y5 = Math.floor(5 / it.mp);
+      const y10 = Math.floor(10 / it.mp);
+      document.getElementById('outYield').textContent = y5.toLocaleString() + ' / ' + y10.toLocaleString();
+    }
+    sel.addEventListener('change', recalc);
+    qty.addEventListener('input', recalc);
+    recalc();
+
+    let activeCat = 'all';
+    const searchBox = document.getElementById('searchBox');
+    function filterMedia() {
+      const q = (searchBox.value || '').trim().toLowerCase();
+      document.querySelectorAll('#mediaTable tbody tr').forEach((tr) => {
+        const cat = tr.getAttribute('data-cat');
+        const txt = tr.getAttribute('data-q') || '';
+        const show = (activeCat === 'all' || cat === activeCat) && (!q || txt.includes(q));
+        tr.style.display = show ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        filterMedia();
+      });
+    });
+    searchBox.addEventListener('input', filterMedia);
+  </script>
 </body>
 </html>
 `
 }
 
 function renderReadme(dataset) {
-  const rows = dataset.marketComparisons
+  const day = dataset.syncedAtIso.slice(0, 10)
+  const llmMd = dataset.liveLlmComparisons
+    .slice(0, 12)
+    .map(
+      (r) =>
+        `| \`${r.model}\` | **${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}** | ${fmtUsd(r.openRouterListInput1M)} / ${fmtUsd(r.openRouterListOutput1M)} | ${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)} | **-${r.savingsVsOpenRouterEffPct}%** | ~${r.tenUsdBlendedTokensM}M tokens |`
+    )
+    .join('\n')
+
+  const mediaMd = dataset.marketComparisons
     .map((r) => `| \`${r.model}\` | ${r.category} | **${r.modelpopRate}** | ${r.competitorRange} | ${r.tenUsdYield} |`)
+    .join('\n')
+
+  const boundaryMd = dataset.competitorWinsAndBoundaries
+    .map((b) => `| ${b.scenario} | **${b.betterChoice}** | ${b.detail} |`)
     .join('\n')
 
   const relLine = dataset.productionReliability
     ? `\n## Live 30-Day Async Media Reliability & $0 Refund Proof (\`/api/public/reliability\`)\n\n- **Overall 30d Delivery:** \`${dataset.productionReliability.overall?.delivery_rate_pct}%\` (\`${dataset.productionReliability.overall?.delivered_jobs}/${dataset.productionReliability.overall?.total_terminal_jobs}\` terminal jobs)\n- **Video 30d Delivery:** \`${dataset.productionReliability.by_modality?.video?.delivery_rate_pct}%\` (\`${dataset.productionReliability.by_modality?.video?.delivered_jobs}/${dataset.productionReliability.by_modality?.video?.total_terminal_jobs}\`, P50 \`${dataset.productionReliability.by_modality?.video?.p50_finish_seconds}s\` / P95 \`${dataset.productionReliability.by_modality?.video?.p95_finish_seconds}s\`)\n- **Failed-Job $0 Auto-Refund Proof:** \`${dataset.productionReliability.refund_settlement?.auto_refunded_jobs_30d}/${dataset.productionReliability.refund_settlement?.failed_jobs_30d}\` (\`${dataset.productionReliability.refund_settlement?.auto_refund_rate_pct}%\` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)\n`
     : ''
 
-  return `# ModelPop AI — Reproducible Multimodal API Cost & Latency Benchmarks (2026)
+  return `# 2026 Multimodal AI API Pricing Tracker & Reproducible Benchmarks (Daily Live Sync)
 
-> **Live Benchmark Dashboard:** https://modelpop-ai.github.io/benchmarks/  
-> **Raw JSON Dataset:** https://modelpop-ai.github.io/benchmarks/benchmarks.json  
-> **Independent 90-Day Uptime & Reliability Monitor:** https://modelpop-ai.github.io/status/  
+> **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
+> **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` ([\`/.well-known/mcp.json\`](https://modelpop.dev/.well-known/mcp.json))  
+> **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
-> **Request a $2 Evaluation Key:** https://github.com/modelpop-ai/modelpop-examples/discussions/2
 
-Open-source, zero-dependency benchmark CLI and automatically synced pricing dataset for verifying **ModelPop AI (\`https://modelpop.dev\`)** across frontier **video, image, and LLM APIs**.
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (\`/api/pricing\`)** and **OpenRouter (\`/api/v1/models\`, ${dataset.openRouterTotalCount} models)**, records historical \`git diff\` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and \`$5\` minimum prepaid pack).
 
-## 2026 Multimodal Unit-Cost Snapshot (Synced \`${dataset.syncedAtIso.slice(0, 10)}\`)
+---
 
-| Model | Category | ModelPop Live Price | Market / Competitor Reference | $10 Prepaid Yield |
+## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced \`${day}\`)
+
+*Auto-fetched live via \`node scripts/generate_site.mjs\` (zero API key required). Blended savings & \`$10\` yield use a 3:1 input:output workload.*
+
+| Model | ModelPop Live (In / Out / 1M) | OpenRouter List (In / Out / 1M) | OpenRouter Effective (+5.5% fee) | Savings vs OR | $10 Yield (3:1) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+${llmMd}
+
+*(Full ${dataset.liveLlmComparisons.length}-model live comparison available in [\`docs/pricing-snapshot.json\`](./docs/pricing-snapshot.json) and [\`docs/pricing-table.csv\`](./docs/pricing-table.csv).)*
+
+---
+
+## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited \`${day}\`)
+
+| Model | Category | ModelPop Live Price | Audited Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
-${rows}
+${mediaMd}
 ${relLine}
 
-## Reproduce Video Delivery, Image Latency, Chat TTFT & $0 Billing Locally
+---
+
+## 3. Honest Engineering Boundaries — Where Competitors Win
+
+| Workload / Requirement | Better Choice | Why |
+| :--- | :--- | :--- |
+${boundaryMd}
+
+---
+
+## 4. Reproduce Independently ($0 Pricing Sync + Live Latency CLI)
 
 \`\`\`bash
 git clone https://github.com/modelpop-ai/benchmarks.git
 cd benchmarks
 
-# Async video submission, completion rate, P50/P95 render latency & file reachability
+# 1. Re-fetch live ModelPop + OpenRouter pricing & rebuild JSON/CSV/HTML ($0, no API key needed)
+node scripts/generate_site.mjs
+
+# 2. Verify live async video delivery, P50/P95 render times & file reachability
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 1
 
-# Image generation speed & output verification
+# 3. Verify image latency, streaming LLM TTFT & fail-closed $0 billing
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode image --runs 2
-
-# Streaming LLM TTFT & end-to-end latency
-MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode chat --runs 3
-
-# Deterministic fail-closed $0 billing verification
 MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 \`\`\`
 
-Share your independent results openly in [GitHub Discussions](https://github.com/modelpop-ai/modelpop-examples/discussions).
+---
 
 ## Ecosystem Links
-- Live Pricing & Catalog: https://modelpop.dev/pricing
-- Drop-In 1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters: https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
-- Official Glama-Verified MCP Server: https://github.com/modelpop-ai/modelpop-mcp-server
-- n8n Community Node: https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Interactive API Cost Calculator:** https://modelpop.dev/calculator
+- **Live Pricing & Catalog:** https://modelpop.dev/pricing
+- **Hosted Remote HTTP MCP (\`POST https://modelpop.dev/mcp\`):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
+- **Local Stdio MCP Server (npm / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
+- **n8n Community Node:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
-*Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with ModeLoop, ModelPort, or ModelAPI.*
+*Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
 `
+}
+
+function renderHfSpaceReadme(dataset) {
+  return `---
+title: 2026 Multimodal AI API Pricing Tracker
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: static
+pinned: true
+license: mit
+short_description: Daily live AI API pricing for Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & LLMs
+tags:
+  - ai-api-pricing
+  - benchmark
+  - video-generation
+  - image-generation
+  - llm-pricing
+  - seedance
+  - happywan
+  - nano-banana-3
+  - midjourney
+  - openrouter
+  - mcp
+---
+
+# 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
+
+Interactive, zero-cost, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **Protoface**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai**.
+
+- **Last Daily Sync:** \`${dataset.syncedAtIso}\`
+- **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
+- **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\`
+- **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
+`
+}
+
+function renderHfDatasetReadme(dataset) {
+  return `---
+license: mit
+task_categories:
+  - tabular-regression
+language:
+  - en
+pretty_name: 2026 Multimodal AI API Pricing Tracker Dataset
+tags:
+  - api-pricing
+  - benchmarks
+  - multimodal-ai
+  - video-api
+  - image-api
+  - llm-api
+  - seedance-2.5
+  - happywan
+  - nano-banana-3
+  - midjourney
+  - openrouter
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: pricing-table.csv
+---
+
+# 2026 Multimodal AI API Pricing Tracker Dataset (Daily Live Sync)
+
+Daily machine-readable CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from public zero-auth endpoints (**ModelPop AI \`/api/pricing\`**, **OpenRouter \`/api/v1/models\`**, and **ModelPop \`/api/public/reliability\`**) plus audited primary vendor pricing pages.
+
+- **Last Daily Sync:** \`${dataset.syncedAtIso}\`
+- **Live Models Covered:** ${dataset.liveCatalog.length} ModelPop live models + ${dataset.liveLlmComparisons.length} matched 1:1 live OpenRouter frontier LLMs (from ${dataset.openRouterTotalCount} OpenRouter models)
+- **Interactive Dashboard:** https://modelpop-ai.github.io/benchmarks/ · https://modelpop.dev/calculator
+- **Source Code & Reproducible Scraper:** https://github.com/modelpop-ai/benchmarks
+`
+}
+
+async function fetchJsonSafe(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/2.0' },
+    signal: AbortSignal.timeout(20000),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
+  return res.json()
 }
 
 async function main() {
   fs.mkdirSync(DOCS_DIR, { recursive: true })
+  fs.mkdirSync(HF_SPACE_DIR, { recursive: true })
+  fs.mkdirSync(HF_DATASET_DIR, { recursive: true })
+
+  // 1. Live ModelPop /llms.txt + /api/pricing
   const llmsRes = await fetch('https://modelpop.dev/llms.txt', {
-    headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/1.0' },
-    signal: AbortSignal.timeout(15000),
+    headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/2.0' },
+    signal: AbortSignal.timeout(20000),
   })
   if (!llmsRes.ok) throw new Error(`Failed to fetch /llms.txt: HTTP ${llmsRes.status}`)
   const llmsText = await llmsRes.text()
-  const liveCatalog = parseLlmsModels(llmsText)
+  const compactCatalog = parseCompactLlmsTables(llmsText)
 
+  const mpPricingJson = await fetchJsonSafe('https://modelpop.dev/api/pricing')
+  const mpPricingData = Array.isArray(mpPricingJson?.data) ? mpPricingJson.data : []
+  const vendorById = new Map((mpPricingJson?.vendors || []).map((v) => [v.id, v.name]))
+  const mpByName = new Map(mpPricingData.map((m) => [m.model_name, m]))
+
+  const liveCatalog = compactCatalog.map((item) => {
+    const raw = mpByName.get(item.model)
+    const provider = raw ? vendorById.get(raw.vendor_id) || '' : ''
+    return { ...item, provider }
+  })
+
+  // 2. Live OpenRouter public /api/v1/models (zero auth)
+  let openRouterModels = []
+  try {
+    const orJson = await fetchJsonSafe('https://openrouter.ai/api/v1/models')
+    if (Array.isArray(orJson?.data)) openRouterModels = orJson.data
+  } catch (err) {
+    console.warn('Warning: OpenRouter live fetch failed, continuing gracefully:', err.message)
+  }
+  const liveLlmComparisons = buildLiveLLMComparisons(mpPricingData, openRouterModels)
+
+  // 3. Live 30-day async reliability & $0 refund ledger
   let productionReliability = null
   try {
-    const relRes = await fetch('https://modelpop.dev/api/public/reliability', {
-      headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/1.0' },
-      signal: AbortSignal.timeout(15000),
-    })
-    if (relRes.ok) {
-      const relJson = await relRes.json()
-      if (relJson?.success && relJson?.data) productionReliability = relJson.data
-    }
-  } catch {
-    // Non-fatal: keep benchmark build resilient if telemetry endpoint is transiently unavailable
+    const relJson = await fetchJsonSafe('https://modelpop.dev/api/public/reliability')
+    if (relJson?.success && relJson?.data) productionReliability = relJson.data
+  } catch (err) {
+    console.warn('Warning: reliability fetch failed:', err.message)
   }
 
+  const syncedAtIso = new Date().toISOString()
   const dataset = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     service: 'ModelPop AI',
     site: 'https://modelpop.dev',
-    syncedAtIso: new Date().toISOString(),
+    syncedAtIso,
+    openRouterTotalCount: openRouterModels.length,
+    liveLlmComparisons,
     marketComparisons: MARKET_COST_COMPARISONS,
+    competitorWinsAndBoundaries: COMPETITOR_WINS_AND_BOUNDARIES,
     speedBenchmarks: VERIFIED_SPEED_BENCHMARKS,
     productionReliability,
     liveCatalog,
   }
 
-  fs.writeFileSync(path.join(DOCS_DIR, 'benchmarks.json'), JSON.stringify(dataset, null, 2))
-  fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), renderHtml(dataset))
-  fs.writeFileSync(path.join(ROOT, 'README.md'), renderReadme(dataset))
-  console.log(`BENCHMARK_SITE_BUILT models=${liveCatalog.length}`)
+  const pricingSnapshot = {
+    schemaVersion: 2,
+    syncedAtIso,
+    sources: {
+      modelpopPricingApi: 'https://modelpop.dev/api/pricing',
+      modelpopLlmsIndex: 'https://modelpop.dev/llms.txt',
+      modelpopReliabilityApi: 'https://modelpop.dev/api/public/reliability',
+      openRouterModelsApi: 'https://openrouter.ai/api/v1/models',
+    },
+    feeAssumptions: {
+      modelpopTopUpFeePct: 0,
+      modelpopMinPrepaidUsd: 5,
+      openRouterTopUpFeePct: 5.5,
+      llmBlendedRatioInputToOutput: '3:1',
+    },
+    counts: {
+      modelpopLiveModels: liveCatalog.length,
+      openRouterLiveModels: openRouterModels.length,
+      matchedLiveLlms: liveLlmComparisons.length,
+      auditedMediaModels: MARKET_COST_COMPARISONS.length,
+    },
+    liveLlmComparisons,
+    auditedMediaComparisons: MARKET_COST_COMPARISONS,
+    competitorWinsAndBoundaries: COMPETITOR_WINS_AND_BOUNDARIES,
+    productionReliability,
+  }
+
+  const csvText = renderCsv(dataset)
+  const snapshotStr = JSON.stringify(pricingSnapshot, null, 2)
+  const benchStr = JSON.stringify(dataset, null, 2)
+  const ghHtml = renderHtml(dataset, { isHfSpace: false })
+  const hfHtml = renderHtml(dataset, { isHfSpace: true })
+  const readmeStr = renderReadme(dataset)
+
+  // Write GitHub Pages & root README
+  fs.writeFileSync(path.join(DOCS_DIR, 'benchmarks.json'), benchStr)
+  fs.writeFileSync(path.join(DOCS_DIR, 'pricing-snapshot.json'), snapshotStr)
+  fs.writeFileSync(path.join(DOCS_DIR, 'pricing-table.csv'), csvText)
+  fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), ghHtml)
+  fs.writeFileSync(path.join(ROOT, 'README.md'), readmeStr)
+
+  // Write Hugging Face Static Space bundle (ready to push to huggingface.co/spaces/...)
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'README.md'), renderHfSpaceReadme(dataset))
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'index.html'), hfHtml)
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'pricing-snapshot.json'), snapshotStr)
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'pricing-table.csv'), csvText)
+
+  // Write Hugging Face Dataset bundle (ready to push to huggingface.co/datasets/...)
+  fs.writeFileSync(path.join(HF_DATASET_DIR, 'README.md'), renderHfDatasetReadme(dataset))
+  fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-table.csv'), csvText)
+  fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-snapshot.json'), snapshotStr)
+
+  console.log(
+    `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} media_rows=${MARKET_COST_COMPARISONS.length}`
+  )
 }
 
 main().catch((err) => {

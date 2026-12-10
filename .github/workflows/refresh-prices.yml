@@ -1,8 +1,8 @@
-name: Weekly Live Pricing & Benchmark Dataset Sync
+name: Daily Live Multi-Provider AI Pricing & Benchmark Sync
 
 on:
   schedule:
-    - cron: '0 2 * * 1'
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/generate_site.mjs
-      - run: |
+      - name: Fetch live ModelPop + OpenRouter pricing & rebuild snapshots
+        run: node scripts/generate_site.mjs
+      - name: Commit & push daily pricing diff
+        run: |
           git config user.name "modelpop-benchmarks-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ README.md
+          git add docs/ hf-space/ hf-dataset/ README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(benchmarks): sync live pricing snapshot $(date -u +'%Y-%m-%d') [skip ci]"
+            git commit -m "chore(pricing): daily live multi-provider pricing snapshot $(date -u +'%Y-%m-%d') [skip ci]"
             git push
+          fi
+      - name: Optional sync to Hugging Face Space & Dataset (when HF_TOKEN secret is configured)
+        if: ${{ secrets.HF_TOKEN != '' && vars.HF_USERNAME != '' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_USERNAME: ${{ vars.HF_USERNAME }}
+        run: |
+          git config --global user.name "modelpop-benchmarks-bot"
+          git config --global user.email "support@modelpop.dev"
+          # Push Static Space
+          git clone "https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/spaces/${HF_USERNAME}/multimodal-ai-api-pricing-2026" /tmp/hf-space || true
+          if [ -d /tmp/hf-space/.git ]; then
+            cp -r hf-space/* /tmp/hf-space/
+            cd /tmp/hf-space
+            git add .
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(pricing): daily live sync $(date -u +'%Y-%m-%d')"
+              git push
+            fi
+          fi
+          # Push Dataset
+          git clone "https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/datasets/${HF_USERNAME}/multimodal-ai-api-pricing-2026" /tmp/hf-dataset || true
+          if [ -d /tmp/hf-dataset/.git ]; then
+            cp -r hf-dataset/* /tmp/hf-dataset/
+            cd /tmp/hf-dataset
+            git add .
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(pricing): daily live sync $(date -u +'%Y-%m-%d')"
+              git push
+            fi
           fi
