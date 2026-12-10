@@ -677,6 +677,8 @@ function renderHtml(dataset, options = {}) {
     <p class="sub">Open-source, reproducible daily pricing database built from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited primary vendor pricing pages. Includes effective fee math (OpenRouter 5.5% top-up fee vs ModelPop 0%), <code>$10</code> prepaid yields, and candid rows showing where competitors win.</p>
     <nav class="nav">
       <a href="https://modelpop.dev/calculator" target="_blank" rel="noopener">Full Interactive Calculator ↗</a>
+      <a href="https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Space ↗</a>
+      <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
       <a href="https://modelpop.dev/mcp" target="_blank" rel="noopener">Hosted Remote HTTP MCP ↗</a>
       <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">30d $0 Refund Proof JSON ↗</a>
@@ -877,6 +879,8 @@ function renderReadme(dataset) {
   return `# 2026 Multimodal AI API Pricing Tracker & Reproducible Benchmarks (Daily Live Sync)
 
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
+> **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
 > **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` ([\`/.well-known/mcp.json\`](https://modelpop.dev/.well-known/mcp.json))  
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
@@ -956,7 +960,7 @@ colorTo: indigo
 sdk: static
 pinned: true
 license: mit
-short_description: Daily live AI API pricing for Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & LLMs
+short_description: Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs
 tags:
   - ai-api-pricing
   - benchmark

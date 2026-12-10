@@ -1,6 +1,8 @@
 # 2026 Multimodal AI API Pricing Tracker & Reproducible Benchmarks (Daily Live Sync)
 
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
+> **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Machine-Readable Daily Snapshots:** [`pricing-snapshot.json`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [`pricing-table.csv`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [`benchmarks.json`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
 > **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` ([`/.well-known/mcp.json`](https://modelpop.dev/.well-known/mcp.json))  
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
@@ -49,8 +51,8 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `94.83%` (`55/58` terminal jobs)
-- **Video 30d Delivery:** `95.56%` (`43/45`, P50 `152s` / P95 `346s`)
+- **Overall 30d Delivery:** `95.45%` (`63/66` terminal jobs)
+- **Video 30d Delivery:** `96.23%` (`51/53`, P50 `157s` / P95 `495s`)
 - **Failed-Job $0 Auto-Refund Proof:** `3/3` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
 

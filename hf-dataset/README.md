@@ -28,7 +28,7 @@ configs:
 
 Daily machine-readable CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from public zero-auth endpoints (**ModelPop AI `/api/pricing`**, **OpenRouter `/api/v1/models`**, and **ModelPop `/api/public/reliability`**) plus audited primary vendor pricing pages.
 
-- **Last Daily Sync:** `2026-12-10T10:03:12.963Z`
+- **Last Daily Sync:** `2026-12-10T10:30:46.463Z`
 - **Live Models Covered:** 48 ModelPop live models + 19 matched 1:1 live OpenRouter frontier LLMs (from 474 OpenRouter models)
 - **Interactive Dashboard:** https://modelpop-ai.github.io/benchmarks/ · https://modelpop.dev/calculator
 - **Source Code & Reproducible Scraper:** https://github.com/modelpop-ai/benchmarks
