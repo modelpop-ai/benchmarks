@@ -19,6 +19,7 @@ Open-source, zero-dependency benchmark CLI and automatically synced pricing data
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s · OpenArt $1.40/5s | ~40 clips (5s 720p) |
 | `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo plans) | 222 grids (888 imgs) |
 | `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20 | ~1,111 images (Flare) |
+| `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)** | Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off) | ~526 imgs (1K/2K) / ~416 (4K) |
 | `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img | ~416–555 images (1K) |
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-10T00:33:01.228Z",
+  "syncedAtIso": "2026-12-10T02:55:36.466Z",
   "marketComparisons": [
     {
       "model": "happywan (Alibaba Wan 4 / Black Falcon)",
@@ -61,6 +61,14 @@
       "failurePolicy": "$0 automatic refund"
     },
     {
+      "model": "nano-banana-3 (Google Flagship)",
+      "category": "Image",
+      "modelpopRate": "1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)",
+      "competitorRange": "Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off)",
+      "tenUsdYield": "~526 imgs (1K/2K) / ~416 (4K)",
+      "failurePolicy": "$0 automatic refund"
+    },
+    {
       "model": "nano-banana-pro / nano-banana-2.1",
       "category": "Image",
       "modelpopRate": "Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img",
@@ -114,7 +122,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-10T00:33:03Z",
+    "generated_at": "2026-12-10T02:54:52Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -393,6 +401,13 @@
       "endpoints": "/v1/images/generations",
       "sellingPrice": "1K $0.018/img; 2K $0.018/img; 4K $0.022/img (up to 81% below official reference)",
       "detailsUrl": "https://modelpop.dev/pricing/nano-banana-2.1"
+    },
+    {
+      "model": "nano-banana-3",
+      "provider": "NanoBanana",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "usage-based (per image) — view live rates at https://modelpop.dev/pricing/nano-banana-3",
+      "detailsUrl": "https://modelpop.dev/pricing/nano-banana-3"
     },
     {
       "model": "nano-banana-pro",

@@ -6,7 +6,7 @@
   <title>ModelPop AI Benchmarks (2026) — Multimodal Video, Image &amp; LLM API Cost &amp; Latency</title>
   <meta name="description" content="Reproducible 2026 unit-cost and latency benchmarks for Seedance 2.5, Wan 3.0, MiniMax H3, Grok Video 1.5, Midjourney V8.2, GPT Image 2.6, and NanoBanana Pro APIs on ModelPop AI (modelpop.dev)." />
   <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)","description":"Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-10T00:33:01.228Z","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://github.com/modelpop-ai/modelpop-examples","https://github.com/modelpop-ai/modelpop-examples/discussions","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/benchmarks.json"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ModelPop AI — Multimodal Video, Image & LLM API Pricing and Latency Benchmarks (2026)","description":"Open-source, reproducible unit-cost and latency benchmark dataset covering Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, Claude, GPT, DeepSeek, and Gemini APIs on ModelPop AI (modelpop.dev).","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-10T02:55:36.466Z","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://github.com/modelpop-ai/modelpop-examples","https://github.com/modelpop-ai/modelpop-examples/discussions","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/benchmarks.json"}}</script>
   <style>
     :root { --bg:#0b1020; --card:#121931; --border:#232f54; --text:#eef2ff; --muted:#98a6c9; --accent:#60a5fa; --ok:#4ade80; }
     * { box-sizing:border-box; }
@@ -98,6 +98,14 @@
         <td><strong>Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016</strong></td>
         <td>Official up to $0.09/img · HeyGen $0.098 · Firefly $0.10–$0.20</td>
         <td>~1,111 images (Flare)</td>
+        <td>$0 automatic refund</td>
+      </tr>
+<tr>
+        <td><code>nano-banana-3 (Google Flagship)</code></td>
+        <td>Image</td>
+        <td><strong>1K $0.019 · 2K $0.019 (free upgrade, 2720×1530) · 4K $0.024 (5440×3060, transparency, layer split, 14 ref imgs)</strong></td>
+        <td>Google Official $0.0336/$0.0504/$0.1134 (43%–79% off) · Google 24h Batch $0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 (47%–82% off) · fal.ai $0.0395–$0.1334+ (52%–82% off)</td>
+        <td>~526 imgs (1K/2K) / ~416 (4K)</td>
         <td>$0 automatic refund</td>
       </tr>
 <tr>
@@ -353,6 +361,12 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
         <td>1K $0.018/img; 2K $0.018/img; 4K $0.022/img (up to 81% below official reference)</td>
       </tr>
 <tr>
+        <td><a href="https://modelpop.dev/pricing/nano-banana-3" target="_blank" rel="noopener"><code>nano-banana-3</code></a></td>
+        <td>NanoBanana</td>
+        <td><code>/v1/images/generations</code></td>
+        <td>usage-based (per image) — view live rates at https://modelpop.dev/pricing/nano-banana-3</td>
+      </tr>
+<tr>
         <td><a href="https://modelpop.dev/pricing/nano-banana-pro" target="_blank" rel="noopener"><code>nano-banana-pro</code></a></td>
         <td>NanoBanana</td>
         <td><code>/v1/images/generations</code></td>
@@ -471,7 +485,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 
     <footer>
       <p><strong>Brand Disambiguation:</strong> This benchmark suite covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, an independent unified multimodal AI API gateway. ModelPop AI is not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
-      <p>Last live price sync: <code>2026-12-10T00:33:01.228Z</code> · Active catalog synced: <code>47</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p>Last live price sync: <code>2026-12-10T02:55:36.466Z</code> · Active catalog synced: <code>48</code> models · Source repo: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
 </body>
