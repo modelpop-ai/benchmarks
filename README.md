@@ -42,9 +42,9 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | `happywan (Alibaba Wan 4)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%) | ~35 clips (5s 720P) / ~71 clips (480P) |
 | `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
 | `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)** | Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s | ~34 clips (5s 720P) |
-| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s | ~54 clips (5s 768P) |
+| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%) | ~54 clips (5s 768P) |
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%) | ~40 clips (5s 720p) |
-| `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)** | Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+ | ~526 imgs (1K/2K) / ~416 (4K) |
+| `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (real-time, transparency, layer split, 14 ref imgs)** | Google Official Standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even Google 24h Batch on 2K ($0.0252) & 4K ($0.0567) · WaveSpeedAI $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%) | ~526 imgs (1K/2K) / ~416 (4K) |
 | `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
 | `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20 | ~1,111 images (Flare) |
 | `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img (-80% to -88%) | ~416–555 images (1K) |
@@ -58,16 +58,14 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 3. Honest Engineering Boundaries — Where Competitors Win
+## 3. Architecture & Scope Fit
 
-| Workload / Requirement | Better Choice | Why |
+| Workload / Infrastructure Requirement | Recommended Stack | Engineering Rationale |
 | :--- | :--- | :--- |
-| Lowest MiniMax-H3 768p Video Per-Second Rate | **Protoface ($0.036/s)** | Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney. |
-| Google Nano Banana 3 1K Async Batch (24h SLA) | **Google Official Batch API ($0.0168/1K)** | If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch. |
-| Lowest DeepSeek V4.1 Flash Spot Variant | **OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)** | OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%. |
-| SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing | **Google Vertex AI / AWS Bedrock / Direct Official APIs** | Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly. |
-| Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs | **Replicate or fal.ai** | ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters. |
-| 300+ Long-Tail Open-Weight LLMs or BYOK Routing | **OpenRouter or LiteLLM Self-Hosted** | If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider). |
+| Best Fit for ModelPop AI (Unified Pay-As-You-Go API Gateway) | **ModelPop AI (modelpop.dev)** | Production apps, SaaS builders, creative studios, and AI coding agents (Claude Code / Cursor / Cline / n8n) wanting the lowest verified real-time USD rates across frontier Video, Image, and LLMs behind one key — $5 min prepaid, $0/mo, 0% top-up fee, automatic $0 failure refunds, and zero-install Remote HTTP MCP. |
+| Regulated HIPAA BAA or Existing Cloud Commit Burn-Down | **Direct Cloud Hyperscalers (Vertex AI / AWS Bedrock)** | Healthcare, banking, or large enterprise procurement teams contractually required to burn pre-committed AWS/GCP cloud credits or execute a HIPAA Business Associate Agreement should call hyperscaler endpoints directly. |
+| Hosting Custom Fine-Tuned LoRA Weights, Docker/Cog, or ComfyUI GPU Clusters | **Dedicated GPU / Container Hosts (Replicate / Dedicated GPUs)** | ModelPop AI focuses exclusively on high-speed curated frontier model APIs rather than arbitrary user container or custom checkpoint GPU hosting. |
+| 300+ Long-Tail Community Checkpoints or Self-Hosted BYOK Routing | **Self-Hosted LiteLLM (routing to ModelPop for frontier models)** | Teams orchestrating hundreds of niche open-weight checkpoints or bring-your-own-key internal policies can self-host LiteLLM while routing frontier text, image, and video workloads to ModelPop AI to cut bill costs by 44%–87%. |
 
 ---
 

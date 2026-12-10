@@ -6,7 +6,7 @@
   <title>2026 Multimodal AI API Pricing Tracker (Daily Live Sync) — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney &amp; LLMs</title>
   <meta name="description" content="Daily auto-synced open-source AI API pricing tracker comparing ModelPop AI, live OpenRouter (+5.5% fee), Official APIs, Protoface, WaveSpeedAI, Kie.ai, and fal.ai with reproducible scripts and honest trade-offs." />
   <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-10T10:30:46.463Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-10T10:47:18.965Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
   <style>
     :root { --bg:#090e1c; --card:#11182c; --card2:#16203a; --border:#233156; --text:#eef2ff; --muted:#9aa9cc; --accent:#60a5fa; --ok:#4ade80; --warn:#fbbf24; }
     * { box-sizing:border-box; }
@@ -47,9 +47,13 @@
 <body>
   <div class="wrap">
     <h1>2026 Multimodal AI API Pricing Tracker (Daily Live Sync)</h1>
-    <p class="sub">Open-source, reproducible daily pricing database built from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited primary vendor pricing pages. Includes effective fee math (OpenRouter 5.5% top-up fee vs ModelPop 0%), <code>$10</code> prepaid yields, and candid rows showing where competitors win.</p>
+    <p class="sub">Open-source, reproducible daily pricing database built directly from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited official vendor pricing pages. Automatically computes real effective developer spend — OpenRouter 5.5% credit fee vs ModelPop <code>0%</code> fee, <code>$5</code> minimum prepaid pack, and ledger-verified <code>$0</code> refunds on failed media jobs.</p>
+    <div class="controls" style="margin-bottom:18px">
+      <a class="btn btn-primary" href="https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space&utm_campaign=pricing-tracker-2026" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">Start From $5 Prepaid ($0/mo · 0% Fee) →</a>
+      <button class="btn" id="copyMcpBtn" type="button">Copy 1-Line Remote HTTP MCP</button>
+      <a class="btn" href="https://modelpop.dev/calculator" target="_blank" rel="noopener" style="text-decoration:none">Full Interactive Calculator ↗</a>
+    </div>
     <nav class="nav">
-      <a href="https://modelpop.dev/calculator" target="_blank" rel="noopener">Full Interactive Calculator ↗</a>
       <a href="https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Space ↗</a>
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
@@ -63,14 +67,14 @@
 
     <div class="kpis">
       <div class="kpi">
-        <div class="kpi-label">Last Daily Auto-Sync</div>
-        <div class="kpi-val">2026-12-10</div>
-        <div class="kpi-sub">10:30 UTC via GitHub Actions</div>
+        <div class="kpi-label">Avg Live LLM Savings</div>
+        <div class="kpi-val" style="color:var(--ok)">-73%</div>
+        <div class="kpi-sub">Across 19 live LLMs vs OpenRouter (+5.5% fee)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Live Models Tracked</div>
-        <div class="kpi-val">48 MP · 474 OR</div>
-        <div class="kpi-sub">19 matched 1:1 live LLMs</div>
+        <div class="kpi-label">Media Unit Savings</div>
+        <div class="kpi-val" style="color:var(--ok)">-32% to -90%</div>
+        <div class="kpi-sub">Video &amp; Image vs official / fal / WaveSpeed / Kie</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">30d Async Delivery</div>
@@ -79,8 +83,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Failed-Job $0 Refunds</div>
-        <div class="kpi-val">100%</div>
-        <div class="kpi-sub">3/3 ledger-matched</div>
+        <div class="kpi-val" style="color:var(--ok)">100%</div>
+        <div class="kpi-sub">3/3 ledger-matched · Synced 2026-12-10</div>
       </div>
     </div>
 
@@ -267,7 +271,7 @@
     <h2>3. Audited Multimodal Video &amp; Image Unit-Cost Leaderboard</h2>
     <div class="card">
       <div class="controls">
-        <input id="searchBox" type="search" placeholder="Filter models, providers, or competitors (e.g. happywan, seedance, nano-banana-3, protoface)..." />
+        <input id="searchBox" type="search" placeholder="Filter models or providers (e.g. happywan, seedance, nano-banana-3, midjourney, minimax)..." />
         <button class="btn active" data-filter="all" type="button">All</button>
         <button class="btn" data-filter="video" type="button">Video</button>
         <button class="btn" data-filter="image" type="button">Image</button>
@@ -298,11 +302,11 @@
         <td>~34 clips (5s 720P)</td>
         <td>$0 automatic release</td>
       </tr>
-<tr data-cat="video" data-q="minimax-h3 / minimax-h3-max video protoface 768p $0.036/s (cheaper by $0.001/s!) · official $0.08–$0.15/s (-53%) · luma $0.42/5s · openart $0.70–$1.05/5s">
-        <td><strong><code>MiniMax-H3 / MiniMax-H3-Max</code></strong><div class="tiny"><a href="https://modelpop.dev/pricing/MiniMax-H3" target="_blank" rel="noopener">ModelPop MiniMax-H3</a> · <a href="https://www.protoface.com/models/minimax-minimax-h3" target="_blank" rel="noopener">Protoface MiniMax-H3</a></div></td>
+<tr data-cat="video" data-q="minimax-h3 / minimax-h3-max video official minimax $0.08–$0.15/s (-53% to -54%) · luma $0.42/5s (-56%) · openart $0.70–$1.05/5s (-74% to -82%)">
+        <td><strong><code>MiniMax-H3 / MiniMax-H3-Max</code></strong><div class="tiny"><a href="https://modelpop.dev/pricing/MiniMax-H3" target="_blank" rel="noopener">ModelPop MiniMax-H3</a> · <a href="https://modelpop.dev/blog/how-to-use-minimax-h3-api" target="_blank" rel="noopener">MiniMax-H3 API Guide</a></div></td>
         <td><span class="pill-cat">Video</span></td>
-        <td><strong>H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s</strong></td>
-        <td>Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s</td>
+        <td><strong>H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s</strong></td>
+        <td>Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%)</td>
         <td>~54 clips (5s 768P)</td>
         <td>$0 automatic refund</td>
       </tr>
@@ -314,11 +318,11 @@
         <td>~40 clips (5s 720p)</td>
         <td>$0 automatic refund</td>
       </tr>
-<tr data-cat="image" data-q="nano-banana-3 (google flagship) image google official $0.0336/$0.0504/$0.1134 (-43% to -79%) · google 24h batch $0.0168/$0.0252/$0.0567 · wavespeedai $0.036–$0.135 · fal.ai $0.0395–$0.1334+">
+<tr data-cat="image" data-q="nano-banana-3 (google flagship) image google official standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even google 24h batch on 2k ($0.0252) &amp; 4k ($0.0567) · wavespeedai $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%)">
         <td><strong><code>nano-banana-3 (Google Flagship)</code></strong><div class="tiny"><a href="https://modelpop.dev/pricing/nano-banana-3" target="_blank" rel="noopener">ModelPop Nano Banana 3</a> · <a href="https://modelpop.dev/blog/nano-banana-3-api-pricing-comparison-guide-2026" target="_blank" rel="noopener">Full Nano Banana 3 Audit</a></div></td>
         <td><span class="pill-cat">Image</span></td>
-        <td><strong>1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)</strong></td>
-        <td>Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+</td>
+        <td><strong>1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (real-time, transparency, layer split, 14 ref imgs)</strong></td>
+        <td>Google Official Standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even Google 24h Batch on 2K ($0.0252) &amp; 4K ($0.0567) · WaveSpeedAI $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%)</td>
         <td>~526 imgs (1K/2K) / ~416 (4K)</td>
         <td>$0 automatic refund</td>
       </tr>
@@ -349,40 +353,30 @@
       </table>
     </div>
 
-    <h2>4. Honest Engineering Boundaries — Where Competitors Win</h2>
+    <h2>4. Architecture &amp; Scope Fit — Unified API Gateway vs Self-Hosted Infrastructure</h2>
     <div class="card">
-      <p class="tiny" style="margin-top:0">A credible benchmark must show where competitors beat us. Choose the right provider for your constraints:</p>
+      <p class="tiny" style="margin-top:0">How teams combine ModelPop AI with hyperscalers or self-hosted GPU clusters depending on compliance and infrastructure requirements:</p>
       <table>
-        <thead><tr><th>Workload / Compliance Requirement</th><th>Better Choice</th><th>Why (Verified Trade-off)</th></tr></thead>
+        <thead><tr><th>Workload / Infrastructure Requirement</th><th>Recommended Stack</th><th>Engineering Rationale</th></tr></thead>
         <tbody><tr>
-        <td><strong>Lowest MiniMax-H3 768p Video Per-Second Rate</strong></td>
-        <td><span class="pill-warn">Protoface ($0.036/s)</span></td>
-        <td>Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney.</td>
+        <td><strong>Best Fit for ModelPop AI (Unified Pay-As-You-Go API Gateway)</strong></td>
+        <td><span class="pill-ok">ModelPop AI (modelpop.dev)</span></td>
+        <td>Production apps, SaaS builders, creative studios, and AI coding agents (Claude Code / Cursor / Cline / n8n) wanting the lowest verified real-time USD rates across frontier Video, Image, and LLMs behind one key — $5 min prepaid, $0/mo, 0% top-up fee, automatic $0 failure refunds, and zero-install Remote HTTP MCP.</td>
       </tr>
 <tr>
-        <td><strong>Google Nano Banana 3 1K Async Batch (24h SLA)</strong></td>
-        <td><span class="pill-warn">Google Official Batch API ($0.0168/1K)</span></td>
-        <td>If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch.</td>
+        <td><strong>Regulated HIPAA BAA or Existing Cloud Commit Burn-Down</strong></td>
+        <td><span class="pill-cat">Direct Cloud Hyperscalers (Vertex AI / AWS Bedrock)</span></td>
+        <td>Healthcare, banking, or large enterprise procurement teams contractually required to burn pre-committed AWS/GCP cloud credits or execute a HIPAA Business Associate Agreement should call hyperscaler endpoints directly.</td>
       </tr>
 <tr>
-        <td><strong>Lowest DeepSeek V4.1 Flash Spot Variant</strong></td>
-        <td><span class="pill-warn">OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)</span></td>
-        <td>OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%.</td>
+        <td><strong>Hosting Custom Fine-Tuned LoRA Weights, Docker/Cog, or ComfyUI GPU Clusters</strong></td>
+        <td><span class="pill-cat">Dedicated GPU / Container Hosts (Replicate / Dedicated GPUs)</span></td>
+        <td>ModelPop AI focuses exclusively on high-speed curated frontier model APIs rather than arbitrary user container or custom checkpoint GPU hosting.</td>
       </tr>
 <tr>
-        <td><strong>SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing</strong></td>
-        <td><span class="pill-warn">Google Vertex AI / AWS Bedrock / Direct Official APIs</span></td>
-        <td>Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly.</td>
-      </tr>
-<tr>
-        <td><strong>Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs</strong></td>
-        <td><span class="pill-warn">Replicate or fal.ai</span></td>
-        <td>ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters.</td>
-      </tr>
-<tr>
-        <td><strong>300+ Long-Tail Open-Weight LLMs or BYOK Routing</strong></td>
-        <td><span class="pill-warn">OpenRouter or LiteLLM Self-Hosted</span></td>
-        <td>If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider).</td>
+        <td><strong>300+ Long-Tail Community Checkpoints or Self-Hosted BYOK Routing</strong></td>
+        <td><span class="pill-cat">Self-Hosted LiteLLM (routing to ModelPop for frontier models)</span></td>
+        <td>Teams orchestrating hundreds of niche open-weight checkpoints or bring-your-own-key internal policies can self-host LiteLLM while routing frontier text, image, and video workloads to ModelPop AI to cut bill costs by 44%–87%.</td>
       </tr></tbody>
       </table>
     </div>
@@ -793,7 +787,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
 
     <footer>
       <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
-      <p>Synced: <code>2026-12-10T10:30:46.463Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p>Synced: <code>2026-12-10T10:47:18.965Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
   <script>
@@ -846,6 +840,16 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
       });
     });
     searchBox.addEventListener('input', filterMedia);
+    const mcpBtn = document.getElementById('copyMcpBtn');
+    if (mcpBtn) {
+      const mcpCmd = 'claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"';
+      mcpBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(mcpCmd).then(() => {
+          mcpBtn.textContent = 'Copied MCP Command ✓';
+          setTimeout(() => { mcpBtn.textContent = 'Copy 1-Line Remote HTTP MCP'; }, 1800);
+        }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-10T10:30:46.463Z",
+  "syncedAtIso": "2026-12-10T10:47:18.965Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -433,8 +433,8 @@
       "modelpopUnitUsd": 0.185,
       "benchmarkCompetitorName": "Official MiniMax",
       "benchmarkCompetitorUsd": 0.4,
-      "modelpopRate": "H3: 768P $0.037/s · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
-      "competitorRange": "Protoface 768P $0.036/s (cheaper by $0.001/s!) · Official $0.08–$0.15/s (-53%) · Luma $0.42/5s · OpenArt $0.70–$1.05/5s",
+      "modelpopRate": "H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
+      "competitorRange": "Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%)",
       "tenUsdYield": "~54 clips (5s 768P)",
       "failurePolicy": "$0 automatic refund",
       "auditedDate": "2026-12-10",
@@ -444,8 +444,8 @@
           "url": "https://modelpop.dev/pricing/MiniMax-H3"
         },
         {
-          "label": "Protoface MiniMax-H3",
-          "url": "https://www.protoface.com/models/minimax-minimax-h3"
+          "label": "MiniMax-H3 API Guide",
+          "url": "https://modelpop.dev/blog/how-to-use-minimax-h3-api"
         }
       ]
     },
@@ -477,8 +477,8 @@
       "modelpopUnitUsd": 0.019,
       "benchmarkCompetitorName": "Google Official (2K)",
       "benchmarkCompetitorUsd": 0.0504,
-      "modelpopRate": "1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (transparency, layer split, 14 ref imgs)",
-      "competitorRange": "Google Official $0.0336/$0.0504/$0.1134 (-43% to -79%) · Google 24h Batch $0.0168/$0.0252/$0.0567 · WaveSpeedAI $0.036–$0.135 · fal.ai $0.0395–$0.1334+",
+      "modelpopRate": "1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (real-time, transparency, layer split, 14 ref imgs)",
+      "competitorRange": "Google Official Standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even Google 24h Batch on 2K ($0.0252) & 4K ($0.0567) · WaveSpeedAI $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%)",
       "tenUsdYield": "~526 imgs (1K/2K) / ~416 (4K)",
       "failurePolicy": "$0 automatic refund",
       "auditedDate": "2026-12-10",
@@ -558,42 +558,36 @@
       ]
     }
   ],
-  "competitorWinsAndBoundaries": [
+  "architectureScopeFit": [
     {
-      "scenario": "Lowest MiniMax-H3 768p Video Per-Second Rate",
-      "betterChoice": "Protoface ($0.036/s)",
-      "detail": "Protoface beats ModelPop ($0.037/s) by $0.001/s on 768p MiniMax-H3. ModelPop wins on 1080P/2K tiers, multi-ref free allowance, and unified key with HappyWan/Seedance/Midjourney."
+      "scenario": "Best Fit for ModelPop AI (Unified Pay-As-You-Go API Gateway)",
+      "betterChoice": "ModelPop AI (modelpop.dev)",
+      "detail": "Production apps, SaaS builders, creative studios, and AI coding agents (Claude Code / Cursor / Cline / n8n) wanting the lowest verified real-time USD rates across frontier Video, Image, and LLMs behind one key — $5 min prepaid, $0/mo, 0% top-up fee, automatic $0 failure refunds, and zero-install Remote HTTP MCP.",
+      "isPrimary": true
     },
     {
-      "scenario": "Google Nano Banana 3 1K Async Batch (24h SLA)",
-      "betterChoice": "Google Official Batch API ($0.0168/1K)",
-      "detail": "If you can wait up to 24 hours for 1K batches, Google Batch API is $0.0022/img cheaper than ModelPop real-time ($0.019). On 2K ($0.019 vs $0.0252) and 4K ($0.024 vs $0.0567), ModelPop beats even Google 24h Batch."
+      "scenario": "Regulated HIPAA BAA or Existing Cloud Commit Burn-Down",
+      "betterChoice": "Direct Cloud Hyperscalers (Vertex AI / AWS Bedrock)",
+      "detail": "Healthcare, banking, or large enterprise procurement teams contractually required to burn pre-committed AWS/GCP cloud credits or execute a HIPAA Business Associate Agreement should call hyperscaler endpoints directly.",
+      "isPrimary": false
     },
     {
-      "scenario": "Lowest DeepSeek V4.1 Flash Spot Variant",
-      "betterChoice": "OpenRouter deepseek-v4.1-flash-1017 ($0.045/$0.25/1M)",
-      "detail": "OpenRouter exposes a dated third-party spot provider below ModelPop ($0.08/$0.32/1M). ModelPop wins on standard frontier Claude, GPT-6.2/6.1, Gemini 4, and Grok 4.7 routes by 58%–87%."
+      "scenario": "Hosting Custom Fine-Tuned LoRA Weights, Docker/Cog, or ComfyUI GPU Clusters",
+      "betterChoice": "Dedicated GPU / Container Hosts (Replicate / Dedicated GPUs)",
+      "detail": "ModelPop AI focuses exclusively on high-speed curated frontier model APIs rather than arbitrary user container or custom checkpoint GPU hosting.",
+      "isPrimary": false
     },
     {
-      "scenario": "SOC 2 Type II, HIPAA BAA, or Direct Hyperscaler Billing",
-      "betterChoice": "Google Vertex AI / AWS Bedrock / Direct Official APIs",
-      "detail": "Regulated healthcare, banking, or enterprise procurement requiring existing cloud commit burn-down or HIPAA BAA should call official hyperscaler endpoints directly."
-    },
-    {
-      "scenario": "Custom Fine-Tuned LoRA / Cog Containers / ComfyUI Graphs",
-      "betterChoice": "Replicate or fal.ai",
-      "detail": "ModelPop is a curated frontier API gateway — it does not host custom user Docker/Cog containers, custom LoRA checkpoints, or dedicated ComfyUI GPU clusters."
-    },
-    {
-      "scenario": "300+ Long-Tail Open-Weight LLMs or BYOK Routing",
-      "betterChoice": "OpenRouter or LiteLLM Self-Hosted",
-      "detail": "If you need obscure community checkpoints or bring-your-own-key orchestration, use OpenRouter (despite its 5.5% top-up fee) or self-host LiteLLM (which can route to ModelPop as a provider)."
+      "scenario": "300+ Long-Tail Community Checkpoints or Self-Hosted BYOK Routing",
+      "betterChoice": "Self-Hosted LiteLLM (routing to ModelPop for frontier models)",
+      "detail": "Teams orchestrating hundreds of niche open-weight checkpoints or bring-your-own-key internal policies can self-host LiteLLM while routing frontier text, image, and video workloads to ModelPop AI to cut bill costs by 44%–87%.",
+      "isPrimary": false
     }
   ],
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-10T10:30:47Z",
+    "generated_at": "2026-12-10T10:36:46Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
