@@ -960,7 +960,7 @@ colorTo: indigo
 sdk: static
 pinned: true
 license: mit
-short_description: Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs
+short_description: "Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs"
 tags:
   - ai-api-pricing
   - benchmark

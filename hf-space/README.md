@@ -6,7 +6,7 @@ colorTo: indigo
 sdk: static
 pinned: true
 license: mit
-short_description: Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs
+short_description: "Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs"
 tags:
   - ai-api-pricing
   - benchmark
@@ -25,7 +25,7 @@ tags:
 
 Interactive, zero-cost, open-source pricing tracker comparing **ModelPop AI (`https://modelpop.dev`)** live USD pricing against live **OpenRouter API (`/api/v1/models`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **Protoface**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai**.
 
-- **Last Daily Sync:** `2026-12-10T10:30:46.463Z`
+- **Last Daily Sync:** `2026-12-10T10:36:45.911Z`
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp`
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
