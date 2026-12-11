@@ -27,33 +27,60 @@ jobs:
             git commit -m "chore(pricing): daily live multi-provider pricing snapshot $(date -u +'%Y-%m-%d') [skip ci]"
             git push
           fi
-      - name: Optional sync to Hugging Face Space & Dataset (when HF_TOKEN secret is configured)
-        if: ${{ secrets.HF_TOKEN != '' && vars.HF_USERNAME != '' }}
+      - name: Sync to Hugging Face Space & Dataset (DR 90+ Mirror)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_USERNAME: ${{ vars.HF_USERNAME }}
         run: |
+          set -euo pipefail
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "HF_TOKEN secret not set; skipping Hugging Face mirror sync."
+            exit 0
+          fi
+          HF_USER="${HF_USERNAME:-modelpop-ai}"
           git config --global user.name "modelpop-benchmarks-bot"
           git config --global user.email "support@modelpop.dev"
-          # Push Static Space
-          git clone "https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/spaces/${HF_USERNAME}/multimodal-ai-api-pricing-2026" /tmp/hf-space || true
-          if [ -d /tmp/hf-space/.git ]; then
-            cp -r hf-space/* /tmp/hf-space/
+          ASKPASS_SCRIPT="$(mktemp)"
+          chmod 700 "$ASKPASS_SCRIPT"
+          cat <<'EOF' > "$ASKPASS_SCRIPT"
+          #!/usr/bin/env sh
+          case "$1" in
+            *Username*) echo "${HF_USER_ENV}" ;;
+            *Password*) echo "${HF_TOKEN_ENV}" ;;
+          esac
+          EOF
+          export GIT_ASKPASS="$ASKPASS_SCRIPT"
+          export GIT_TERMINAL_PROMPT=0
+          export HF_USER_ENV="$HF_USER"
+          export HF_TOKEN_ENV="$HF_TOKEN"
+
+          # 1. Sync Hugging Face Static Space
+          git clone "https://huggingface.co/spaces/${HF_USER}/multimodal-ai-api-pricing-2026" /tmp/hf-space
+          cp -f hf-space/index.html hf-space/README.md hf-space/pricing-snapshot.json hf-space/pricing-table.csv /tmp/hf-space/
+          (
             cd /tmp/hf-space
-            git add .
+            git add index.html README.md pricing-snapshot.json pricing-table.csv
             if ! git diff --cached --quiet; then
               git commit -m "chore(pricing): daily live sync $(date -u +'%Y-%m-%d')"
-              git push
+              git push origin main
+              echo "HF_SPACE_SYNCED=updated"
+            else
+              echo "HF_SPACE_SYNCED=up-to-date"
             fi
-          fi
-          # Push Dataset
-          git clone "https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/datasets/${HF_USERNAME}/multimodal-ai-api-pricing-2026" /tmp/hf-dataset || true
-          if [ -d /tmp/hf-dataset/.git ]; then
-            cp -r hf-dataset/* /tmp/hf-dataset/
+          )
+
+          # 2. Sync Hugging Face Dataset
+          git clone "https://huggingface.co/datasets/${HF_USER}/multimodal-ai-api-pricing-2026" /tmp/hf-dataset
+          cp -f hf-dataset/README.md hf-dataset/pricing-table.csv hf-dataset/pricing-snapshot.json /tmp/hf-dataset/
+          (
             cd /tmp/hf-dataset
-            git add .
+            git add README.md pricing-table.csv pricing-snapshot.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(pricing): daily live sync $(date -u +'%Y-%m-%d')"
-              git push
+              git push origin main
+              echo "HF_DATASET_SYNCED=updated"
+            else
+              echo "HF_DATASET_SYNCED=up-to-date"
             fi
-          fi
+          )
+          rm -f "$ASKPASS_SCRIPT"
