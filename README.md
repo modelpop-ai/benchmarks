@@ -8,7 +8,7 @@
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 
-Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 474 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack).
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 472 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack).
 
 ---
 
@@ -42,11 +42,11 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | `happywan (Alibaba Wan 4)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%) | ~35 clips (5s 720P) / ~71 clips (480P) |
 | `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
 | `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)** | Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s | ~34 clips (5s 720P) |
-| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s** | Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%) | ~54 clips (5s 768P) |
+| `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (up to 9 ref imgs free) · H3-Max 4K $0.144/s** | Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%) | ~54 clips (5s 768P) |
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%) | ~40 clips (5s 720p) |
 | `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (real-time, transparency, layer split, 14 ref imgs)** | Google Official Standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even Google 24h Batch on 2K ($0.0252) & 4K ($0.0567) · WaveSpeedAI $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%) | ~526 imgs (1K/2K) / ~416 (4K) |
-| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
-| `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016** | Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20 | ~1,111 images (Flare) |
+| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2 $0.045 (1K) / $0.056 (2K --hd) · Sync v7 $0.045 (1K)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
+| `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012 (1K/2K), $0.016 (4K)** | Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — Flare 83%–92% off, Sunburst 77%–89% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20 | ~1,111 images (Flare) |
 | `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img (-80% to -88%) | ~416–555 images (1K) |
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)

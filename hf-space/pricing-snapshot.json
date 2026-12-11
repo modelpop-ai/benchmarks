@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-11T07:43:26.678Z",
+  "syncedAtIso": "2026-12-11T13:05:01.908Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 48,
-    "openRouterLiveModels": 474,
+    "openRouterLiveModels": 472,
     "matchedLiveLlms": 19,
     "auditedMediaModels": 9
   },
@@ -317,11 +317,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.35,
-      "openRouterListOutput1M": 1.5015,
-      "openRouterEffInput1M": 0.3692,
-      "openRouterEffOutput1M": 1.5841,
-      "savingsVsOpenRouterEffPct": 22,
+      "openRouterListInput1M": 0.7657,
+      "openRouterListOutput1M": 1.5793,
+      "openRouterEffInput1M": 0.8078,
+      "openRouterEffOutput1M": 1.6662,
+      "savingsVsOpenRouterEffPct": 48.7,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -334,11 +334,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.0498,
-      "openRouterListOutput1M": 0.1992,
-      "openRouterEffInput1M": 0.0525,
-      "openRouterEffOutput1M": 0.2102,
-      "savingsVsOpenRouterEffPct": -52.3,
+      "openRouterListInput1M": 0.12,
+      "openRouterListOutput1M": 0.48,
+      "openRouterEffInput1M": 0.1266,
+      "openRouterEffOutput1M": 0.5064,
+      "savingsVsOpenRouterEffPct": 36.8,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -433,11 +433,11 @@
       "modelpopUnitUsd": 0.185,
       "benchmarkCompetitorName": "Official MiniMax",
       "benchmarkCompetitorUsd": 0.4,
-      "modelpopRate": "H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (extra ref imgs free) · H3-Max 4K $0.144/s",
+      "modelpopRate": "H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (up to 9 ref imgs free) · H3-Max 4K $0.144/s",
       "competitorRange": "Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%)",
       "tenUsdYield": "~54 clips (5s 768P)",
       "failurePolicy": "$0 automatic refund",
-      "auditedDate": "2026-12-10",
+      "auditedDate": "2026-12-11",
       "sources": [
         {
           "label": "ModelPop MiniMax-H3",
@@ -501,11 +501,11 @@
       "modelpopUnitUsd": 0.045,
       "benchmarkCompetitorName": "Typical REST Wrapper",
       "benchmarkCompetitorUsd": 0.08,
-      "modelpopRate": "Async 4-img grid $0.045/grid · Sync v8.2/v7 $0.045 (1K), $0.056 (2K HD)",
+      "modelpopRate": "Async 4-img grid $0.045/grid · Sync v8.2 $0.045 (1K) / $0.056 (2K --hd) · Sync v7 $0.045 (1K)",
       "competitorRange": "Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans)",
       "tenUsdYield": "222 grids (888 imgs)",
       "failurePolicy": "$0 automatic refund (No Discord)",
-      "auditedDate": "2026-12-10",
+      "auditedDate": "2026-12-11",
       "sources": [
         {
           "label": "ModelPop Midjourney",
@@ -523,13 +523,13 @@
       "category": "Image",
       "unit": "1 image (1K/2K)",
       "modelpopUnitUsd": 0.009,
-      "benchmarkCompetitorName": "Official / Web Suites",
-      "benchmarkCompetitorUsd": 0.09,
-      "modelpopRate": "Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012–$0.016",
-      "competitorRange": "Official up to $0.09/img (-78% to -90%) · HeyGen $0.098 · Adobe Firefly $0.10–$0.20",
+      "benchmarkCompetitorName": "Official 2K Ref",
+      "benchmarkCompetitorUsd": 0.10704,
+      "modelpopRate": "Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012 (1K/2K), $0.016 (4K)",
+      "competitorRange": "Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — Flare 83%–92% off, Sunburst 77%–89% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20",
       "tenUsdYield": "~1,111 images (Flare)",
       "failurePolicy": "$0 automatic refund",
-      "auditedDate": "2026-12-10",
+      "auditedDate": "2026-12-11",
       "sources": [
         {
           "label": "ModelPop GPT Image 2.6",
@@ -587,7 +587,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-11T07:43:26Z",
+    "generated_at": "2026-12-11T13:00:43Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
