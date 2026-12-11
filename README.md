@@ -12,7 +12,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-10`)
+## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-11`)
 
 *Auto-fetched live via `node scripts/generate_site.mjs` (zero API key required). Blended savings & `$10` yield use a 3:1 input:output workload.*
 
@@ -35,7 +35,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-10`)
+## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-11`)
 
 | Model | Category | ModelPop Live Price | Audited Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
@@ -51,7 +51,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `95.45%` (`63/66` terminal jobs)
+- **Overall 30d Delivery:** `95.77%` (`68/71` terminal jobs)
 - **Video 30d Delivery:** `96.23%` (`51/53`, P50 `157s` / P95 `495s`)
 - **Failed-Job $0 Auto-Refund Proof:** `3/3` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 

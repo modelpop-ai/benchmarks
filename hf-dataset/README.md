@@ -36,7 +36,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 ---
 
-## Verified Highlights (Synced `2026-12-10` · 28/28 Models Tracked)
+## Verified Highlights (Synced `2026-12-11` · 28/28 Models Tracked)
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
@@ -65,4 +65,4 @@ df = ds.to_pandas()
 print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pct_vs_competitor"]])
 ```
 
-*Last Daily Sync: `2026-12-10T10:47:18.965Z` · Live Coverage: 48 ModelPop models + 19 matched 1:1 live OpenRouter LLMs (from 474 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-11T06:10:14.804Z` · Live Coverage: 48 ModelPop models + 19 matched 1:1 live OpenRouter LLMs (from 474 OpenRouter models) · License: MIT.*

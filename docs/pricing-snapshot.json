@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-10T10:47:18.965Z",
+  "syncedAtIso": "2026-12-11T06:10:14.804Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -317,11 +317,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.89,
-      "openRouterListOutput1M": 1.5069,
-      "openRouterEffInput1M": 0.9389,
-      "openRouterEffOutput1M": 1.5898,
-      "savingsVsOpenRouterEffPct": 52.3,
+      "openRouterListInput1M": 0.3905,
+      "openRouterListOutput1M": 1.5721,
+      "openRouterEffInput1M": 0.412,
+      "openRouterEffOutput1M": 1.6586,
+      "savingsVsOpenRouterEffPct": 27.5,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -334,11 +334,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.12,
-      "openRouterListOutput1M": 0.48,
-      "openRouterEffInput1M": 0.1266,
-      "openRouterEffOutput1M": 0.5064,
-      "savingsVsOpenRouterEffPct": 36.8,
+      "openRouterListInput1M": 0.0498,
+      "openRouterListOutput1M": 0.1992,
+      "openRouterEffInput1M": 0.0525,
+      "openRouterEffOutput1M": 0.2102,
+      "savingsVsOpenRouterEffPct": -52.3,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -587,7 +587,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-10T10:36:46Z",
+    "generated_at": "2026-12-11T06:10:14Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -597,11 +597,11 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 66,
-      "delivered_jobs": 63,
+      "total_terminal_jobs": 71,
+      "delivered_jobs": 68,
       "failed_jobs": 3,
-      "delivery_rate_pct": 95.45,
-      "p50_finish_seconds": 153,
+      "delivery_rate_pct": 95.77,
+      "p50_finish_seconds": 152,
       "p95_finish_seconds": 495
     },
     "by_modality": {
@@ -620,7 +620,7 @@
       }
     },
     "models": [],
-    "models_collecting_baseline_count": 19,
+    "models_collecting_baseline_count": 20,
     "refund_settlement": {
       "status": "verified",
       "window_days": 30,
