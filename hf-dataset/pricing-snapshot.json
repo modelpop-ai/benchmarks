@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-11T13:05:01.908Z",
+  "syncedAtIso": "2026-12-12T07:13:03.388Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -14,8 +14,8 @@
     "llmBlendedRatioInputToOutput": "3:1"
   },
   "counts": {
-    "modelpopLiveModels": 48,
-    "openRouterLiveModels": 472,
+    "modelpopLiveModels": 49,
+    "openRouterLiveModels": 466,
     "matchedLiveLlms": 19,
     "auditedMediaModels": 9
   },
@@ -317,11 +317,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.7657,
-      "openRouterListOutput1M": 1.5793,
-      "openRouterEffInput1M": 0.8078,
-      "openRouterEffOutput1M": 1.6662,
-      "savingsVsOpenRouterEffPct": 48.7,
+      "openRouterListInput1M": 0.89,
+      "openRouterListOutput1M": 1.5791,
+      "openRouterEffInput1M": 0.9389,
+      "openRouterEffOutput1M": 1.666,
+      "savingsVsOpenRouterEffPct": 53.2,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -334,11 +334,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.12,
+      "openRouterListInput1M": 0.05,
       "openRouterListOutput1M": 0.48,
-      "openRouterEffInput1M": 0.1266,
+      "openRouterEffInput1M": 0.0527,
       "openRouterEffOutput1M": 0.5064,
-      "savingsVsOpenRouterEffPct": 36.8,
+      "savingsVsOpenRouterEffPct": 15.7,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -587,7 +587,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-11T13:00:43Z",
+    "generated_at": "2026-12-12T07:13:06Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
