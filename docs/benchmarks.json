@@ -2,9 +2,26 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-12T07:13:03.388Z",
+  "syncedAtIso": "2026-12-12T07:14:12.144Z",
   "openRouterTotalCount": 466,
   "liveLlmComparisons": [
+    {
+      "model": "gpt-6.3-astra",
+      "openRouterId": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "modelpopInput1M": 1.8,
+      "modelpopOutput1M": 9,
+      "modelpopCacheRead1M": 0.09,
+      "openRouterListInput1M": 8,
+      "openRouterListOutput1M": 40,
+      "openRouterEffInput1M": 8.44,
+      "openRouterEffOutput1M": 42.2,
+      "savingsVsOpenRouterEffPct": 78.7,
+      "tenUsdBlendedTokensM": 2.8,
+      "detailsUrl": "https://modelpop.dev/pricing/gpt-6.3-astra",
+      "openRouterUrl": "https://openrouter.ai/openai/gpt-6.3-astra"
+    },
     {
       "model": "claude-sonnet-5-5",
       "openRouterId": "anthropic/claude-sonnet-5.5",

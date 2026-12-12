@@ -18,6 +18,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 | Model | ModelPop Live (In / Out / 1M) | OpenRouter List (In / Out / 1M) | OpenRouter Effective (+5.5% fee) | Savings vs OR | $10 Yield (3:1) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
+| `gpt-6.3-astra` | **$1.80 / $9.00** | $8.00 / $40.00 | $8.44 / $42.20 | **-78.7%** | ~2.8M tokens |
 | `claude-sonnet-5-5` | **$0.62 / $3.10** | $2.00 / $10.00 | $2.11 / $10.55 | **-70.6%** | ~8.1M tokens |
 | `claude-opus-5-5` | **$1.25 / $6.25** | $4.00 / $20.00 | $4.22 / $21.10 | **-70.4%** | ~4M tokens |
 | `claude-haiku-5-5` | **$0.032 / $0.16** | $0.10 / $0.50 | $0.11 / $0.53 | **-69.7%** | ~156.3M tokens |
@@ -29,9 +30,8 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | `gpt-6.1-terra` | **$0.19 / $0.95** | $1.00 / $5.00 | $1.05 / $5.28 | **-82%** | ~26.3M tokens |
 | `gpt-6-astra` | **$2.05 / $10.25** | $10.00 / $50.00 | $10.55 / $52.75 | **-80.6%** | ~2.4M tokens |
 | `gpt-6-sol` | **$0.40 / $2.00** | $2.00 / $10.00 | $2.11 / $10.55 | **-81%** | ~12.5M tokens |
-| `gemini-4-argon` | **$0.52 / $2.60** | $4.00 / $20.00 | $4.22 / $21.10 | **-87.7%** | ~9.6M tokens |
 
-*(Full 19-model live comparison available in [`docs/pricing-snapshot.json`](./docs/pricing-snapshot.json) and [`docs/pricing-table.csv`](./docs/pricing-table.csv).)*
+*(Full 20-model live comparison available in [`docs/pricing-snapshot.json`](./docs/pricing-snapshot.json) and [`docs/pricing-table.csv`](./docs/pricing-table.csv).)*
 
 ---
 

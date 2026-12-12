@@ -1,4 +1,5 @@
 synced_date,category,model_id,provider_or_family,billing_unit,modelpop_usd,competitor_name,competitor_effective_usd,savings_pct_vs_competitor,ten_usd_yield,failed_job_policy,data_freshness,primary_source_url
+2026-12-12,LLM (Live API),gpt-6.3-astra,OpenAI,1M tokens (3:1 in:out blended),3.6,OpenRouter (openai/gpt-6.3-astra +5.5% fee),16.88,78.7,2.8M tokens,$0 on HTTP errors,live-daily-api,https://openrouter.ai/openai/gpt-6.3-astra
 2026-12-12,LLM (Live API),claude-sonnet-5-5,Anthropic,1M tokens (3:1 in:out blended),1.24,OpenRouter (anthropic/claude-sonnet-5.5 +5.5% fee),4.22,70.6,8.1M tokens,$0 on HTTP errors,live-daily-api,https://openrouter.ai/anthropic/claude-sonnet-5.5
 2026-12-12,LLM (Live API),claude-opus-5-5,Anthropic,1M tokens (3:1 in:out blended),2.5,OpenRouter (anthropic/claude-opus-5.5 +5.5% fee),8.44,70.4,4M tokens,$0 on HTTP errors,live-daily-api,https://openrouter.ai/anthropic/claude-opus-5.5
 2026-12-12,LLM (Live API),claude-haiku-5-5,Anthropic,1M tokens (3:1 in:out blended),0.064,OpenRouter (anthropic/claude-haiku-5.5 +5.5% fee),0.211,69.7,156.3M tokens,$0 on HTTP errors,live-daily-api,https://openrouter.ai/anthropic/claude-haiku-5.5

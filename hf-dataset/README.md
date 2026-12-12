@@ -40,12 +40,12 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
+| `gpt-6.3-astra` | LLM (Live API) | **$1.80 / $9.00** per 1M | OpenRouter +5.5% ($8.44 / $42.20) | **-78.7%** |
 | `claude-sonnet-5-5` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `claude-opus-5-5` | LLM (Live API) | **$1.25 / $6.25** per 1M | OpenRouter +5.5% ($4.22 / $21.10) | **-70.4%** |
 | `claude-haiku-5-5` | LLM (Live API) | **$0.032 / $0.16** per 1M | OpenRouter +5.5% ($0.11 / $0.53) | **-69.7%** |
 | `claude-sonnet-5` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `claude-opus-5` | LLM (Live API) | **$1.55 / $7.75** per 1M | OpenRouter +5.5% ($5.28 / $26.38) | **-70.6%** |
-| `gpt-6.2-astra` | LLM (Live API) | **$1.80 / $9.00** per 1M | OpenRouter +5.5% ($8.44 / $42.20) | **-78.7%** |
 | `happywan` | Video | **$0.28** (5s 720P clip) | Alibaba Intl / Kie.ai ($0.50) | **-44%** |
 | `seedance-2.5` | Video | **$0.91** (5s 720p clip (no ref)) | WaveSpeedAI ($1.62) | **-43.8%** |
 | `wan3.0-video` | Video | **$0.29** (5s 720P clip) | Official Alibaba ($0.70) | **-58.6%** |
@@ -65,4 +65,4 @@ df = ds.to_pandas()
 print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pct_vs_competitor"]])
 ```
 
-*Last Daily Sync: `2026-12-12T07:13:03.388Z` · Live Coverage: 49 ModelPop models + 19 matched 1:1 live OpenRouter LLMs (from 466 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-12T07:14:12.144Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 466 OpenRouter models) · License: MIT.*

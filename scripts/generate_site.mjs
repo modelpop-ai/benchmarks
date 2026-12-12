@@ -34,6 +34,7 @@ const OPENROUTER_TOPUP_FEE = 1.055 // 5.5% credit top-up fee on OpenRouter
 
 // Explicit 1-to-1 live model ID mapping between ModelPop AI and OpenRouter public /api/v1/models
 const LIVE_LLM_PAIRS = [
+  { mp: 'gpt-6.3-astra', or: 'openai/gpt-6.3-astra', label: 'GPT-6.3 Astra', vendor: 'OpenAI' },
   { mp: 'claude-sonnet-5-5', or: 'anthropic/claude-sonnet-5.5', label: 'Claude Sonnet 5.5', vendor: 'Anthropic' },
   { mp: 'claude-opus-5-5', or: 'anthropic/claude-opus-5.5', label: 'Claude Opus 5.5', vendor: 'Anthropic' },
   { mp: 'claude-haiku-5-5', or: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5', vendor: 'Anthropic' },
