@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-13T04:54:35.957Z",
+  "syncedAtIso": "2026-12-13T05:24:59.450Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -17,7 +17,7 @@
     "modelpopLiveModels": 49,
     "openRouterLiveModels": 466,
     "matchedLiveLlms": 20,
-    "auditedMediaModels": 9
+    "auditedMediaModels": 10
   },
   "liveLlmComparisons": [
     {
@@ -387,15 +387,43 @@
       ]
     },
     {
+      "id": "seedance-2.5-flash",
+      "model": "seedance-2.5-flash / seedance-2.5-flash-cn",
+      "category": "Video",
+      "unit": "5s 720p clip (no ref)",
+      "modelpopUnitUsd": 0.59,
+      "benchmarkCompetitorName": "BytePlus Official Flash",
+      "benchmarkCompetitorUsd": 0.76,
+      "modelpopRate": "720p ~$0.119/s (~$0.59/5s · ~$1.19/10s, Std $5.50/1M) · -flash-cn 480p ~$0.055/s (~$0.28/5s) · 720p ~$0.124/s (~$0.62/5s, $5.75/1M)",
+      "competitorRange": "BytePlus Official Flash ~$0.151/s (~$0.76/5s 720p · ~$0.067/s 480p, $7.0/1M) · WaveSpeedAI 480p $0.162/s",
+      "tenUsdYield": "~16–17 clips (5s 720p) · ~35 clips (5s 480p -cn)",
+      "failurePolicy": "$0 automatic release (no cancel trap)",
+      "auditedDate": "2026-12-13",
+      "sources": [
+        {
+          "label": "ModelPop Seedance 2.5 Flash",
+          "url": "https://modelpop.dev/pricing/seedance-2.5-flash"
+        },
+        {
+          "label": "ModelPop Seedance 2.5 Flash CN",
+          "url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn"
+        },
+        {
+          "label": "Seedance 2.5 Price Audit",
+          "url": "https://modelpop.dev/blog/cheapest-seedance-2-5-and-wan-3-0-video-api-2026"
+        }
+      ]
+    },
+    {
       "id": "seedance-2.5",
       "model": "seedance-2.5 / seedance-2.5-cn",
       "category": "Video",
       "unit": "5s 720p clip (no ref)",
-      "modelpopUnitUsd": 0.91,
-      "benchmarkCompetitorName": "WaveSpeedAI",
-      "benchmarkCompetitorUsd": 1.62,
-      "modelpopRate": "720p ~$0.181/s (~$0.91/5s · ~$1.81/10s, Std $8.4/1M) · ~$0.156/s (~$0.78/5s · ~$1.56/10s, -cn $7.2/1M) · 480p ~$0.081/$0.069/s (~$0.40/$0.35 per 5s) · 1080p ~$0.447/$0.384/s · 4K -cn ~$0.622/s ($3.2/1M)",
-      "competitorRange": "Protoface $0.184/s ($0.92/5s 720p; 4K $0.89/s) · APIMaster ~$0.218/s ($1.09/5s) · Kie.ai $0.315/s (~$1.58/5s) · WaveSpeedAI $0.324/s ($1.62/5s) · ToAPIs $0.28/s (480p) / $2.51/s (4K) · fal.ai ~$2.37/5s",
+      "modelpopUnitUsd": 0.78,
+      "benchmarkCompetitorName": "BytePlus Official Standard",
+      "benchmarkCompetitorUsd": 1.16,
+      "modelpopRate": "720p ~$0.181/s (~$0.91/5s · ~$1.81/10s, Std $8.4/1M) · ~$0.156/s (~$0.78/5s · ~$1.56/10s, -cn $7.2/1M) · 480p ~$0.081/$0.069/s · 1080p ~$0.447/$0.384/s · 4K -cn ~$0.622/s ($3.2/1M)",
+      "competitorRange": "KreatorFlow Dec 9 promo $0.175/s (candidly edges Std $0.181/s while -cn $0.156/s stays lower) · Protoface $0.184/s ($0.92/5s; 4K $0.89/s) · CometAPI $0.208/s (4K $0.823/s) · Revana $0.21/s · BytePlus Official $0.231/s (4K $0.914/s) · Kie.ai $0.315/s · WaveSpeedAI $0.324/s · fal.ai ~$0.473/s (4K ~$1.84/s)",
       "tenUsdYield": "~11–13 clips (5s 720p) · ~25–28 clips (5s 480p)",
       "failurePolicy": "$0 automatic release (no cancel trap)",
       "auditedDate": "2026-12-13",
@@ -604,7 +632,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-13T04:53:04Z",
+    "generated_at": "2026-12-13T05:25:04Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
