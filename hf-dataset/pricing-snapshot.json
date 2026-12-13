@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-12T07:26:43.404Z",
+  "syncedAtIso": "2026-12-13T04:54:35.957Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -394,11 +394,11 @@
       "modelpopUnitUsd": 0.91,
       "benchmarkCompetitorName": "WaveSpeedAI",
       "benchmarkCompetitorUsd": 1.62,
-      "modelpopRate": "Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)",
-      "competitorRange": "Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s",
-      "tenUsdYield": "~11–13 clips (5s 720p)",
+      "modelpopRate": "720p ~$0.181/s (~$0.91/5s · ~$1.81/10s, Std $8.4/1M) · ~$0.156/s (~$0.78/5s · ~$1.56/10s, -cn $7.2/1M) · 480p ~$0.081/$0.069/s (~$0.40/$0.35 per 5s) · 1080p ~$0.447/$0.384/s · 4K -cn ~$0.622/s ($3.2/1M)",
+      "competitorRange": "Protoface $0.184/s ($0.92/5s 720p; 4K $0.89/s) · APIMaster ~$0.218/s ($1.09/5s) · Kie.ai $0.315/s (~$1.58/5s) · WaveSpeedAI $0.324/s ($1.62/5s) · ToAPIs $0.28/s (480p) / $2.51/s (4K) · fal.ai ~$2.37/5s",
+      "tenUsdYield": "~11–13 clips (5s 720p) · ~25–28 clips (5s 480p)",
       "failurePolicy": "$0 automatic release (no cancel trap)",
-      "auditedDate": "2026-12-10",
+      "auditedDate": "2026-12-13",
       "sources": [
         {
           "label": "ModelPop Seedance 2.5",
@@ -604,7 +604,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-12T07:26:43Z",
+    "generated_at": "2026-12-13T04:53:04Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,

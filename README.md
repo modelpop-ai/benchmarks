@@ -12,7 +12,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-12`)
+## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-13`)
 
 *Auto-fetched live via `node scripts/generate_site.mjs` (zero API key required). Blended savings & `$10` yield use a 3:1 input:output workload.*
 
@@ -35,12 +35,12 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-12`)
+## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-13`)
 
 | Model | Category | ModelPop Live Price | Audited Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
 | `happywan (Alibaba Wan 4)` | Video | **480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)** | Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%) | ~35 clips (5s 720P) / ~71 clips (480P) |
-| `seedance-2.5 / seedance-2.5-cn` | Video | **Token-settled: $8.4/1M Std (~$0.91/5s 720p · ~$1.08 w/ 5s ref) · $7.2/1M -cn (~$0.78/5s · 4K $3.2/1M ~$0.622/s)** | Protoface $0.92/5s 720p ($1.26 w/ 5s ref, 4K $0.89/s) · Kie.ai ~$1.58/5s · WaveSpeedAI $1.62/5s ($1.98 w/ 5s ref) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) |
+| `seedance-2.5 / seedance-2.5-cn` | Video | **720p ~$0.181/s (~$0.91/5s · ~$1.81/10s, Std $8.4/1M) · ~$0.156/s (~$0.78/5s · ~$1.56/10s, -cn $7.2/1M) · 480p ~$0.081/$0.069/s (~$0.40/$0.35 per 5s) · 1080p ~$0.447/$0.384/s · 4K -cn ~$0.622/s ($3.2/1M)** | Protoface $0.184/s ($0.92/5s 720p; 4K $0.89/s) · APIMaster ~$0.218/s ($1.09/5s) · Kie.ai $0.315/s (~$1.58/5s) · WaveSpeedAI $0.324/s ($1.62/5s) · ToAPIs $0.28/s (480p) / $2.51/s (4K) · fal.ai ~$2.37/5s | ~11–13 clips (5s 720p) · ~25–28 clips (5s 480p) |
 | `wan3.0-video / wan3.0-video-prime` | Video | **480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)** | Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s | ~34 clips (5s 720P) |
 | `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (up to 9 ref imgs free) · H3-Max 4K $0.144/s** | Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%) | ~54 clips (5s 768P) |
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%) | ~40 clips (5s 720p) |
