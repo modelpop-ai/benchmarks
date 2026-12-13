@@ -122,34 +122,51 @@ const MARKET_COST_COMPARISONS = [
   },
   {
     id: 'seedance-2.5-flash',
-    model: 'seedance-2.5-flash / seedance-2.5-flash-cn',
+    model: 'seedance-2.5-flash (Standard)',
     category: 'Video',
-    unit: '5s 720p clip (no ref)',
-    modelpopUnitUsd: 0.59,
+    unit: '5s 720p clip (108k tok, no ref)',
+    modelpopUnitUsd: 0.594,
     benchmarkCompetitorName: 'BytePlus Official Flash',
-    benchmarkCompetitorUsd: 0.76,
-    modelpopRate: '720p ~$0.119/s (~$0.59/5s · ~$1.19/10s, Std $5.50/1M) · -flash-cn 480p ~$0.055/s (~$0.28/5s) · 720p ~$0.124/s (~$0.62/5s, $5.75/1M)',
-    competitorRange: 'BytePlus Official Flash ~$0.151/s (~$0.76/5s 720p · ~$0.067/s 480p, $7.0/1M) · WaveSpeedAI 480p $0.162/s',
-    tenUsdYield: '~16–17 clips (5s 720p) · ~35 clips (5s 480p -cn)',
+    benchmarkCompetitorUsd: 0.756,
+    modelpopRate: '720p ~$0.119/s ($0.594/5s · $1.188/10s, $5.50/1M) · 480p no-ref ~$0.065/s ($6.80/1M; 480p/720p max)',
+    competitorRange: 'BytePlus Official Flash ~$0.151/s ($0.756/5s 720p · ~$0.067/s 480p, $7.0/1M) · WaveSpeedAI 480p $0.162/s',
+    tenUsdYield: '16 clips (5s 720p)',
     failurePolicy: '$0 automatic release (no cancel trap)',
     auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop Seedance 2.5 Flash', url: 'https://modelpop.dev/pricing/seedance-2.5-flash' },
+      { label: 'Seedance 2.5 Price Audit', url: 'https://modelpop.dev/blog/cheapest-seedance-2-5-and-wan-3-0-video-api-2026' },
+    ],
+  },
+  {
+    id: 'seedance-2.5-flash-cn',
+    model: 'seedance-2.5-flash-cn (Native)',
+    category: 'Video',
+    unit: '5s 720p clip (108k tok, no ref)',
+    modelpopUnitUsd: 0.621,
+    benchmarkCompetitorName: 'BytePlus Official Flash',
+    benchmarkCompetitorUsd: 0.756,
+    modelpopRate: '720p ~$0.124/s ($0.621/5s · $1.242/10s, $5.75/1M) · 480p ~$0.055/s (~$0.276/5s; 480p/720p max)',
+    competitorRange: 'BytePlus Official Flash ~$0.151/s ($0.756/5s 720p · ~$0.067/s 480p, $7.0/1M) — saves ~17.9%',
+    tenUsdYield: '16 clips (5s 720p) · 36 clips (5s 480p)',
+    failurePolicy: '$0 automatic release (no cancel trap)',
+    auditedDate: '2026-12-13',
+    sources: [
       { label: 'ModelPop Seedance 2.5 Flash CN', url: 'https://modelpop.dev/pricing/seedance-2.5-flash-cn' },
       { label: 'Seedance 2.5 Price Audit', url: 'https://modelpop.dev/blog/cheapest-seedance-2-5-and-wan-3-0-video-api-2026' },
     ],
   },
   {
     id: 'seedance-2.5',
-    model: 'seedance-2.5 / seedance-2.5-cn',
+    model: 'seedance-2.5 (Standard)',
     category: 'Video',
-    unit: '5s 720p clip (no ref)',
-    modelpopUnitUsd: 0.78,
+    unit: '5s 720p clip (108k tok, no ref)',
+    modelpopUnitUsd: 0.9072,
     benchmarkCompetitorName: 'BytePlus Official Standard',
-    benchmarkCompetitorUsd: 1.16,
-    modelpopRate: '720p ~$0.181/s (~$0.91/5s · ~$1.81/10s, Std $8.4/1M) · ~$0.156/s (~$0.78/5s · ~$1.56/10s, -cn $7.2/1M) · 480p ~$0.081/$0.069/s · 1080p ~$0.447/$0.384/s · 4K -cn ~$0.622/s ($3.2/1M)',
-    competitorRange: 'KreatorFlow Dec 9 promo $0.175/s (candidly edges Std $0.181/s while -cn $0.156/s stays lower) · Protoface $0.184/s ($0.92/5s; 4K $0.89/s) · CometAPI $0.208/s (4K $0.823/s) · Revana $0.21/s · BytePlus Official $0.231/s (4K $0.914/s) · Kie.ai $0.315/s · WaveSpeedAI $0.324/s · fal.ai ~$0.473/s (4K ~$1.84/s)',
-    tenUsdYield: '~11–13 clips (5s 720p) · ~25–28 clips (5s 480p)',
+    benchmarkCompetitorUsd: 1.1556,
+    modelpopRate: '720p ~$0.181/s ($0.9072/5s · $1.8144/10s, $8.4/1M) · 480p ~$0.081/s · 1080p ~$0.447/s ($9.2/1M)',
+    competitorRange: 'KreatorFlow Dec 9 promo $0.175/s (candidly edges Std $0.181/s while -cn $0.156/s stays lower) · Protoface $0.184/s ($0.92/5s) · CometAPI $0.208/s · Revana $0.21/s · BytePlus Official $0.231/s ($1.1556/5s) · Kie.ai $0.315/s · WaveSpeedAI $0.324/s · fal.ai ~$0.473/s',
+    tenUsdYield: '11 clips (5s 720p)',
     failurePolicy: '$0 automatic release (no cancel trap)',
     auditedDate: '2026-12-13',
     sources: [
@@ -160,39 +177,91 @@ const MARKET_COST_COMPARISONS = [
     ],
   },
   {
+    id: 'seedance-2.5-cn',
+    model: 'seedance-2.5-cn (Native 4K)',
+    category: 'Video',
+    unit: '5s 720p clip (108k tok, no ref)',
+    modelpopUnitUsd: 0.7776,
+    benchmarkCompetitorName: 'BytePlus Official Standard',
+    benchmarkCompetitorUsd: 1.1556,
+    modelpopRate: '720p ~$0.156/s ($0.7776/5s · $1.5552/10s, $7.2/1M) · 480p ~$0.069/s · 1080p ~$0.384/s · Native 4K ~$0.622/s ($3.11/5s, $3.2/1M)',
+    competitorRange: 'Undercuts KreatorFlow promo ($0.175/s), Protoface ($0.184/s; 4K $0.89/s), CometAPI ($0.208/s; 4K $0.823/s), BytePlus Official ($0.231/s; 4K $0.914/s), Kie.ai ($0.315/s), WaveSpeedAI ($0.324/s), fal.ai (~$0.473/s; 4K ~$1.84/s)',
+    tenUsdYield: '12 clips (5s 720p) · 3 clips (5s 4K)',
+    failurePolicy: '$0 automatic release (no cancel trap)',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop Seedance 2.5 CN', url: 'https://modelpop.dev/pricing/seedance-2.5-cn' },
+      { label: 'Seedance 2.5 Global vs CN', url: 'https://modelpop.dev/docs/compare/seedance-2-5-international-vs-cn.html' },
+    ],
+  },
+  {
     id: 'wan3.0-video',
-    model: 'wan3.0-video / wan3.0-video-prime',
+    model: 'wan3.0-video',
     category: 'Video',
     unit: '5s 720P clip',
     modelpopUnitUsd: 0.29,
-    benchmarkCompetitorName: 'Official Alibaba',
+    benchmarkCompetitorName: 'Official Alibaba / OpenArt',
     benchmarkCompetitorUsd: 0.70,
-    modelpopRate: '480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s (Prime 720P $0.098/s)',
+    modelpopRate: '480P $0.029/s · 720P $0.058/s ($0.29/5s) · 1080P $0.116/s ($0.58/5s)',
     competitorRange: 'Protoface $0.0598/s ($0.299/5s) · Official $0.07–$0.14/s · OpenArt $0.70/5s',
-    tenUsdYield: '~34 clips (5s 720P)',
+    tenUsdYield: '34 clips (5s 720P)',
     failurePolicy: '$0 automatic release',
-    auditedDate: '2026-12-10',
+    auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop Wan 3.0', url: 'https://modelpop.dev/pricing/wan3.0-video' },
       { label: 'Protoface Wan 3.0', url: 'https://www.protoface.com/models/alibaba-wan-3.0' },
     ],
   },
   {
+    id: 'wan3.0-video-prime',
+    model: 'wan3.0-video-prime',
+    category: 'Video',
+    unit: '5s 720P clip',
+    modelpopUnitUsd: 0.49,
+    benchmarkCompetitorName: 'Official Alibaba / OpenArt',
+    benchmarkCompetitorUsd: 0.70,
+    modelpopRate: '480P $0.046/s · 720P $0.098/s ($0.49/5s · $0.98/10s) · 1080P $0.19/s ($0.95/5s)',
+    competitorRange: 'fal.ai 1080P ~$0.28/s (-32%) · OpenArt $0.70/5s · HeyGen $0.8217/5s',
+    tenUsdYield: '20 clips (5s 720P)',
+    failurePolicy: '$0 automatic release',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop Wan 3.0 Prime', url: 'https://modelpop.dev/pricing/wan3.0-video-prime' },
+    ],
+  },
+  {
     id: 'MiniMax-H3',
-    model: 'MiniMax-H3 / MiniMax-H3-Max',
+    model: 'MiniMax-H3 (768P–2K)',
     category: 'Video',
     unit: '5s 768P clip',
     modelpopUnitUsd: 0.185,
     benchmarkCompetitorName: 'Official MiniMax',
     benchmarkCompetitorUsd: 0.40,
-    modelpopRate: 'H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (up to 9 ref imgs free) · H3-Max 4K $0.144/s',
+    modelpopRate: '768P $0.037/s ($0.185/5s) · 1080P $0.049/s ($0.245/5s) · 2K $0.061/s ($0.305/5s) — up to 9 ref imgs free (4K via H3-Max)',
     competitorRange: 'Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%)',
-    tenUsdYield: '~54 clips (5s 768P)',
+    tenUsdYield: '54 clips (5s 768P)',
     failurePolicy: '$0 automatic refund',
-    auditedDate: '2026-12-11',
+    auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop MiniMax-H3', url: 'https://modelpop.dev/pricing/MiniMax-H3' },
       { label: 'MiniMax-H3 API Guide', url: 'https://modelpop.dev/blog/how-to-use-minimax-h3-api' },
+    ],
+  },
+  {
+    id: 'MiniMax-H3-Max',
+    model: 'MiniMax-H3-Max (768P–4K)',
+    category: 'Video',
+    unit: '5s 768P clip (≤5 ref imgs)',
+    modelpopUnitUsd: 0.38,
+    benchmarkCompetitorName: 'Official MiniMax Max',
+    benchmarkCompetitorUsd: 0.65,
+    modelpopRate: '768P $0.076/s ($0.38/5s) · 1080P $0.098/s · 2K $0.12/s · 4K $0.144/s ($0.72/5s; first 5 ref imgs free, +$0.032/extra)',
+    competitorRange: 'Official / Web 4K suites $0.65–$1.05+/5s · 4K 5s with 8 ref imgs = $0.816',
+    tenUsdYield: '26 clips (5s 768P) · 13 clips (5s 4K)',
+    failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop MiniMax-H3-Max', url: 'https://modelpop.dev/pricing/MiniMax-H3-Max' },
     ],
   },
   {
@@ -232,54 +301,124 @@ const MARKET_COST_COMPARISONS = [
   },
   {
     id: 'midjourney-imagine',
-    model: 'midjourney-imagine / v8.2 / v7',
+    model: 'midjourney-imagine (Async 4-Img Grid)',
     category: 'Image',
-    unit: '4-image grid (No Discord)',
+    unit: '4-image async grid (No Discord)',
     modelpopUnitUsd: 0.045,
     benchmarkCompetitorName: 'Typical REST Wrapper',
     benchmarkCompetitorUsd: 0.08,
-    modelpopRate: 'Async 4-img grid $0.045/grid · Sync v8.2 $0.045/img ($0.18/4-img call 1K) / $0.056/img ($0.224/4-img call 2K --hd) · Sync v7 $0.045/img ($0.18/4-img call 1K)',
-    competitorRange: 'Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans)',
+    modelpopRate: 'Async POST /generations: $0.045 flat per 4-image grid ($0.01125/img; 1,000 calls = $45)',
+    competitorRange: 'Third-party REST wrappers $0.055–$0.11/grid (or $39–$49/mo subscription plans)',
     tenUsdYield: '222 grids (888 imgs)',
     failurePolicy: '$0 automatic refund (No Discord)',
-    auditedDate: '2026-12-11',
+    auditedDate: '2026-12-13',
     sources: [
-      { label: 'ModelPop Midjourney', url: 'https://modelpop.dev/pricing/midjourney-imagine' },
+      { label: 'ModelPop Midjourney Async', url: 'https://modelpop.dev/pricing/midjourney-imagine' },
       { label: 'Midjourney REST Guide', url: 'https://modelpop.dev/blog/midjourney-api-without-discord-pricing-2026' },
     ],
   },
   {
+    id: 'midjourney-imagine-v8.2',
+    model: 'midjourney-imagine-v8.2 / v7 (Sync 4-Img 1K)',
+    category: 'Image',
+    unit: '4-image sync 1K call ($0.045×4)',
+    modelpopUnitUsd: 0.18,
+    benchmarkCompetitorName: 'Official Extra Fast / Wrappers (4 imgs)',
+    benchmarkCompetitorUsd: 0.2668,
+    modelpopRate: 'Sync POST /v1/images/generations: $0.045/img × 4 = $0.18/call 1K (1,000 calls = $180; 250 calls / 1,000 imgs = $45)',
+    competitorRange: 'Official Extra Fast ~$0.0667/img (~$0.267/4 imgs) + $10–$60/mo sub · wrappers often add monthly seat fees',
+    tenUsdYield: '55 calls (220 imgs)',
+    failurePolicy: '$0 automatic refund (No Discord)',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop Midjourney V8.2', url: 'https://modelpop.dev/pricing/midjourney-imagine-v8.2' },
+      { label: 'MJ V8.2 vs V7 Guide', url: 'https://modelpop.dev/blog/midjourney-v8-2-vs-v7-rest-api-without-discord-2026' },
+    ],
+  },
+  {
+    id: 'midjourney-imagine-v8.2-hd',
+    model: 'midjourney-imagine-v8.2 --hd (Sync 4-Img 2K)',
+    category: 'Image',
+    unit: '4-image sync 2K --hd call ($0.056×4)',
+    modelpopUnitUsd: 0.224,
+    benchmarkCompetitorName: 'Official / Wrappers (4× 2K imgs)',
+    benchmarkCompetitorUsd: 0.34,
+    modelpopRate: 'Sync POST /v1/images/generations (--hd 2K): $0.056/img × 4 = $0.224/call (1,000 calls = $224; 250 calls / 1,000 imgs = $56)',
+    competitorRange: 'Native 2K --hd sync REST without Discord bots or $10–$60/mo subscriptions',
+    tenUsdYield: '44 calls (176 imgs)',
+    failurePolicy: '$0 automatic refund (No Discord)',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop Midjourney V8.2', url: 'https://modelpop.dev/pricing/midjourney-imagine-v8.2' },
+      { label: 'MJ V8.2 vs V7 Guide', url: 'https://modelpop.dev/blog/midjourney-v8-2-vs-v7-rest-api-without-discord-2026' },
+    ],
+  },
+  {
     id: 'gpt-image-2.6-flare',
-    model: 'gpt-image-2.6-flare / sunburst',
+    model: 'gpt-image-2.6-flare',
     category: 'Image',
     unit: '1 image (1K/2K)',
     modelpopUnitUsd: 0.009,
     benchmarkCompetitorName: 'Official 2K Ref',
     benchmarkCompetitorUsd: 0.10704,
-    modelpopRate: 'Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012 (1K/2K), $0.016 (4K)',
-    competitorRange: 'Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — Flare 83%–92% off, Sunburst 77%–89% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20',
-    tenUsdYield: '~1,111 images (Flare)',
+    modelpopRate: '$0.009 (1K/2K) · $0.012 (4K)',
+    competitorRange: 'Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — 83%–92% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20',
+    tenUsdYield: '1,111 images (1K/2K)',
     failurePolicy: '$0 automatic refund',
-    auditedDate: '2026-12-11',
+    auditedDate: '2026-12-13',
     sources: [
-      { label: 'ModelPop GPT Image 2.6', url: 'https://modelpop.dev/pricing/gpt-image-2.6-flare' },
+      { label: 'ModelPop GPT Image 2.6 Flare', url: 'https://modelpop.dev/pricing/gpt-image-2.6-flare' },
+    ],
+  },
+  {
+    id: 'gpt-image-2.6-sunburst',
+    model: 'gpt-image-2.6-sunburst',
+    category: 'Image',
+    unit: '1 image (1K/2K)',
+    modelpopUnitUsd: 0.012,
+    benchmarkCompetitorName: 'Official 2K Ref',
+    benchmarkCompetitorUsd: 0.10704,
+    modelpopRate: '$0.012 (1K/2K) · $0.016 (4K)',
+    competitorRange: 'Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — 77%–89% off · HeyGen $0.098 · Luma $0.030–$0.117',
+    tenUsdYield: '833 images (1K/2K)',
+    failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop GPT Image 2.6 Sunburst', url: 'https://modelpop.dev/pricing/gpt-image-2.6-sunburst' },
     ],
   },
   {
     id: 'nano-banana-pro',
-    model: 'nano-banana-pro / nano-banana-2.1',
+    model: 'nano-banana-pro',
     category: 'Image',
     unit: '1 image (1K)',
     modelpopUnitUsd: 0.024,
     benchmarkCompetitorName: 'Official / Web Suites',
     benchmarkCompetitorUsd: 0.14,
-    modelpopRate: 'Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img',
-    competitorRange: 'Official & web suites $0.14–$0.245/img (-80% to -88%)',
-    tenUsdYield: '~416–555 images (1K)',
+    modelpopRate: '$0.024 (1K) · $0.027 (2K) · $0.0295 (4K)',
+    competitorRange: 'Kie.ai $0.09–$0.12 (-73% to -75%) · OpenArt $0.14 · Firefly $0.20 · HeyGen $0.245 (-80% to -90%)',
+    tenUsdYield: '416 images (1K) · 338 (4K)',
     failurePolicy: '$0 automatic refund',
-    auditedDate: '2026-12-10',
+    auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop NanoBanana Pro', url: 'https://modelpop.dev/pricing/nano-banana-pro' },
+    ],
+  },
+  {
+    id: 'nano-banana-2.1',
+    model: 'nano-banana-2.1',
+    category: 'Image',
+    unit: '1 image (1K/2K)',
+    modelpopUnitUsd: 0.018,
+    benchmarkCompetitorName: 'HeyGen / Web Suites',
+    benchmarkCompetitorUsd: 0.098,
+    modelpopRate: '$0.018 (1K/2K) · $0.022 (4K)',
+    competitorRange: 'Luma $0.036–$0.126 · HeyGen $0.098 (-81%) · Official / web suites $0.098–$0.15',
+    tenUsdYield: '555 images (1K/2K) · 454 (4K)',
+    failurePolicy: '$0 automatic refund',
+    auditedDate: '2026-12-13',
+    sources: [
+      { label: 'ModelPop NanoBanana 2.1', url: 'https://modelpop.dev/pricing/nano-banana-2.1' },
     ],
   },
 ]
@@ -514,6 +653,18 @@ function renderCsv(dataset) {
   return lines.join('\n') + '\n'
 }
 
+function fmtSavingsPillHtml(pct) {
+  const n = Number(pct) || 0
+  if (n >= 0) return `<span class="pill-ok">-${escapeHtml(n)}%</span>`
+  return `<span class="pill-warn">+${escapeHtml(Math.abs(n))}% vs OR</span>`
+}
+
+function fmtSavingsMd(pct) {
+  const n = Number(pct) || 0
+  if (n >= 0) return `**-${n}%**`
+  return `+${Math.abs(n)}% vs OR`
+}
+
 function renderHtml(dataset, options = {}) {
   const isHfSpace = Boolean(options.isHfSpace)
   const canonicalUrl = isHfSpace
@@ -527,7 +678,7 @@ function renderHtml(dataset, options = {}) {
         <td><strong>${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}</strong><div class="tiny">0% top-up fee</div></td>
         <td>${fmtUsd(r.openRouterListInput1M)} / ${fmtUsd(r.openRouterListOutput1M)}<div class="tiny"><a href="${escapeHtml(r.openRouterUrl)}" target="_blank" rel="noopener">${escapeHtml(r.openRouterId)}</a></div></td>
         <td>${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)}<div class="tiny">incl. 5.5% credit fee</div></td>
-        <td><span class="pill-ok">-${escapeHtml(r.savingsVsOpenRouterEffPct)}%</span></td>
+        <td>${fmtSavingsPillHtml(r.savingsVsOpenRouterEffPct)}</td>
         <td><strong>~${escapeHtml(r.tenUsdBlendedTokensM)}M</strong> tokens</td>
       </tr>`
     )
@@ -900,7 +1051,7 @@ function renderReadme(dataset) {
     .slice(0, 12)
     .map(
       (r) =>
-        `| \`${r.model}\` | **${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}** | ${fmtUsd(r.openRouterListInput1M)} / ${fmtUsd(r.openRouterListOutput1M)} | ${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)} | **-${r.savingsVsOpenRouterEffPct}%** | ~${r.tenUsdBlendedTokensM}M tokens |`
+        `| \`${r.model}\` | **${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}** | ${fmtUsd(r.openRouterListInput1M)} / ${fmtUsd(r.openRouterListOutput1M)} | ${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)} | ${fmtSavingsMd(r.savingsVsOpenRouterEffPct)} | ~${r.tenUsdBlendedTokensM}M tokens |`
     )
     .join('\n')
 
@@ -1034,7 +1185,7 @@ function renderHfDatasetReadme(dataset) {
     .slice(0, 6)
     .map(
       (r) =>
-        `| \`${r.model}\` | LLM (Live API) | **${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}** per 1M | OpenRouter +5.5% (${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)}) | **-${r.savingsVsOpenRouterEffPct}%** |`
+        `| \`${r.model}\` | LLM (Live API) | **${fmtUsd(r.modelpopInput1M)} / ${fmtUsd(r.modelpopOutput1M)}** per 1M | OpenRouter +5.5% (${fmtUsd(r.openRouterEffInput1M)} / ${fmtUsd(r.openRouterEffOutput1M)}) | ${fmtSavingsMd(r.savingsVsOpenRouterEffPct)} |`
     )
     .join('\n')
 
@@ -1087,7 +1238,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 ---
 
-## Verified Highlights (Synced \`${day}\` · 28/28 Models Tracked)
+## Verified Highlights (Synced \`${day}\` · ${dataset.liveLlmComparisons.length + dataset.marketComparisons.length} Tracked Benchmarks)
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
