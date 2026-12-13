@@ -238,7 +238,7 @@ const MARKET_COST_COMPARISONS = [
     modelpopUnitUsd: 0.045,
     benchmarkCompetitorName: 'Typical REST Wrapper',
     benchmarkCompetitorUsd: 0.08,
-    modelpopRate: 'Async 4-img grid $0.045/grid · Sync v8.2 $0.045 (1K) / $0.056 (2K --hd) · Sync v7 $0.045 (1K)',
+    modelpopRate: 'Async 4-img grid $0.045/grid · Sync v8.2 $0.045/img ($0.18/4-img call 1K) / $0.056/img ($0.224/4-img call 2K --hd) · Sync v7 $0.045/img ($0.18/4-img call 1K)',
     competitorRange: 'Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans)',
     tenUsdYield: '222 grids (888 imgs)',
     failurePolicy: '$0 automatic refund (No Discord)',

@@ -46,14 +46,14 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | `MiniMax-H3 / MiniMax-H3-Max` | Video | **H3: 768P $0.037/s ($0.185/5s) · 1080P $0.049/s · 2K $0.061/s (up to 9 ref imgs free) · H3-Max 4K $0.144/s** | Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%) | ~54 clips (5s 768P) |
 | `grok-imagine-video-1.5` | Video | **480p $0.029/s · 720p $0.049/s ($0.245/5s) · 1080p $0.088/s** | Official $0.14/s ($0.70/5s, -65%) · OpenArt $1.40/5s (-82.5%) | ~40 clips (5s 720p) |
 | `nano-banana-3 (Google Flagship)` | Image | **1K $0.019 · Native 2K $0.019 (free upgrade) · True Native 4K $0.024 (real-time, transparency, layer split, 14 ref imgs)** | Google Official Standard $0.0336/$0.0504/$0.1134 (-43% to -79%) · beats even Google 24h Batch on 2K ($0.0252) & 4K ($0.0567) · WaveSpeedAI $0.036–$0.135 (-47% to -82%) · fal.ai $0.0395–$0.1334+ (-52% to -82%) | ~526 imgs (1K/2K) / ~416 (4K) |
-| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2 $0.045 (1K) / $0.056 (2K --hd) · Sync v7 $0.045 (1K)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
+| `midjourney-imagine / v8.2 / v7` | Image | **Async 4-img grid $0.045/grid · Sync v8.2 $0.045/img ($0.18/4-img call 1K) / $0.056/img ($0.224/4-img call 2K --hd) · Sync v7 $0.045/img ($0.18/4-img call 1K)** | Third-party REST wrappers $0.055–$0.11/call (or $39–$49/mo subscription plans) | 222 grids (888 imgs) |
 | `gpt-image-2.6-flare / sunburst` | Image | **Flare $0.009 (1K/2K), $0.012 (4K) · Sunburst $0.012 (1K/2K), $0.016 (4K)** | Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — Flare 83%–92% off, Sunburst 77%–89% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20 | ~1,111 images (Flare) |
 | `nano-banana-pro / nano-banana-2.1` | Image | **Pro $0.024–$0.0295/img · 2.1 $0.018–$0.022/img** | Official & web suites $0.14–$0.245/img (-80% to -88%) | ~416–555 images (1K) |
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `95.77%` (`68/71` terminal jobs)
-- **Video 30d Delivery:** `96.23%` (`51/53`, P50 `157s` / P95 `495s`)
+- **Overall 30d Delivery:** `95.83%` (`69/72` terminal jobs)
+- **Video 30d Delivery:** `96.3%` (`52/54`, P50 `157s` / P95 `516s`)
 - **Failed-Job $0 Auto-Refund Proof:** `3/3` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
 
