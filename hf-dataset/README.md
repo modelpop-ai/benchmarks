@@ -65,4 +65,4 @@ df = ds.to_pandas()
 print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pct_vs_competitor"]])
 ```
 
-*Last Daily Sync: `2026-12-13T05:24:59.450Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 466 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-13T07:54:14.598Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 466 OpenRouter models) · License: MIT.*
