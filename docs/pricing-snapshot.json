@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-13T14:08:52.443Z",
+  "syncedAtIso": "2026-12-14T07:40:52.578Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -14,7 +14,7 @@
     "llmBlendedRatioInputToOutput": "3:1"
   },
   "counts": {
-    "modelpopLiveModels": 49,
+    "modelpopLiveModels": 48,
     "openRouterLiveModels": 466,
     "matchedLiveLlms": 20,
     "auditedMediaModels": 18
@@ -334,9 +334,9 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.89,
+      "openRouterListInput1M": 0.8882,
       "openRouterListOutput1M": 1.5069,
-      "openRouterEffInput1M": 0.9389,
+      "openRouterEffInput1M": 0.937,
       "openRouterEffOutput1M": 1.5898,
       "savingsVsOpenRouterEffPct": 52.3,
       "tenUsdBlendedTokensM": 19,
@@ -351,11 +351,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.14,
-      "openRouterListOutput1M": 0.42,
-      "openRouterEffInput1M": 0.1477,
-      "openRouterEffOutput1M": 0.4431,
-      "savingsVsOpenRouterEffPct": 36.8,
+      "openRouterListInput1M": 0.05,
+      "openRouterListOutput1M": 0.48,
+      "openRouterEffInput1M": 0.0527,
+      "openRouterEffOutput1M": 0.5064,
+      "savingsVsOpenRouterEffPct": 15.7,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -711,6 +711,10 @@
         {
           "label": "ModelPop GPT Image 2.6 Flare",
           "url": "https://modelpop.dev/pricing/gpt-image-2.6-flare"
+        },
+        {
+          "label": "GPT Image 2.6 API Guide",
+          "url": "https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api"
         }
       ]
     },
@@ -731,6 +735,10 @@
         {
           "label": "ModelPop GPT Image 2.6 Sunburst",
           "url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst"
+        },
+        {
+          "label": "GPT Image 2.6 API Guide",
+          "url": "https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api"
         }
       ]
     },
@@ -804,7 +812,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-13T14:08:55Z",
+    "generated_at": "2026-12-14T07:41:00Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,

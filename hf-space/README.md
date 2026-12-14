@@ -30,4 +30,16 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp`
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
-- **Last Daily Sync:** `2026-12-13T14:08:52.443Z`
+- **Last Daily Sync:** `2026-12-14T07:40:52.578Z`
+
+## Audited Pricing, Migration & Comparison Guides
+
+- **[GPT-6.3 Astra API Pricing & Migration Guide (2026)](https://modelpop.dev/blog/gpt-6-3-astra-api-pricing-migration-guide-2026)** — $1.80/$9.00/$0.09 per 1M (-77.5% vs official), 272k context cliff math & drop-in migration
+- **[Cheapest AI Video Generation API (2026)](https://modelpop.dev/blog/cheapest-ai-video-generation-api-2026)** — Per-second comparison across Seedance 2.5, MiniMax-H3, Wan 3.0, HappyWan & Grok 1.5
+- **[HappyWan (Wan 4) vs Seedance 2.5 Video API Pricing Audit (2026)](https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026)** — Real 5s–45s unit costs, native audio & resolution trade-offs
+- **[MiniMax-H3 Video API Guide (2026)](https://modelpop.dev/blog/how-to-use-minimax-h3-api)** — $0.037–$0.061/s across 768P–2K with up to 9 free reference images (4K via H3-Max)
+- **[Midjourney V8.2 vs V7 REST API Without Discord (2026)](https://modelpop.dev/blog/midjourney-v8-2-vs-v7-rest-api-without-discord-2026)** — Sync 4-image billing ($0.18 1K / $0.224 2K --hd per call), unsupported V7 flags & $0 refunds
+- **[GPT Image 2.6 API Guide (Flare $0.009 & Sunburst $0.012)](https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api)** — Batch 1K/2K/4K unit pricing & OpenAI-compatible integration
+- **[ModelPop AI vs fal.ai (2026 Video & Image API Comparison)](https://modelpop.dev/blog/modelpop-vs-fal-ai-video-image-api-2026)** — Pay-as-you-go unit rates, 1-line adapter migration & failed-job billing
+- **[ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)](https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026)** — Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds
+- **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds

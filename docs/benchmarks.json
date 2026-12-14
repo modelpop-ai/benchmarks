@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-13T14:08:52.443Z",
+  "syncedAtIso": "2026-12-14T07:40:52.578Z",
   "openRouterTotalCount": 466,
   "liveLlmComparisons": [
     {
@@ -319,9 +319,9 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.89,
+      "openRouterListInput1M": 0.8882,
       "openRouterListOutput1M": 1.5069,
-      "openRouterEffInput1M": 0.9389,
+      "openRouterEffInput1M": 0.937,
       "openRouterEffOutput1M": 1.5898,
       "savingsVsOpenRouterEffPct": 52.3,
       "tenUsdBlendedTokensM": 19,
@@ -336,11 +336,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.14,
-      "openRouterListOutput1M": 0.42,
-      "openRouterEffInput1M": 0.1477,
-      "openRouterEffOutput1M": 0.4431,
-      "savingsVsOpenRouterEffPct": 36.8,
+      "openRouterListInput1M": 0.05,
+      "openRouterListOutput1M": 0.48,
+      "openRouterEffInput1M": 0.0527,
+      "openRouterEffOutput1M": 0.5064,
+      "savingsVsOpenRouterEffPct": 15.7,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -696,6 +696,10 @@
         {
           "label": "ModelPop GPT Image 2.6 Flare",
           "url": "https://modelpop.dev/pricing/gpt-image-2.6-flare"
+        },
+        {
+          "label": "GPT Image 2.6 API Guide",
+          "url": "https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api"
         }
       ]
     },
@@ -716,6 +720,10 @@
         {
           "label": "ModelPop GPT Image 2.6 Sunburst",
           "url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst"
+        },
+        {
+          "label": "GPT Image 2.6 API Guide",
+          "url": "https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api"
         }
       ]
     },
@@ -831,7 +839,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-13T14:08:55Z",
+    "generated_at": "2026-12-14T07:41:00Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -919,7 +927,7 @@
       "model": "claude-haiku-5-5",
       "modality": "Text",
       "endpoints": "/v1/messages",
-      "sellingPrice": "Input $0.032/1M tokens; Output $0.16/1M tokens; Cache Read $0.0032/1M tokens",
+      "sellingPrice": "Input (standard, ≤100K) $0.032/1M tokens; Output (standard, ≤100K) $0.16/1M tokens; Cache Read (standard, ≤100K) $0.0032/1M tokens; Input (long_context, >100K) $0.064/1M tokens; Output (long_context, >100K) $0.32/1M tokens; Cache Read (long_context, >100K) $0.0064/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/claude-haiku-5-5",
       "provider": "Anthropic"
     },
@@ -1081,14 +1089,6 @@
       "endpoints": "/v1/chat/completions",
       "sellingPrice": "Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/grok-4.7",
-      "provider": "X"
-    },
-    {
-      "model": "grok-4.7-build-fast",
-      "modality": "Text",
-      "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $0.95/1M tokens; Output $2.85/1M tokens; Cache Read $0.2375/1M tokens",
-      "detailsUrl": "https://modelpop.dev/pricing/grok-4.7-build-fast",
       "provider": "X"
     },
     {

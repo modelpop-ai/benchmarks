@@ -368,6 +368,7 @@ const MARKET_COST_COMPARISONS = [
     auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop GPT Image 2.6 Flare', url: 'https://modelpop.dev/pricing/gpt-image-2.6-flare' },
+      { label: 'GPT Image 2.6 API Guide', url: 'https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api' },
     ],
   },
   {
@@ -385,6 +386,7 @@ const MARKET_COST_COMPARISONS = [
     auditedDate: '2026-12-13',
     sources: [
       { label: 'ModelPop GPT Image 2.6 Sunburst', url: 'https://modelpop.dev/pricing/gpt-image-2.6-sunburst' },
+      { label: 'GPT Image 2.6 API Guide', url: 'https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api' },
     ],
   },
   {
@@ -420,6 +422,55 @@ const MARKET_COST_COMPARISONS = [
     sources: [
       { label: 'ModelPop NanoBanana 2.1', url: 'https://modelpop.dev/pricing/nano-banana-2.1' },
     ],
+  },
+]
+
+// Canonical audited pricing, migration & comparison guides (clean bare canonical URLs — zero UTM params, zero /r/ redirects)
+const FEATURED_DEEP_GUIDES = [
+  {
+    title: 'GPT-6.3 Astra API Pricing & Migration Guide (2026)',
+    summary: '$1.80/$9.00/$0.09 per 1M (-77.5% vs official), 272k context cliff math & drop-in migration',
+    url: 'https://modelpop.dev/blog/gpt-6-3-astra-api-pricing-migration-guide-2026',
+  },
+  {
+    title: 'Cheapest AI Video Generation API (2026)',
+    summary: 'Per-second comparison across Seedance 2.5, MiniMax-H3, Wan 3.0, HappyWan & Grok 1.5',
+    url: 'https://modelpop.dev/blog/cheapest-ai-video-generation-api-2026',
+  },
+  {
+    title: 'HappyWan (Wan 4) vs Seedance 2.5 Video API Pricing Audit (2026)',
+    summary: 'Real 5s–45s unit costs, native audio & resolution trade-offs',
+    url: 'https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026',
+  },
+  {
+    title: 'MiniMax-H3 Video API Guide (2026)',
+    summary: '$0.037–$0.061/s across 768P–2K with up to 9 free reference images (4K via H3-Max)',
+    url: 'https://modelpop.dev/blog/how-to-use-minimax-h3-api',
+  },
+  {
+    title: 'Midjourney V8.2 vs V7 REST API Without Discord (2026)',
+    summary: 'Sync 4-image billing ($0.18 1K / $0.224 2K --hd per call), unsupported V7 flags & $0 refunds',
+    url: 'https://modelpop.dev/blog/midjourney-v8-2-vs-v7-rest-api-without-discord-2026',
+  },
+  {
+    title: 'GPT Image 2.6 API Guide (Flare $0.009 & Sunburst $0.012)',
+    summary: 'Batch 1K/2K/4K unit pricing & OpenAI-compatible integration',
+    url: 'https://modelpop.dev/blog/how-to-use-gpt-image-2-6-api',
+  },
+  {
+    title: 'ModelPop AI vs fal.ai (2026 Video & Image API Comparison)',
+    summary: 'Pay-as-you-go unit rates, 1-line adapter migration & failed-job billing',
+    url: 'https://modelpop.dev/blog/modelpop-vs-fal-ai-video-image-api-2026',
+  },
+  {
+    title: 'ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)',
+    summary: 'Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds',
+    url: 'https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026',
+  },
+  {
+    title: 'Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)',
+    summary: 'Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds',
+    url: 'https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026',
   },
 ]
 
@@ -974,6 +1025,16 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
       </table>
     </div>
 
+    <h2>8. Audited Pricing, Migration &amp; Comparison Guides</h2>
+    <div class="card">
+      <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:13.5px">
+        ${FEATURED_DEEP_GUIDES.map(
+          (g) =>
+            `<li><a href="${escapeHtml(g.url)}" target="_blank" rel="noopener"><strong>${escapeHtml(g.title)}</strong></a> — <span style="color:var(--muted)">${escapeHtml(g.summary)}</span></li>`
+        ).join('\n        ')}
+      </ul>
+    </div>
+
     <footer>
       <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
       <p>Synced: <code>${escapeHtml(dataset.syncedAtIso)}</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
@@ -1129,6 +1190,9 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 
 ---
 
+## Audited Pricing, Migration & Comparison Guides
+${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}`).join('\n')}
+
 ## Ecosystem Links
 - **Interactive API Cost Calculator:** https://modelpop.dev/calculator
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
@@ -1176,6 +1240,10 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://mode
 - **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\`
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Last Daily Sync:** \`${dataset.syncedAtIso}\`
+
+## Audited Pricing, Migration & Comparison Guides
+
+${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}`).join('\n')}
 `
 }
 
@@ -1256,6 +1324,12 @@ ds = load_dataset("modelpop-ai/multimodal-ai-api-pricing-2026", split="train")
 df = ds.to_pandas()
 print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pct_vs_competitor"]])
 \`\`\`
+
+---
+
+## Audited Pricing, Migration & Comparison Guides
+
+${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}`).join('\n')}
 
 *Last Daily Sync: \`${dataset.syncedAtIso}\` · Live Coverage: ${dataset.liveCatalog.length} ModelPop models + ${dataset.liveLlmComparisons.length} matched 1:1 live OpenRouter LLMs (from ${dataset.openRouterTotalCount} OpenRouter models) · License: MIT.*
 `
