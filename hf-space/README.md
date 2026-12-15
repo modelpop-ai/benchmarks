@@ -19,6 +19,9 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - comfyui
+  - litellm
+  - n8n
 ---
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
@@ -28,9 +31,13 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Try Live on ModelPop ($5 Prepaid · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
-- **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp`
+- **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` (Local stdio `v1.1.2`: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
+- **LiteLLM Native Provider (Merged `BerriAI/litellm#57040`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
-- **Last Daily Sync:** `2026-12-15T07:49:43.018Z`
+- **Side-by-Side Video & Coding Benchmarks (YouTube):** https://www.youtube.com/@ModelPopAi
+- **Last Daily Sync:** `2026-12-15T10:53:23.173Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 

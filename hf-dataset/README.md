@@ -18,6 +18,9 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - comfyui
+  - litellm
+  - n8n
 configs:
   - config_name: default
     data_files:
@@ -32,6 +35,10 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Start Testing Live ($5 Min Prepaid · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"`
+- **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
+- **LiteLLM Native Provider (Merged `BerriAI/litellm#57040`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
+- **n8n Community Node & Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily `git diff` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)
 
 ---
@@ -79,4 +86,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 - **[ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)](https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026)** — Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds
 - **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds
 
-*Last Daily Sync: `2026-12-15T07:49:43.018Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 470 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-15T10:53:23.173Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 470 OpenRouter models) · License: MIT.*

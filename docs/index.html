@@ -6,7 +6,7 @@
   <title>2026 Multimodal AI API Pricing Tracker (Daily Live Sync) — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney &amp; LLMs</title>
   <meta name="description" content="Daily auto-synced open-source AI API pricing tracker comparing ModelPop AI, live OpenRouter (+5.5% fee), Official APIs, Protoface, WaveSpeedAI, Kie.ai, and fal.ai with reproducible scripts and honest trade-offs." />
   <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-15T07:49:43.018Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-15T10:53:23.173Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
   <style>
     :root { --bg:#090e1c; --card:#11182c; --card2:#16203a; --border:#233156; --text:#eef2ff; --muted:#9aa9cc; --accent:#60a5fa; --ok:#4ade80; --warn:#fbbf24; }
     * { box-sizing:border-box; }
@@ -78,13 +78,13 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">30d Async Delivery</div>
-        <div class="kpi-val">93.55%</div>
-        <div class="kpi-sub">87/93 terminal jobs</div>
+        <div class="kpi-val">90.63%</div>
+        <div class="kpi-sub">87/96 terminal jobs</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Failed-Job $0 Refunds</div>
         <div class="kpi-val" style="color:var(--ok)">100%</div>
-        <div class="kpi-sub">6/6 ledger-matched · Synced 2026-12-15</div>
+        <div class="kpi-sub">9/9 ledger-matched · Synced 2026-12-15</div>
       </div>
     </div>
 
@@ -537,14 +537,14 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/claude-opus-5" target="_blank" rel="noopener"><code>claude-opus-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/messages</code></td>
+        <td><code>/v1/chat/completions</code></td>
         <td>Input $1.55/1M tokens; Output $7.75/1M tokens; Cache Read $0.155/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-opus-5-5 anthropic text input $1.25/1m tokens; output $6.25/1m tokens; cache read $0.0625/1m tokens">
         <td><a href="https://modelpop.dev/pricing/claude-opus-5-5" target="_blank" rel="noopener"><code>claude-opus-5-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/messages</code></td>
+        <td><code>/v1/chat/completions</code></td>
         <td>Input $1.25/1M tokens; Output $6.25/1M tokens; Cache Read $0.0625/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-sonnet-5 anthropic text input $0.62/1m tokens; output $3.1/1m tokens; cache read $0.062/1m tokens">
@@ -558,7 +558,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/claude-sonnet-5-5" target="_blank" rel="noopener"><code>claude-sonnet-5-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/messages</code></td>
+        <td><code>/v1/chat/completions</code></td>
         <td>Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="deepseek-v4-pro deepseek text input $0.35/1m tokens; output $1.05/1m tokens; cache read $0.0115/1m tokens">
@@ -889,7 +889,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
 
     <footer>
       <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
-      <p>Synced: <code>2026-12-15T07:49:43.018Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p>Synced: <code>2026-12-15T10:53:23.173Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
   <script>

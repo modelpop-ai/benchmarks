@@ -1196,10 +1196,14 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 ## Ecosystem Links
 - **Interactive API Cost Calculator:** https://modelpop.dev/calculator
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
+- **Live 30-Day Delivery & $0 Failure Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Hosted Remote HTTP MCP (\`POST https://modelpop.dev/mcp\`):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
-- **Local Stdio MCP Server (npm / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Local Stdio MCP Server (npm / Glama / Official MCP Registry, \`v1.1.2\`):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Official ComfyUI Custom Nodes (\`comfyui-modelpop\` \`v1.0.1\`):** https://github.com/modelpop-ai/comfyui-modelpop
+- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node (\`v1.0.1\` + Ready-to-Import Workflow JSON Templates):** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
-- **n8n Community Node:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** https://www.youtube.com/@ModelPopAi
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
 *Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
@@ -1228,6 +1232,9 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - comfyui
+  - litellm
+  - n8n
 ---
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
@@ -1237,8 +1244,12 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://mode
 - **Try Live on ModelPop ($5 Prepaid · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
-- **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\`
+- **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio \`v1.1.2\`: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
+- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
+- **Side-by-Side Video & Coding Benchmarks (YouTube):** https://www.youtube.com/@ModelPopAi
 - **Last Daily Sync:** \`${dataset.syncedAtIso}\`
 
 ## Audited Pricing, Migration & Comparison Guides
@@ -1288,6 +1299,9 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - comfyui
+  - litellm
+  - n8n
 configs:
   - config_name: default
     data_files:
@@ -1302,6 +1316,10 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Start Testing Live ($5 Min Prepaid · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
+- **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
+- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
+- **n8n Community Node & Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily \`git diff\` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)
 
 ---
