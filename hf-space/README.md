@@ -30,7 +30,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp`
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
-- **Last Daily Sync:** `2026-12-14T08:13:10.761Z`
+- **Last Daily Sync:** `2026-12-15T07:49:43.018Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 
