@@ -87,4 +87,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 - **[ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)](https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026)** — Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds
 - **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds
 
-*Last Daily Sync: `2026-12-15T11:23:15.731Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 470 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-15T11:25:30.750Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 470 OpenRouter models) · License: MIT.*
