@@ -906,9 +906,9 @@ function renderHtml(dataset, options = {}) {
 <body>
   <div class="wrap">
     <h1>2026 Multimodal AI API Pricing Tracker (Daily Live Sync)</h1>
-    <p class="sub">Open-source, reproducible daily pricing database built directly from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited official vendor pricing pages. Automatically computes real effective developer spend — OpenRouter 5.5% credit fee vs ModelPop <code>0%</code> fee, <code>$5</code> minimum prepaid pack, and ledger-verified <code>$0</code> refunds on failed media jobs.</p>
+    <p class="sub">Open-source, reproducible daily pricing database built directly from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited official vendor pricing pages. Automatically computes real effective developer spend — OpenRouter 5.5% credit fee vs ModelPop <code>0%</code> fee, <code>$5</code> minimum prepaid pack (Visa / Mastercard / Apple Pay / Google Pay / Alipay), and ledger-verified <code>$0</code> refunds on failed media jobs.</p>
     <div class="controls" style="margin-bottom:18px">
-      <a class="btn btn-primary" href="${utmSignup}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">Start From $5 Prepaid ($0/mo · 0% Fee) →</a>
+      <a class="btn btn-primary" href="${utmSignup}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">Start From $5 Prepaid (Card · Apple Pay · Alipay · 0% Fee) →</a>
       <button class="btn" id="copyMcpBtn" type="button">Copy 1-Line Remote HTTP MCP</button>
       <a class="btn" href="https://modelpop.dev/calculator" target="_blank" rel="noopener" style="text-decoration:none">Full Interactive Calculator ↗</a>
     </div>
@@ -1158,7 +1158,7 @@ function renderReadme(dataset) {
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 
-Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (\`/api/pricing\`)** and **OpenRouter (\`/api/v1/models\`, ${dataset.openRouterTotalCount} models)**, records historical \`git diff\` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and \`$5\` minimum prepaid pack).
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (\`/api/pricing\`)** and **OpenRouter (\`/api/v1/models\`, ${dataset.openRouterTotalCount} models)**, records historical \`git diff\` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and \`$5\` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
 
 ---
 
@@ -1260,9 +1260,9 @@ tags:
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
 
-Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs, \`0%\` top-up fees, and automatic \`$0\` refunds on failed media jobs.
+Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay), \`0%\` top-up fees, and automatic \`$0\` refunds on failed media jobs.
 
-- **Try Live on ModelPop ($5 Prepaid · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
+- **Try Live on ModelPop ($5 Prepaid · Card / Apple Pay / Alipay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
@@ -1335,7 +1335,7 @@ configs:
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI \`/api/pricing\`**, **OpenRouter \`/api/v1/models\`**, and **ModelPop \`/api/public/reliability\`**) plus audited official vendor pricing pages.
 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
-- **Start Testing Live ($5 Min Prepaid · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
+- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
