@@ -37,7 +37,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-15T13:51:25.559Z`
+- **Last Daily Sync:** `2026-12-15T13:53:00.696Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 
