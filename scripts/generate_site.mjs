@@ -834,7 +834,11 @@ function renderHtml(dataset, options = {}) {
       sameAs: [
         'https://github.com/modelpop-ai',
         'https://x.com/ModelPopAi',
+        'https://www.youtube.com/@ModelPopAi',
+        'https://huggingface.co/modelpop-ai',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
+        'https://github.com/modelpop-ai/comfyui-modelpop',
+        'https://github.com/modelpop-ai/n8n-nodes-modelpop',
         'https://modelpop-ai.github.io/status/',
         'https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server',
       ],
@@ -913,6 +917,9 @@ function renderHtml(dataset, options = {}) {
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
       <a href="https://modelpop.dev/mcp" target="_blank" rel="noopener">Hosted Remote HTTP MCP ↗</a>
+      <a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener">ComfyUI Nodes ↗</a>
+      <a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener">n8n Node &amp; Templates ↗</a>
+      <a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener">YouTube Benchmarks ↗</a>
       <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">30d $0 Refund Proof JSON ↗</a>
       <a href="https://modelpop-ai.github.io/status/" target="_blank" rel="noopener">90-Day Independent Monitor ↗</a>
       <a href="./pricing-snapshot.json">pricing-snapshot.json</a>
@@ -1032,6 +1039,19 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
           (g) =>
             `<li><a href="${escapeHtml(g.url)}" target="_blank" rel="noopener"><strong>${escapeHtml(g.title)}</strong></a> — <span style="color:var(--muted)">${escapeHtml(g.summary)}</span></li>`
         ).join('\n        ')}
+      </ul>
+    </div>
+
+    <h2>9. Developer Ecosystem, Integrations &amp; Open-Source Tools</h2>
+    <div class="card">
+      <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:13.5px">
+        <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Dynamic <code>/api/pricing</code> discovery, native <code>IMAGE</code> wire edits, and hardened SSRF/path controls for Seedance 2.5, MiniMax-H3, GPT Image 2.6, Nano Banana, Seedream 5.5 &amp; Midjourney REST.</span></li>
+        <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
+        <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP + Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
+        <li><a href="https://github.com/BerriAI/litellm/pull/57040" target="_blank" rel="noopener"><strong>LiteLLM Integration (Open PR <code>BerriAI/litellm#57040</code>)</strong></a> — <span style="color:var(--muted)">Usable today via LiteLLM's OpenAI-compatible <code>openai/&lt;model&gt;</code> prefix with <code>api_base="https://modelpop.dev/v1"</code>; native provider PR currently open for review.</span></li>
+        <li><a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters" target="_blank" rel="noopener"><strong>1-Line <code>fal.subscribe()</code> &amp; <code>replicate.run()</code> Drop-In Adapters</strong></a> — <span style="color:var(--muted)">Migrate existing JS/Python media pipelines without rewriting async polling loops.</span></li>
+        <li><a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener"><strong>YouTube Side-by-Side Model Benchmarks (<code>@ModelPopAi</code>)</strong></a> — <span style="color:var(--muted)">Real wallet-cost &amp; output comparisons across Seedance 2.5, Wan 4, MiniMax-H3, Grok 1.5, GPT-6.3 Astra, Claude Opus 5.5 &amp; Gemini 4.</span></li>
+        <li><a href="https://huggingface.co/modelpop-ai" target="_blank" rel="noopener"><strong>Hugging Face Organization (<code>huggingface.co/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Daily auto-synced DR 90+ Pricing Tracker Space &amp; Parquet/CSV Dataset.</span></li>
       </ul>
     </div>
 
@@ -1198,12 +1218,13 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
 - **Live 30-Day Delivery & $0 Failure Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Hosted Remote HTTP MCP (\`POST https://modelpop.dev/mcp\`):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
-- **Local Stdio MCP Server (npm / Glama / Official MCP Registry, \`v1.1.2\`):** https://github.com/modelpop-ai/modelpop-mcp-server
-- **Official ComfyUI Custom Nodes (\`comfyui-modelpop\` \`v1.0.1\`):** https://github.com/modelpop-ai/comfyui-modelpop
-- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node (\`v1.0.1\` + Ready-to-Import Workflow JSON Templates):** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
+- **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Workflow JSON Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
 - **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** https://www.youtube.com/@ModelPopAi
+- **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
 *Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
@@ -1244,12 +1265,12 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://mode
 - **Try Live on ModelPop ($5 Prepaid · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
-- **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio \`v1.1.2\`: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
-- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node & Ready-to-Import Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
-- **Side-by-Side Video & Coding Benchmarks (YouTube):** https://www.youtube.com/@ModelPopAi
+- **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** https://www.youtube.com/@ModelPopAi
 - **Last Daily Sync:** \`${dataset.syncedAtIso}\`
 
 ## Audited Pricing, Migration & Comparison Guides
@@ -1315,10 +1336,11 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Start Testing Live ($5 Min Prepaid · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
-- **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
+- **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
-- **LiteLLM Native Provider (Merged \`BerriAI/litellm#57040\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
-- **n8n Community Node & Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
+- **n8n Community Node & Ready-to-Import Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** [youtube.com/@ModelPopAi](https://www.youtube.com/@ModelPopAi)
 - **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily \`git diff\` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)
 
@@ -1362,6 +1384,29 @@ async function fetchJsonSafe(url) {
   return res.json()
 }
 
+function resolveCanonicalEndpoints(raw, fallbackEndpoint) {
+  const fb = String(fallbackEndpoint || '').trim()
+  const eps = new Set((raw?.supported_endpoint_types || []).map((e) => String(e).toLowerCase()))
+  if (!eps.size) return fb
+  if (eps.has('anthropic')) {
+    return eps.has('openai') ? '/v1/messages + /v1/chat/completions' : '/v1/messages'
+  }
+  if (eps.has('openai-video')) {
+    return '/v1/videos'
+  }
+  if (eps.has('image-generation')) {
+    if (fb.startsWith('/generations')) return fb
+    return eps.has('image-edit') ? '/v1/images/generations + /v1/images/edits' : '/v1/images/generations'
+  }
+  if (eps.has('gemini')) {
+    return eps.has('openai') ? '/v1/chat/completions + /v1beta/models' : '/v1beta/models'
+  }
+  if (eps.has('openai-response') && eps.has('openai')) {
+    return '/v1/chat/completions + /v1/responses'
+  }
+  return fb || '/v1/chat/completions'
+}
+
 async function main() {
   fs.mkdirSync(DOCS_DIR, { recursive: true })
   fs.mkdirSync(HF_SPACE_DIR, { recursive: true })
@@ -1384,7 +1429,8 @@ async function main() {
   const liveCatalog = compactCatalog.map((item) => {
     const raw = mpByName.get(item.model)
     const provider = raw ? vendorById.get(raw.vendor_id) || '' : ''
-    return { ...item, provider }
+    const endpoints = resolveCanonicalEndpoints(raw, item.endpoints)
+    return { ...item, provider, endpoints }
   })
 
   // 2. Live OpenRouter public /api/v1/models (zero auth)

@@ -113,12 +113,13 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
 - **Live 30-Day Delivery & $0 Failure Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Hosted Remote HTTP MCP (`POST https://modelpop.dev/mcp`):** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"`
-- **Local Stdio MCP Server (npm / Glama / Official MCP Registry, `v1.1.2`):** https://github.com/modelpop-ai/modelpop-mcp-server
-- **Official ComfyUI Custom Nodes (`comfyui-modelpop` `v1.0.1`):** https://github.com/modelpop-ai/comfyui-modelpop
-- **LiteLLM Native Provider (Merged `BerriAI/litellm#57040`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node (`v1.0.1` + Ready-to-Import Workflow JSON Templates):** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
+- **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Workflow JSON Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **1-Line `fal.subscribe()` & `replicate.run()` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
+- **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
 *Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*

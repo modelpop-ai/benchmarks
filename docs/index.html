@@ -6,7 +6,7 @@
   <title>2026 Multimodal AI API Pricing Tracker (Daily Live Sync) — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney &amp; LLMs</title>
   <meta name="description" content="Daily auto-synced open-source AI API pricing tracker comparing ModelPop AI, live OpenRouter (+5.5% fee), Official APIs, Protoface, WaveSpeedAI, Kie.ai, and fal.ai with reproducible scripts and honest trade-offs." />
   <link rel="canonical" href="https://modelpop-ai.github.io/benchmarks/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-15T10:55:10.487Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://github.com/modelpop-ai/modelpop-mcp-server","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Multimodal AI API Pricing Tracker & Benchmarks — Seedance 2.5, HappyWan, Nano Banana 3, Midjourney & Frontier LLMs","description":"Daily auto-synced, open-source, reproducible multi-provider API pricing dataset comparing ModelPop AI live USD rates against live OpenRouter API pricing (+5.5% fee), Google/OpenAI/Anthropic/Alibaba/BytePlus official pricing, Protoface, WaveSpeedAI, Kie.ai, and fal.ai.","url":"https://modelpop-ai.github.io/benchmarks/","dateModified":"2026-12-15T11:23:15.731Z","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"ModelPop AI","url":"https://modelpop.dev","sameAs":["https://github.com/modelpop-ai","https://x.com/ModelPopAi","https://www.youtube.com/@ModelPopAi","https://huggingface.co/modelpop-ai","https://github.com/modelpop-ai/modelpop-mcp-server","https://github.com/modelpop-ai/comfyui-modelpop","https://github.com/modelpop-ai/n8n-nodes-modelpop","https://modelpop-ai.github.io/status/","https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server"]},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://modelpop-ai.github.io/benchmarks/pricing-table.csv"}]}</script>
   <style>
     :root { --bg:#090e1c; --card:#11182c; --card2:#16203a; --border:#233156; --text:#eef2ff; --muted:#9aa9cc; --accent:#60a5fa; --ok:#4ade80; --warn:#fbbf24; }
     * { box-sizing:border-box; }
@@ -58,6 +58,9 @@
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
       <a href="https://modelpop.dev/mcp" target="_blank" rel="noopener">Hosted Remote HTTP MCP ↗</a>
+      <a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener">ComfyUI Nodes ↗</a>
+      <a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener">n8n Node &amp; Templates ↗</a>
+      <a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener">YouTube Benchmarks ↗</a>
       <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">30d $0 Refund Proof JSON ↗</a>
       <a href="https://modelpop-ai.github.io/status/" target="_blank" rel="noopener">90-Day Independent Monitor ↗</a>
       <a href="./pricing-snapshot.json">pricing-snapshot.json</a>
@@ -530,35 +533,35 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/claude-haiku-5-5" target="_blank" rel="noopener"><code>claude-haiku-5-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/messages</code></td>
+        <td><code>/v1/messages + /v1/chat/completions</code></td>
         <td>Input (standard, ≤100K) $0.032/1M tokens; Output (standard, ≤100K) $0.16/1M tokens; Cache Read (standard, ≤100K) $0.0032/1M tokens; Input (long_context, &gt;100K) $0.064/1M tokens; Output (long_context, &gt;100K) $0.32/1M tokens; Cache Read (long_context, &gt;100K) $0.0064/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-opus-5 anthropic text input $1.55/1m tokens; output $7.75/1m tokens; cache read $0.155/1m tokens">
         <td><a href="https://modelpop.dev/pricing/claude-opus-5" target="_blank" rel="noopener"><code>claude-opus-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/messages + /v1/chat/completions</code></td>
         <td>Input $1.55/1M tokens; Output $7.75/1M tokens; Cache Read $0.155/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-opus-5-5 anthropic text input $1.25/1m tokens; output $6.25/1m tokens; cache read $0.0625/1m tokens">
         <td><a href="https://modelpop.dev/pricing/claude-opus-5-5" target="_blank" rel="noopener"><code>claude-opus-5-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/messages + /v1/chat/completions</code></td>
         <td>Input $1.25/1M tokens; Output $6.25/1M tokens; Cache Read $0.0625/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-sonnet-5 anthropic text input $0.62/1m tokens; output $3.1/1m tokens; cache read $0.062/1m tokens">
         <td><a href="https://modelpop.dev/pricing/claude-sonnet-5" target="_blank" rel="noopener"><code>claude-sonnet-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/messages</code></td>
+        <td><code>/v1/messages + /v1/chat/completions</code></td>
         <td>Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.062/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="claude-sonnet-5-5 anthropic text input $0.62/1m tokens; output $3.1/1m tokens; cache read $0.031/1m tokens">
         <td><a href="https://modelpop.dev/pricing/claude-sonnet-5-5" target="_blank" rel="noopener"><code>claude-sonnet-5-5</code></a></td>
         <td>Text</td>
         <td>Anthropic</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/messages + /v1/chat/completions</code></td>
         <td>Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="deepseek-v4-pro deepseek text input $0.35/1m tokens; output $1.05/1m tokens; cache read $0.0115/1m tokens">
@@ -579,35 +582,35 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/gemini-3.8-flash" target="_blank" rel="noopener"><code>gemini-3.8-flash</code></a></td>
         <td>Text</td>
         <td>Gemini</td>
-        <td><code>/v1beta/models/gemini-3.8-flash:generateContent</code></td>
+        <td><code>/v1/chat/completions + /v1beta/models</code></td>
         <td>Input $0.19/1M tokens; Output $0.95/1M tokens; Cache Read $0.019/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="gemini-4-argon gemini text input $0.52/1m tokens; output $2.6/1m tokens; cache read $0.026/1m tokens">
         <td><a href="https://modelpop.dev/pricing/gemini-4-argon" target="_blank" rel="noopener"><code>gemini-4-argon</code></a></td>
         <td>Text</td>
         <td>Gemini</td>
-        <td><code>/v1beta/models/gemini-4-argon:generateContent</code></td>
+        <td><code>/v1/chat/completions + /v1beta/models</code></td>
         <td>Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="gemini-4-carbon gemini text input $0.52/1m tokens; output $2.6/1m tokens; cache read $0.026/1m tokens">
         <td><a href="https://modelpop.dev/pricing/gemini-4-carbon" target="_blank" rel="noopener"><code>gemini-4-carbon</code></a></td>
         <td>Text</td>
         <td>Gemini</td>
-        <td><code>/v1beta/models/gemini-4-carbon:generateContent</code></td>
+        <td><code>/v1/chat/completions + /v1beta/models</code></td>
         <td>Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="gemini-4-hydrogen gemini text input $0.4/1m tokens; output $2/1m tokens; cache read $0.02/1m tokens">
         <td><a href="https://modelpop.dev/pricing/gemini-4-hydrogen" target="_blank" rel="noopener"><code>gemini-4-hydrogen</code></a></td>
         <td>Text</td>
         <td>Gemini</td>
-        <td><code>/v1beta/models/gemini-4-hydrogen:generateContent</code></td>
+        <td><code>/v1/chat/completions + /v1beta/models</code></td>
         <td>Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="gemini-4-neon gemini text input $1.4/1m tokens; output $7/1m tokens; cache read $0.07/1m tokens">
         <td><a href="https://modelpop.dev/pricing/gemini-4-neon" target="_blank" rel="noopener"><code>gemini-4-neon</code></a></td>
         <td>Text</td>
         <td>Gemini</td>
-        <td><code>/v1beta/models/gemini-4-neon:generateContent</code></td>
+        <td><code>/v1/chat/completions + /v1beta/models</code></td>
         <td>Input $1.4/1M tokens; Output $7/1M tokens; Cache Read $0.07/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="gpt-6-astra openai text input $2.05/1m tokens; output $10.25/1m tokens; cache read $0.205/1m tokens">
@@ -663,21 +666,21 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/grok-4.6" target="_blank" rel="noopener"><code>grok-4.6</code></a></td>
         <td>Text</td>
         <td>X</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/chat/completions + /v1/responses</code></td>
         <td>Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="grok-4.7 x text input $0.52/1m tokens; output $1.56/1m tokens; cache read $0.13/1m tokens">
         <td><a href="https://modelpop.dev/pricing/grok-4.7" target="_blank" rel="noopener"><code>grok-4.7</code></a></td>
         <td>Text</td>
         <td>X</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/chat/completions + /v1/responses</code></td>
         <td>Input $0.52/1M tokens; Output $1.56/1M tokens; Cache Read $0.13/1M tokens</td>
       </tr>
 <tr data-cat="text" data-q="grok-4.7-build-fast x text input $0.95/1m tokens; output $2.85/1m tokens; cache read $0.2375/1m tokens">
         <td><a href="https://modelpop.dev/pricing/grok-4.7-build-fast" target="_blank" rel="noopener"><code>grok-4.7-build-fast</code></a></td>
         <td>Text</td>
         <td>X</td>
-        <td><code>/v1/chat/completions</code></td>
+        <td><code>/v1/chat/completions + /v1/responses</code></td>
         <td>Input $0.95/1M tokens; Output $2.85/1M tokens; Cache Read $0.2375/1M tokens</td>
       </tr>
 <tr data-cat="image" data-q="gpt-image-2.5-sunburst openai image 1k $0.012/img; 2k $0.012/img; 4k $0.016/img">
@@ -733,7 +736,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/nano-banana-3" target="_blank" rel="noopener"><code>nano-banana-3</code></a></td>
         <td>Image</td>
         <td>NanoBanana</td>
-        <td><code>/v1/images/generations</code></td>
+        <td><code>/v1/images/generations + /v1/images/edits</code></td>
         <td>Usage-based (see /pricing)</td>
       </tr>
 <tr data-cat="image" data-q="nano-banana-pro nanobanana image 1k $0.024/img; 2k $0.027/img; 4k $0.0295/img">
@@ -761,7 +764,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/grok-imagine-video-1.5" target="_blank" rel="noopener"><code>grok-imagine-video-1.5</code></a></td>
         <td>Video</td>
         <td>X</td>
-        <td><code>/v1/videos/generations</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p $0.029/s; 720p $0.049/s; 1080p $0.088/s</td>
       </tr>
 <tr data-cat="video" data-q="happywan alibaba video 480p $0.028/s; 720p $0.056/s; 1080p $0.112/s">
@@ -775,84 +778,84 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <td><a href="https://modelpop.dev/pricing/MiniMax-H3" target="_blank" rel="noopener"><code>MiniMax-H3</code></a></td>
         <td>Video</td>
         <td>MiniMax</td>
-        <td><code>/v2/video_generation</code></td>
+        <td><code>/v1/videos</code></td>
         <td>768P $0.037/s; 1080P $0.049/s; 2K $0.061/s</td>
       </tr>
 <tr data-cat="video" data-q="minimax-h3-max minimax video 768p $0.076/s; 1080p $0.098/s; 2k $0.12/s; 4k $0.144/s">
         <td><a href="https://modelpop.dev/pricing/MiniMax-H3-Max" target="_blank" rel="noopener"><code>MiniMax-H3-Max</code></a></td>
         <td>Video</td>
         <td>MiniMax</td>
-        <td><code>/v2/video_generation</code></td>
+        <td><code>/v1/videos</code></td>
         <td>768P $0.076/s; 1080P $0.098/s; 2K $0.12/s; 4K $0.144/s</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0 seedance video 480p·none $5.5/1m tokens; 480p·video $3.4/1m tokens; 720p·none $5.5/1m tokens; 720p·video $3.4/1m tokens; 1080p·none $6.05/1m tokens; 1080p·video $3.7/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0" target="_blank" rel="noopener"><code>seedance-2.0</code></a></td>
         <td>Video</td>
         <td>Seedance</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $5.5/1M tokens; 480p·video $3.4/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens; 1080p·none $6.05/1M tokens; 1080p·video $3.7/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0-cn seedance-cn video 480p·none $5.58/1m tokens; 480p·video $3.39/1m tokens; 720p·none $5.56/1m tokens; 720p·video $3.43/1m tokens; 1080p·none $6.13/1m tokens; 1080p·video $3.74/1m tokens; 4k·none $3.19/1m tokens; 4k·video $1.9/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0-cn" target="_blank" rel="noopener"><code>seedance-2.0-cn</code></a></td>
         <td>Video</td>
         <td>Seedance-cn</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $5.58/1M tokens; 480p·video $3.39/1M tokens; 720p·none $5.56/1M tokens; 720p·video $3.43/1M tokens; 1080p·none $6.13/1M tokens; 1080p·video $3.74/1M tokens; 4k·none $3.19/1M tokens; 4k·video $1.9/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0-fast seedance video 480p·none $3.95/1m tokens; 480p·video $2.35/1m tokens; 720p·none $3.95/1m tokens; 720p·video $2.35/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0-fast" target="_blank" rel="noopener"><code>seedance-2.0-fast</code></a></td>
         <td>Video</td>
         <td>Seedance</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $3.95/1M tokens; 480p·video $2.35/1M tokens; 720p·none $3.95/1M tokens; 720p·video $2.35/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0-fast-cn seedance-cn video 480p·none $3.4/1m tokens; 480p·video $2/1m tokens; 720p·none $3.4/1m tokens; 720p·video $2/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0-fast-cn" target="_blank" rel="noopener"><code>seedance-2.0-fast-cn</code></a></td>
         <td>Video</td>
         <td>Seedance-cn</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $3.4/1M tokens; 480p·video $2/1M tokens; 720p·none $3.4/1M tokens; 720p·video $2/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0-mini seedance video 480p·none $2.25/1m tokens; 480p·video $1.35/1m tokens; 720p·none $2.25/1m tokens; 720p·video $1.35/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0-mini" target="_blank" rel="noopener"><code>seedance-2.0-mini</code></a></td>
         <td>Video</td>
         <td>Seedance</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $2.25/1M tokens; 480p·video $1.35/1M tokens; 720p·none $2.25/1M tokens; 720p·video $1.35/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.0-mini-cn seedance-cn video 480p·none $1.8/1m tokens; 480p·video $1.1/1m tokens; 720p·none $1.8/1m tokens; 720p·video $1.1/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.0-mini-cn" target="_blank" rel="noopener"><code>seedance-2.0-mini-cn</code></a></td>
         <td>Video</td>
         <td>Seedance-cn</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $1.8/1M tokens; 480p·video $1.1/1M tokens; 720p·none $1.8/1M tokens; 720p·video $1.1/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.5 seedance video 480p·none $8.4/1m tokens; 480p·video $5/1m tokens; 720p·none $8.4/1m tokens; 720p·video $5/1m tokens; 1080p·none $9.2/1m tokens; 1080p·video $5.5/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.5" target="_blank" rel="noopener"><code>seedance-2.5</code></a></td>
         <td>Video</td>
         <td>Seedance</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $8.4/1M tokens; 480p·video $5/1M tokens; 720p·none $8.4/1M tokens; 720p·video $5/1M tokens; 1080p·none $9.2/1M tokens; 1080p·video $5.5/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.5-cn seedance-cn video 480p·none $7.2/1m tokens; 480p·video $4.3/1m tokens; 720p·none $7.2/1m tokens; 720p·video $4.3/1m tokens; 1080p·none $7.9/1m tokens; 1080p·video $4.75/1m tokens; 4k·none $3.2/1m tokens; 4k·video $1.95/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.5-cn" target="_blank" rel="noopener"><code>seedance-2.5-cn</code></a></td>
         <td>Video</td>
         <td>Seedance-cn</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $7.2/1M tokens; 480p·video $4.3/1M tokens; 720p·none $7.2/1M tokens; 720p·video $4.3/1M tokens; 1080p·none $7.9/1M tokens; 1080p·video $4.75/1M tokens; 4k·none $3.2/1M tokens; 4k·video $1.95/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.5-flash seedance video 480p·none $6.8/1m tokens; 720p·none $5.5/1m tokens; 720p·video $3.4/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.5-flash" target="_blank" rel="noopener"><code>seedance-2.5-flash</code></a></td>
         <td>Video</td>
         <td>Seedance</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $6.8/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="seedance-2.5-flash-cn seedance-cn video 480p·none $5.75/1m tokens; 480p·video $3.55/1m tokens; 720p·none $5.75/1m tokens; 720p·video $3.55/1m tokens">
         <td><a href="https://modelpop.dev/pricing/seedance-2.5-flash-cn" target="_blank" rel="noopener"><code>seedance-2.5-flash-cn</code></a></td>
         <td>Video</td>
         <td>Seedance-cn</td>
-        <td><code>/api/v3/contents/generations/tasks</code></td>
+        <td><code>/v1/videos</code></td>
         <td>480p·none $5.75/1M tokens; 480p·video $3.55/1M tokens; 720p·none $5.75/1M tokens; 720p·video $3.55/1M tokens</td>
       </tr>
 <tr data-cat="video" data-q="wan3.0-video alibaba video 480p $0.029/s; 720p $0.058/s; 1080p $0.116/s">
@@ -887,9 +890,22 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
       </ul>
     </div>
 
+    <h2>9. Developer Ecosystem, Integrations &amp; Open-Source Tools</h2>
+    <div class="card">
+      <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:13.5px">
+        <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Dynamic <code>/api/pricing</code> discovery, native <code>IMAGE</code> wire edits, and hardened SSRF/path controls for Seedance 2.5, MiniMax-H3, GPT Image 2.6, Nano Banana, Seedream 5.5 &amp; Midjourney REST.</span></li>
+        <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
+        <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP + Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
+        <li><a href="https://github.com/BerriAI/litellm/pull/57040" target="_blank" rel="noopener"><strong>LiteLLM Integration (Open PR <code>BerriAI/litellm#57040</code>)</strong></a> — <span style="color:var(--muted)">Usable today via LiteLLM's OpenAI-compatible <code>openai/&lt;model&gt;</code> prefix with <code>api_base="https://modelpop.dev/v1"</code>; native provider PR currently open for review.</span></li>
+        <li><a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters" target="_blank" rel="noopener"><strong>1-Line <code>fal.subscribe()</code> &amp; <code>replicate.run()</code> Drop-In Adapters</strong></a> — <span style="color:var(--muted)">Migrate existing JS/Python media pipelines without rewriting async polling loops.</span></li>
+        <li><a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener"><strong>YouTube Side-by-Side Model Benchmarks (<code>@ModelPopAi</code>)</strong></a> — <span style="color:var(--muted)">Real wallet-cost &amp; output comparisons across Seedance 2.5, Wan 4, MiniMax-H3, Grok 1.5, GPT-6.3 Astra, Claude Opus 5.5 &amp; Gemini 4.</span></li>
+        <li><a href="https://huggingface.co/modelpop-ai" target="_blank" rel="noopener"><strong>Hugging Face Organization (<code>huggingface.co/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Daily auto-synced DR 90+ Pricing Tracker Space &amp; Parquet/CSV Dataset.</span></li>
+      </ul>
+    </div>
+
     <footer>
       <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
-      <p>Synced: <code>2026-12-15T10:55:10.487Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
+      <p>Synced: <code>2026-12-15T11:23:15.731Z</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
   <script>

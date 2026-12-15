@@ -31,13 +31,13 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Try Live on ModelPop ($5 Prepaid · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
-- **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` (Local stdio `v1.1.2`: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
-- **LiteLLM Native Provider (Merged `BerriAI/litellm#57040`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node & Ready-to-Import Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
+- **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
-- **Side-by-Side Video & Coding Benchmarks (YouTube):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-15T10:55:10.487Z`
+- **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
+- **Last Daily Sync:** `2026-12-15T11:23:15.731Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 
