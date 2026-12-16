@@ -837,6 +837,7 @@ function renderHtml(dataset, options = {}) {
         'https://www.youtube.com/@ModelPopAi',
         'https://huggingface.co/modelpop-ai',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
+        'https://github.com/modelpop-ai/skills',
         'https://github.com/modelpop-ai/comfyui-modelpop',
         'https://github.com/modelpop-ai/n8n-nodes-modelpop',
         'https://modelpop-ai.github.io/status/',
@@ -917,6 +918,7 @@ function renderHtml(dataset, options = {}) {
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
       <a href="https://modelpop.dev/mcp" target="_blank" rel="noopener">Hosted Remote HTTP MCP ↗</a>
+      <a href="https://github.com/modelpop-ai/skills" target="_blank" rel="noopener">Agent Skills ↗</a>
       <a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener">ComfyUI Nodes ↗</a>
       <a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener">n8n Node &amp; Templates ↗</a>
       <a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener">YouTube Benchmarks ↗</a>
@@ -1045,6 +1047,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
     <h2>9. Developer Ecosystem, Integrations &amp; Open-Source Tools</h2>
     <div class="card">
       <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:13.5px">
+        <li><a href="https://github.com/modelpop-ai/skills" target="_blank" rel="noopener"><strong>Official Agent Skills (<code>npx skills add modelpop-ai/skills</code>)</strong></a> — <span style="color:var(--muted)"><code>SKILL.md</code> integration rules for Claude Code, Cursor, Codex &amp; Antigravity covering live <code>/api/pricing</code> discovery, per-family video/image payloads, and <code>Idempotency-Key</code> retry protection.</span></li>
         <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Dynamic <code>/api/pricing</code> discovery, native <code>IMAGE</code> wire edits, and hardened SSRF/path controls for Seedance 2.5, MiniMax-H3, GPT Image 2.6, Nano Banana, Seedream 5.5 &amp; Midjourney REST.</span></li>
         <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP + Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
@@ -1218,6 +1221,7 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
 - **Live 30-Day Delivery & $0 Failure Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Hosted Remote HTTP MCP (\`POST https://modelpop.dev/mcp\`):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
+- **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** https://github.com/modelpop-ai/skills (Claude Code, Cursor, Codex &amp; Antigravity)
 - **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
@@ -1266,6 +1270,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://mode
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** https://github.com/modelpop-ai/skills
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
@@ -1337,6 +1342,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
+- **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
 - **n8n Community Node & Ready-to-Import Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)

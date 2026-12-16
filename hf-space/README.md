@@ -32,12 +32,13 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-15T13:53:00.696Z`
+- **Last Daily Sync:** `2026-12-16T03:23:33.892Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 

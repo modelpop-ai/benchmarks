@@ -8,11 +8,11 @@
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 
-Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 469 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 473 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
 
 ---
 
-## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-15`)
+## 1. Daily Live LLM Pricing: ModelPop AI vs OpenRouter (Synced `2026-12-16`)
 
 *Auto-fetched live via `node scripts/generate_site.mjs` (zero API key required). Blended savings & `$10` yield use a 3:1 input:output workload.*
 
@@ -35,7 +35,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ---
 
-## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-15`)
+## 2. Multimodal Video & Image Unit-Cost Leaderboard (Audited `2026-12-16`)
 
 | Model | Category | ModelPop Live Price | Audited Market / Competitor Reference | $10 Prepaid Yield |
 | :--- | :---: | :--- | :--- | :---: |
@@ -60,7 +60,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `90.91%` (`90/99` terminal jobs)
+- **Overall 30d Delivery:** `91%` (`91/100` terminal jobs)
 - **Video 30d Delivery:** `90.79%` (`69/76`, P50 `152s` / P95 `495s`)
 - **Failed-Job $0 Auto-Refund Proof:** `9/9` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
@@ -113,6 +113,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 - **Live Pricing & Catalog:** https://modelpop.dev/pricing
 - **Live 30-Day Delivery & $0 Failure Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Hosted Remote HTTP MCP (`POST https://modelpop.dev/mcp`):** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"`
+- **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills (Claude Code, Cursor, Codex &amp; Antigravity)
 - **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
