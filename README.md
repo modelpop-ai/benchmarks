@@ -60,7 +60,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `91%` (`91/100` terminal jobs)
+- **Overall 30d Delivery:** `91.09%` (`92/101` terminal jobs)
 - **Video 30d Delivery:** `90.79%` (`69/76`, P50 `152s` / P95 `495s`)
 - **Failed-Job $0 Auto-Refund Proof:** `9/9` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
