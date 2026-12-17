@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-17T07:03:41.532Z",
+  "syncedAtIso": "2026-12-17T07:22:00.094Z",
   "openRouterTotalCount": 472,
   "liveLlmComparisons": [
     {
@@ -839,7 +839,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-17T07:03:20Z",
+    "generated_at": "2026-12-17T07:21:16Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
