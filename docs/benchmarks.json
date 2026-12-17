@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-17T07:22:00.094Z",
+  "syncedAtIso": "2026-12-17T11:39:28.115Z",
   "openRouterTotalCount": 472,
   "liveLlmComparisons": [
     {
@@ -372,6 +372,26 @@
       ]
     },
     {
+      "id": "magi-2",
+      "model": "magi-2 (Sand AI 1080p)",
+      "category": "Video",
+      "unit": "5s 1080P clip",
+      "modelpopUnitUsd": 0.36,
+      "benchmarkCompetitorName": "Sand AI Official",
+      "benchmarkCompetitorUsd": 0.4,
+      "modelpopRate": "1080P $0.072/s ($0.36/5s · $0.72/10s) — integer 4–30s, native 44.1 kHz stereo audio, watermark-free, up to 10 imgs / 5 videos / 5 audios, multi-tier failover",
+      "competitorRange": "Sand AI Official $0.08/s (-10%) · fal.ai $0.10/s (-28%)",
+      "tenUsdYield": "~27 clips (5s 1080P)",
+      "failurePolicy": "$0 automatic release (ledger-verified)",
+      "auditedDate": "2026-12-17",
+      "sources": [
+        {
+          "label": "ModelPop Magi-2 Live Pricing",
+          "url": "https://modelpop.dev/pricing/magi-2"
+        }
+      ]
+    },
+    {
       "id": "seedance-2.5-flash",
       "model": "seedance-2.5-flash (Standard)",
       "category": "Video",
@@ -527,11 +547,11 @@
       "modelpopUnitUsd": 0.185,
       "benchmarkCompetitorName": "Official MiniMax",
       "benchmarkCompetitorUsd": 0.4,
-      "modelpopRate": "768P $0.037/s ($0.185/5s) · 1080P $0.049/s ($0.245/5s) · 2K $0.061/s ($0.305/5s) — up to 9 ref imgs free (4K via H3-Max)",
+      "modelpopRate": "768P $0.037/s ($0.185/5s) · 1080P $0.049/s ($0.245/5s) · 2K $0.061/s ($0.305/5s) — 4–30s fast tier, up to 9 ref imgs free (4K via H3-Max)",
       "competitorRange": "Official MiniMax $0.08–$0.15/s (-53% to -54%) · Luma $0.42/5s (-56%) · OpenArt $0.70–$1.05/5s (-74% to -82%)",
       "tenUsdYield": "54 clips (5s 768P)",
       "failurePolicy": "$0 automatic refund",
-      "auditedDate": "2026-12-13",
+      "auditedDate": "2026-12-17",
       "sources": [
         {
           "label": "ModelPop MiniMax-H3",
@@ -684,14 +704,14 @@
       "model": "gpt-image-2.6-flare",
       "category": "Image",
       "unit": "1 image (1K/2K)",
-      "modelpopUnitUsd": 0.009,
+      "modelpopUnitUsd": 0.011,
       "benchmarkCompetitorName": "Official 2K Ref",
       "benchmarkCompetitorUsd": 0.10704,
-      "modelpopRate": "$0.009 (1K/2K) · $0.012 (4K)",
-      "competitorRange": "Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — 83%–92% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20",
-      "tenUsdYield": "1,111 images (1K/2K)",
+      "modelpopRate": "$0.011 (1K/2K) · $0.015 (4K)",
+      "competitorRange": "Official $0.05268 (1K) / $0.10704 (2K) / $0.1152 (4K) — 79%–90% off · HeyGen $0.098 · Adobe Firefly $0.10–$0.20",
+      "tenUsdYield": "909 images (1K/2K)",
       "failurePolicy": "$0 automatic refund",
-      "auditedDate": "2026-12-13",
+      "auditedDate": "2026-12-17",
       "sources": [
         {
           "label": "ModelPop GPT Image 2.6 Flare",
@@ -839,7 +859,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-17T07:21:16Z",
+    "generated_at": "2026-12-17T11:36:44Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1177,7 +1197,7 @@
       "model": "gpt-image-2.6-flare",
       "modality": "Image",
       "endpoints": "/v1/images/generations",
-      "sellingPrice": "1K $0.009/img; 2K $0.009/img; 4K $0.012/img",
+      "sellingPrice": "1K $0.011/img; 2K $0.011/img; 4K $0.015/img",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-image-2.6-flare",
       "provider": "OpenAI"
     },
@@ -1268,6 +1288,14 @@
       "sellingPrice": "480P $0.028/s; 720P $0.056/s; 1080P $0.112/s",
       "detailsUrl": "https://modelpop.dev/pricing/happywan",
       "provider": "Alibaba"
+    },
+    {
+      "model": "magi-2",
+      "modality": "Video",
+      "endpoints": "/v1/videos",
+      "sellingPrice": "1080P $0.072/s",
+      "detailsUrl": "https://modelpop.dev/pricing/magi-2",
+      "provider": "Sand AI"
     },
     {
       "model": "MiniMax-H3",
