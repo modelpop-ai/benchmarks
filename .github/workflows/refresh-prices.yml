@@ -3,6 +3,14 @@ name: Daily Live Multi-Provider AI Pricing & Benchmark Sync
 on:
   schedule:
     - cron: '0 6 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'hf-space/**'
+      - 'hf-dataset/**'
+      - 'docs/**'
+      - '.github/workflows/refresh-prices.yml'
   workflow_dispatch:
 
 permissions:
