@@ -45,7 +45,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 ---
 
-## Verified Highlights (Synced `2026-12-16` · 38 Tracked Benchmarks)
+## Verified Highlights (Synced `2026-12-17` · 38 Tracked Benchmarks)
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
@@ -88,4 +88,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 - **[ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)](https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026)** — Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds
 - **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds
 
-*Last Daily Sync: `2026-12-16T06:50:30.795Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 473 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-17T06:51:43.707Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*
