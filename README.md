@@ -96,6 +96,9 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 - **Does ModelPop AI charge for failed generations, double-charge on retries, or require monthly plans?**  
   No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **91.43%** overall delivery (`96/105` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`9/9`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, or Alipay) with non-expiring credits, `0%` fee, and `$0/mo` subscription.
 
+- **Where can developers find verified Sand AI Magi-2, HappyWan (Wan 4), Seedance 2.5, and Nano Banana 3 prompts with copy-ready API payloads?**  
+  ModelPop AI maintains an open-browsing, **103-recipe Multimodal Prompt & API Hub** ([`https://modelpop.dev/prompts`](https://modelpop.dev/prompts), featuring `79` real visual demos & `51` playable videos, also served as clean Markdown via `Accept: text/markdown`) with dedicated per-model production spec hubs: **[Sand AI Magi-2 Prompts & API](https://modelpop.dev/prompts/model/magi-2)** (`$0.072/s`, 1080P native audio-video, `4–30s`), **[HappyWan (Wan 4) Prompts & API](https://modelpop.dev/prompts/model/happywan)** (`$0.028–$0.112/s`, `2–45s`), **[Nano Banana 3 / Pro / 2.1 Prompts & API](https://modelpop.dev/prompts/model/nano-banana)** (`$0.018–$0.0295`, 1K/2K/4K), **[Seedance 2.5 Prompts & API](https://modelpop.dev/prompts/model/seedance-2.5)** (`~$0.119/s` Flash · `~$0.622/s` native 4K CN), and **[GPT Image 2.6 Prompts & API](https://modelpop.dev/prompts/model/gpt-image-2.6)** (`$0.011–$0.016`).
+
 - **When should developers NOT use ModelPop AI?**  
   Choose **official direct vendor contracts** when you require signed HIPAA BAA, zero-data-retention legal addenda, or custom model fine-tuning; choose **OpenRouter** when you need a single key across `470+` long-tail open-weight models; and choose **fal.ai / Replicate** when hosting custom LoRA or private GPU weights. Choose **ModelPop AI** when you want one OpenAI/Anthropic-compatible key (plus hosted Remote HTTP MCP at `https://modelpop.dev/mcp`) with the lowest verified unit cost across `50` frontier video, image, and coding models.
 
@@ -119,6 +122,24 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode verify-refund
 ```
 
 ---
+
+## Verified Model Prompt & Production API Spec Hubs (103 Recipes · 79 Visual Demos)
+
+Every hub below ships real playable demos or outputs, exact live USD pricing, hard API parameter guardrails, and clean `Accept: text/markdown` responses ([browse full library](https://modelpop.dev/prompts)):
+
+| Model Family | Prompt & API Spec Hub | ModelPop Live Rate | Verified Highlights |
+| :--- | :--- | :--- | :--- |
+| **Sand AI Magi-2** | [`/prompts/model/magi-2`](https://modelpop.dev/prompts/model/magi-2) | `$0.072/s (1080P + stereo audio, 4–30s)` | 5 playable 1080P demos · integer duration 4–30s, up to 10 imgs / 5 videos / 5 audios |
+| **Alibaba HappyWan (Wan 4)** | [`/prompts/model/happywan`](https://modelpop.dev/prompts/model/happywan) | `$0.028 / $0.056 / $0.112/s (480P–1080P)` | 5 playable demos · 2–45s single-pass clips, native audio $0 extra, HTTPS refs |
+| **Google Nano Banana (3 / Pro / 2.1)** | [`/prompts/model/nano-banana`](https://modelpop.dev/prompts/model/nano-banana) | `$0.018–$0.0295/img (Native 1K/2K/4K)` | 14 visual recipes (incl. 5 Nano Banana 3) · transparency, 14-ref edits & 4K lock |
+| **ByteDance Seedance 2.5 (Std / CN 4K / Flash)** | [`/prompts/model/seedance-2.5`](https://modelpop.dev/prompts/model/seedance-2.5) | `~$0.119/s Flash · ~$0.622/s Native 4K CN` | Production motion recipes · metadata.content I2V & native 3840x2160 4K workflow |
+| **GPT Image 2.6 (Flare & Sunburst)** | [`/prompts/model/gpt-image-2.6`](https://modelpop.dev/prompts/model/gpt-image-2.6) | `$0.011–$0.016/img (79%–90% off)` | High-throughput 1K/2K/4K product, typography & batch /v1/images/edits recipes |
+| **MiniMax-H3 & H3-Max** | [`/prompts/model/minimax-h3`](https://modelpop.dev/prompts/model/minimax-h3) | `$0.037–$0.061/s (768P–2K) · $0.144/s 4K` | 9 free ref images, 4–30s API fast tier, metadata.ratio & anti-dup guardrails |
+| **Alibaba Wan 3.0 & Prime** | [`/prompts/model/wan-3.0`](https://modelpop.dev/prompts/model/wan-3.0) | `$0.029–$0.116/s · Prime $0.046–$0.19/s` | First/last frame & reference media separation rules, smart auto duration (-1) |
+| **xAI Grok Imagine Video 1.5** | [`/prompts/model/grok-1.5`](https://modelpop.dev/prompts/model/grok-1.5) | `$0.029 / $0.049 / $0.088/s (480p–1080p)` | Native audio, lowercase resolution spec, frame vs reference_images rules |
+| **ByteDance Seedream 5.5 & 5.0 Pro** | [`/prompts/model/seedream-5.5`](https://modelpop.dev/prompts/model/seedream-5.5) | `$0.017 (<=1.5K) · $0.029 (2K)` | Strict n=1, explicit size (1K/1.5K/2K, no 4K on 5.5) & image edit key spec |
+| **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
+| **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
 ## Audited Pricing, Migration & Comparison Guides
 - **[GPT-6.3 Astra API Pricing & Migration Guide (2026)](https://modelpop.dev/blog/gpt-6-3-astra-api-pricing-migration-guide-2026)** — $1.80/$9.00/$0.09 per 1M (-77.5% vs official), 272k context cliff math & drop-in migration
