@@ -8,7 +8,7 @@
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 
-Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 472 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 471 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
 
 ---
 

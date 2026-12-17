@@ -1596,12 +1596,26 @@ ${FEATURED_PROMPT_HUBS.map((p) => `| **${p.model}** | [\`/prompts/model/${p.slug
 `
 }
 
+async function fetchWithRetry(url, attempts = 3, timeoutMs = 30000) {
+  let lastErr
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/2.0' },
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
+      return res
+    } catch (err) {
+      lastErr = err
+      if (i < attempts) await new Promise((r) => setTimeout(r, 1500 * i))
+    }
+  }
+  throw lastErr
+}
+
 async function fetchJsonSafe(url) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/2.0' },
-    signal: AbortSignal.timeout(20000),
-  })
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
+  const res = await fetchWithRetry(url)
   return res.json()
 }
 
@@ -1634,11 +1648,7 @@ async function main() {
   fs.mkdirSync(HF_DATASET_DIR, { recursive: true })
 
   // 1. Live ModelPop /llms.txt + /api/pricing
-  const llmsRes = await fetch('https://modelpop.dev/llms.txt', {
-    headers: { 'User-Agent': 'ModelPop-Benchmarks-Sync/2.0' },
-    signal: AbortSignal.timeout(20000),
-  })
-  if (!llmsRes.ok) throw new Error(`Failed to fetch /llms.txt: HTTP ${llmsRes.status}`)
+  const llmsRes = await fetchWithRetry('https://modelpop.dev/llms.txt')
   const llmsText = await llmsRes.text()
   const compactCatalog = parseCompactLlmsTables(llmsText)
 
