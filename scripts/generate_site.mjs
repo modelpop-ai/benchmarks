@@ -445,6 +445,11 @@ const MARKET_COST_COMPARISONS = [
 // Canonical audited pricing, migration & comparison guides (clean bare canonical URLs — zero UTM params, zero /r/ redirects)
 const FEATURED_DEEP_GUIDES = [
   {
+    title: 'Sand AI Magi-2 Video API Pricing & Integration Guide (2026)',
+    summary: '$0.072/s native 1080P stereo audio (10% off official, 28% off fal.ai), 4–30s int, Idempotency-Key & $0 refunds',
+    url: 'https://modelpop.dev/blog/sand-ai-magi-2-video-api-pricing-guide-2026',
+  },
+  {
     title: 'GPT-6.3 Astra API Pricing & Migration Guide (2026)',
     summary: '$1.80/$9.00/$0.09 per 1M (-77.5% vs official), 272k context cliff math & drop-in migration',
     url: 'https://modelpop.dev/blog/gpt-6-3-astra-api-pricing-migration-guide-2026',

@@ -106,6 +106,7 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 
 ## Audited Pricing, Migration & Comparison Guides
 
+- **[Sand AI Magi-2 Video API Pricing & Integration Guide (2026)](https://modelpop.dev/blog/sand-ai-magi-2-video-api-pricing-guide-2026)** — $0.072/s native 1080P stereo audio (10% off official, 28% off fal.ai), 4–30s int, Idempotency-Key & $0 refunds
 - **[GPT-6.3 Astra API Pricing & Migration Guide (2026)](https://modelpop.dev/blog/gpt-6-3-astra-api-pricing-migration-guide-2026)** — $1.80/$9.00/$0.09 per 1M (-77.5% vs official), 272k context cliff math & drop-in migration
 - **[Cheapest AI Video Generation API (2026)](https://modelpop.dev/blog/cheapest-ai-video-generation-api-2026)** — Per-second comparison across Magi-2, Seedance 2.5, MiniMax-H3, Wan 3.0, HappyWan & Grok 1.5
 - **[HappyWan (Wan 4) vs Seedance 2.5 Video API Pricing Audit (2026)](https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026)** — Real 5s–45s unit costs, native audio & resolution trade-offs
@@ -132,4 +133,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-17T14:46:26.169Z` · Live Coverage: 50 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-17T15:20:35.305Z` · Live Coverage: 50 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*
