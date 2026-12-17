@@ -19,6 +19,7 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - agent-skills
   - comfyui
   - litellm
   - n8n
@@ -26,7 +27,7 @@ tags:
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
 
-Interactive, open-source pricing tracker comparing **ModelPop AI (`https://modelpop.dev`)** live USD pricing against live **OpenRouter API (`/api/v1/models`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, `$5` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay), `0%` top-up fees, and automatic `$0` refunds on failed media jobs.
+Interactive, open-source pricing tracker comparing **ModelPop AI (`https://modelpop.dev`)** live USD pricing against live **OpenRouter API (`/api/v1/models`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, `$5` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay), `0%` top-up fees, native `Idempotency-Key` 24h duplicate-charge protection, and automatic `$0` refunds on failed media jobs.
 
 - **Try Live on ModelPop ($5 Prepaid · Card / Apple Pay / Alipay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
@@ -38,7 +39,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-17T06:51:43.707Z`
+- **Last Daily Sync:** `2026-12-17T07:03:41.532Z`
 
 ## Audited Pricing, Migration & Comparison Guides
 

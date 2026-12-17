@@ -18,6 +18,7 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - agent-skills
   - comfyui
   - litellm
   - n8n
@@ -33,7 +34,7 @@ configs:
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI `/api/pricing`**, **OpenRouter `/api/v1/models`**, and **ModelPop `/api/public/reliability`**) plus audited official vendor pricing pages.
 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
-- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
+- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Native `Idempotency-Key` · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
@@ -88,4 +89,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 - **[ModelPop AI vs Kie.ai, PiAPI & AIMLAPI (2026 Gateway Audit)](https://modelpop.dev/blog/modelpop-vs-kie-ai-piapi-aimlapi-2026)** — Unified multimodal pricing, zero subscriptions & automatic $0 failure refunds
 - **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds
 
-*Last Daily Sync: `2026-12-17T06:51:43.707Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-17T07:03:41.532Z` · Live Coverage: 49 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*

@@ -110,11 +110,11 @@ const MARKET_COST_COMPARISONS = [
     modelpopUnitUsd: 0.28,
     benchmarkCompetitorName: 'Alibaba Intl / Kie.ai',
     benchmarkCompetitorUsd: 0.50,
-    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets)',
+    modelpopRate: '480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets, multi-tier failover)',
     competitorRange: 'Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%)',
     tenUsdYield: '~35 clips (5s 720P) / ~71 clips (480P)',
     failurePolicy: '$0 automatic release (ledger-verified)',
-    auditedDate: '2026-12-10',
+    auditedDate: '2026-12-17',
     sources: [
       { label: 'ModelPop Live Pricing', url: 'https://modelpop.dev/pricing/happywan' },
       { label: 'HappyWan vs Seedance Audit', url: 'https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026' },
@@ -907,7 +907,7 @@ function renderHtml(dataset, options = {}) {
 <body>
   <div class="wrap">
     <h1>2026 Multimodal AI API Pricing Tracker (Daily Live Sync)</h1>
-    <p class="sub">Open-source, reproducible daily pricing database built directly from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited official vendor pricing pages. Automatically computes real effective developer spend — OpenRouter 5.5% credit fee vs ModelPop <code>0%</code> fee, <code>$5</code> minimum prepaid pack (Visa / Mastercard / Apple Pay / Google Pay / Alipay), and ledger-verified <code>$0</code> refunds on failed media jobs.</p>
+    <p class="sub">Open-source, reproducible daily pricing database built directly from live public APIs (<strong>ModelPop AI <code>/api/pricing</code></strong> + <strong>OpenRouter <code>/api/v1/models</code></strong> + <strong><code>/api/public/reliability</code></strong>) and audited official vendor pricing pages. Automatically computes real effective developer spend — OpenRouter 5.5% credit fee vs ModelPop <code>0%</code> fee, <code>$5</code> minimum prepaid pack (Visa / Mastercard / Apple Pay / Google Pay / Alipay), native <code>Idempotency-Key</code> 24h retry protection on media POSTs, and ledger-verified <code>$0</code> refunds on failed media jobs.</p>
     <div class="controls" style="margin-bottom:18px">
       <a class="btn btn-primary" href="${utmSignup}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">Start From $5 Prepaid (Card · Apple Pay · Alipay · 0% Fee) →</a>
       <button class="btn" id="copyMcpBtn" type="button">Copy 1-Line Remote HTTP MCP</button>
@@ -1257,6 +1257,7 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - agent-skills
   - comfyui
   - litellm
   - n8n
@@ -1264,7 +1265,7 @@ tags:
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
 
-Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay), \`0%\` top-up fees, and automatic \`$0\` refunds on failed media jobs.
+Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay), \`0%\` top-up fees, native \`Idempotency-Key\` 24h duplicate-charge protection, and automatic \`$0\` refunds on failed media jobs.
 
 - **Try Live on ModelPop ($5 Prepaid · Card / Apple Pay / Alipay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
@@ -1325,6 +1326,7 @@ tags:
   - midjourney
   - openrouter
   - mcp
+  - agent-skills
   - comfyui
   - litellm
   - n8n
@@ -1340,7 +1342,7 @@ configs:
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI \`/api/pricing\`**, **OpenRouter \`/api/v1/models\`**, and **ModelPop \`/api/public/reliability\`**) plus audited official vendor pricing pages.
 
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
-- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
+- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Native \`Idempotency-Key\` · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
