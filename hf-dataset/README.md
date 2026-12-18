@@ -39,6 +39,8 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Native `Idempotency-Key` · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
+- **Standalone Video API SDKs (Python + Node.js MIT CLIs):** [github.com/modelpop-ai/magi-2-api](https://github.com/modelpop-ai/magi-2-api) · [github.com/modelpop-ai/happywan-api](https://github.com/modelpop-ai/happywan-api)
+- **Product Hunt Launch Page (Notify Me):** [producthunt.com/products/modelpop-ai](https://www.producthunt.com/products/modelpop-ai)
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
 - **n8n Community Node & Ready-to-Import Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
@@ -133,4 +135,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-18T06:52:12.898Z` · Live Coverage: 50 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-18T14:04:45.749Z` · Live Coverage: 50 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 472 OpenRouter models) · License: MIT.*

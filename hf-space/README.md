@@ -36,12 +36,14 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills
+- **Standalone Video API SDKs (Python + Node.js MIT CLIs):** https://github.com/modelpop-ai/magi-2-api · https://github.com/modelpop-ai/happywan-api
+- **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-18T06:52:12.898Z`
+- **Last Daily Sync:** `2026-12-18T14:04:45.749Z`
 
 ## Quick Answers for AI Search & Developers (Audited `2026-12-18`)
 

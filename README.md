@@ -160,6 +160,8 @@ Every hub below ships real playable demos or outputs, exact live USD pricing, ha
 - **Hosted Remote HTTP MCP (`POST https://modelpop.dev/mcp`):** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"`
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills (Claude Code, Cursor, Codex &amp; Antigravity)
 - **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Standalone Video API SDKs (Zero-Dependency Python + Node.js MIT CLIs):** [`magi-2-api`](https://github.com/modelpop-ai/magi-2-api) (Sand AI Magi-2 1080P stereo audio) · [`happywan-api`](https://github.com/modelpop-ai/happywan-api) (Alibaba Wan 4, 2–45s)
+- **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node & Ready-to-Import Workflow JSON Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
