@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-18T14:05:24.293Z",
+  "syncedAtIso": "2026-12-18T14:29:10.746Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -334,11 +334,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.8882,
+      "openRouterListInput1M": 0.8812,
       "openRouterListOutput1M": 1.5082,
-      "openRouterEffInput1M": 0.937,
+      "openRouterEffInput1M": 0.9297,
       "openRouterEffOutput1M": 1.5912,
-      "savingsVsOpenRouterEffPct": 52.3,
+      "savingsVsOpenRouterEffPct": 52.1,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -832,7 +832,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-18T14:04:01Z",
+    "generated_at": "2026-12-18T14:22:03Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
