@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-17T23:48:34.238Z",
-  "openRouterTotalCount": 471,
+  "syncedAtIso": "2026-12-18T06:52:12.898Z",
+  "openRouterTotalCount": 472,
   "liveLlmComparisons": [
     {
       "model": "gpt-6.3-astra",
@@ -319,11 +319,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.8435,
-      "openRouterListOutput1M": 1.5381,
-      "openRouterEffInput1M": 0.8899,
-      "openRouterEffOutput1M": 1.6227,
-      "savingsVsOpenRouterEffPct": 51.1,
+      "openRouterListInput1M": 0.8882,
+      "openRouterListOutput1M": 1.5082,
+      "openRouterEffInput1M": 0.937,
+      "openRouterEffOutput1M": 1.5912,
+      "savingsVsOpenRouterEffPct": 52.3,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -859,7 +859,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-17T23:48:22Z",
+    "generated_at": "2026-12-18T06:52:12Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1245,7 +1245,7 @@
       "model": "nano-banana-3",
       "modality": "Image",
       "endpoints": "/v1/images/generations + /v1/images/edits",
-      "sellingPrice": "Usage-based (see /pricing)",
+      "sellingPrice": "1K $0.019/img; 2K $0.019/img; 4K $0.024/img",
       "detailsUrl": "https://modelpop.dev/pricing/nano-banana-3",
       "provider": "NanoBanana"
     },
