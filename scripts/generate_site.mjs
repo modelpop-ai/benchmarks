@@ -945,6 +945,8 @@ function renderHtml(dataset, options = {}) {
         'https://github.com/modelpop-ai/n8n-nodes-modelpop',
         'https://github.com/modelpop-ai/magi-2-api',
         'https://github.com/modelpop-ai/happywan-api',
+        'https://github.com/modelpop-ai/midjourney-rest-api',
+        'https://github.com/modelpop-ai/nano-banana-3-api',
         'https://www.producthunt.com/products/modelpop-ai',
         'https://modelpop-ai.github.io/status/',
         'https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server',
@@ -1029,6 +1031,8 @@ function renderHtml(dataset, options = {}) {
       <a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener">n8n Node &amp; Templates ↗</a>
       <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Magi-2 SDK ↗</a>
       <a href="https://github.com/modelpop-ai/happywan-api" target="_blank" rel="noopener">HappyWan SDK ↗</a>
+      <a href="https://github.com/modelpop-ai/midjourney-rest-api" target="_blank" rel="noopener">Midjourney REST SDK ↗</a>
+      <a href="https://github.com/modelpop-ai/nano-banana-3-api" target="_blank" rel="noopener">Nano Banana 3 SDK ↗</a>
       <a href="https://www.producthunt.com/products/modelpop-ai" target="_blank" rel="noopener">Product Hunt Launch ↗</a>
       <a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener">YouTube Benchmarks ↗</a>
       <a href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">30d $0 Refund Proof JSON ↗</a>
@@ -1170,7 +1174,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <li><a href="https://github.com/modelpop-ai/skills" target="_blank" rel="noopener"><strong>Official Agent Skills (<code>npx skills add modelpop-ai/skills</code>)</strong></a> — <span style="color:var(--muted)"><code>SKILL.md</code> integration rules for Claude Code, Cursor, Codex &amp; Antigravity covering live <code>/api/pricing</code> discovery, per-family video/image payloads, and <code>Idempotency-Key</code> retry protection.</span></li>
         <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Dynamic <code>/api/pricing</code> discovery, native <code>IMAGE</code> wire edits, and hardened SSRF/path controls for Seedance 2.5, MiniMax-H3, GPT Image 2.6, Nano Banana, Seedream 5.5 &amp; Midjourney REST.</span></li>
         <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
-        <li><a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener"><strong>Standalone Video API SDKs (<code>magi-2-api</code> &amp; <code>happywan-api</code>)</strong></a> — <span style="color:var(--muted)">Zero-dependency MIT Python &amp; Node.js CLIs for <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Sand AI Magi-2</a> (1080P stereo audio, <code>$0.072/s</code>) and <a href="https://github.com/modelpop-ai/happywan-api" target="_blank" rel="noopener">Alibaba HappyWan / Wan 4</a> (2–45s from <code>$0.028/s</code>) with <code>Idempotency-Key</code> and strict timeout/auth guards.</span></li>
+        <li><a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener"><strong>Standalone Video &amp; Image API SDKs (<code>magi-2-api</code>, <code>happywan-api</code>, <code>midjourney-rest-api</code>, <code>nano-banana-3-api</code>)</strong></a> — <span style="color:var(--muted)">Zero-dependency MIT Python &amp; Node.js CLIs for <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Sand AI Magi-2</a> (1080P stereo audio, <code>$0.072/s</code>), <a href="https://github.com/modelpop-ai/happywan-api" target="_blank" rel="noopener">Alibaba HappyWan / Wan 4</a> (2–45s from <code>$0.028/s</code>), <a href="https://github.com/modelpop-ai/midjourney-rest-api" target="_blank" rel="noopener">Midjourney V8.2 / V7 / Async Grid</a> (no Discord, <code>$0.045/grid</code>), and <a href="https://github.com/modelpop-ai/nano-banana-3-api" target="_blank" rel="noopener">Google Nano Banana 3</a> (1K/2K <code>$0.019</code> · 4K <code>$0.024</code>, 14-ref edits) with <code>Idempotency-Key</code> and strict timeout/auth guards.</span></li>
         <li><a href="https://www.producthunt.com/products/modelpop-ai" target="_blank" rel="noopener"><strong>Product Hunt Upcoming Launch (<code>producthunt.com/products/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Follow &amp; get notified for our upcoming Product Hunt launch featuring 50 frontier video, image &amp; coding models behind one key.</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP + Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
         <li><a href="https://github.com/BerriAI/litellm/pull/57040" target="_blank" rel="noopener"><strong>LiteLLM Integration (Open PR <code>BerriAI/litellm#57040</code>)</strong></a> — <span style="color:var(--muted)">Usable today via LiteLLM's OpenAI-compatible <code>openai/&lt;model&gt;</code> prefix with <code>api_base="https://modelpop.dev/v1"</code>; native provider PR currently open for review.</span></li>
@@ -1422,7 +1426,7 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 - **Hosted Remote HTTP MCP (\`POST https://modelpop.dev/mcp\`):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\`
 - **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** https://github.com/modelpop-ai/skills (Claude Code, Cursor, Codex &amp; Antigravity)
 - **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
-- **Standalone Video API SDKs (Zero-Dependency Python + Node.js MIT CLIs):** [\`magi-2-api\`](https://github.com/modelpop-ai/magi-2-api) (Sand AI Magi-2 1080P stereo audio) · [\`happywan-api\`](https://github.com/modelpop-ai/happywan-api) (Alibaba Wan 4, 2–45s)
+- **Standalone Video & Image API SDKs (Zero-Dependency Python + Node.js MIT CLIs):** [\`magi-2-api\`](https://github.com/modelpop-ai/magi-2-api) (Sand AI Magi-2 1080P stereo audio) · [\`happywan-api\`](https://github.com/modelpop-ai/happywan-api) (Alibaba Wan 4, 2–45s) · [\`midjourney-rest-api\`](https://github.com/modelpop-ai/midjourney-rest-api) (Midjourney V8.2/V7/Grid, no Discord) · [\`nano-banana-3-api\`](https://github.com/modelpop-ai/nano-banana-3-api) (Nano Banana 3 1K/2K/4K + 14-ref edits)
 - **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
@@ -1475,7 +1479,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://mode
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP:** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** https://github.com/modelpop-ai/skills
-- **Standalone Video API SDKs (Python + Node.js MIT CLIs):** https://github.com/modelpop-ai/magi-2-api · https://github.com/modelpop-ai/happywan-api
+- **Standalone Video & Image API SDKs (Python + Node.js MIT CLIs):** https://github.com/modelpop-ai/magi-2-api · https://github.com/modelpop-ai/happywan-api · https://github.com/modelpop-ai/midjourney-rest-api · https://github.com/modelpop-ai/nano-banana-3-api
 - **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
@@ -1560,7 +1564,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay · $0/mo · 0% Fee · Native \`Idempotency-Key\` · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
 - **Hosted Zero-Install Remote HTTP MCP:** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official Agent Skills (\`npx skills add modelpop-ai/skills\`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
-- **Standalone Video API SDKs (Python + Node.js MIT CLIs):** [github.com/modelpop-ai/magi-2-api](https://github.com/modelpop-ai/magi-2-api) · [github.com/modelpop-ai/happywan-api](https://github.com/modelpop-ai/happywan-api)
+- **Standalone Video & Image API SDKs (Python + Node.js MIT CLIs):** [github.com/modelpop-ai/magi-2-api](https://github.com/modelpop-ai/magi-2-api) · [github.com/modelpop-ai/happywan-api](https://github.com/modelpop-ai/happywan-api) · [github.com/modelpop-ai/midjourney-rest-api](https://github.com/modelpop-ai/midjourney-rest-api) · [github.com/modelpop-ai/nano-banana-3-api](https://github.com/modelpop-ai/nano-banana-3-api)
 - **Product Hunt Launch Page (Notify Me):** [producthunt.com/products/modelpop-ai](https://www.producthunt.com/products/modelpop-ai)
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\`):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)

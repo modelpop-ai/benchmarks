@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-18T14:29:48.381Z",
+  "syncedAtIso": "2026-12-19T02:52:18.042Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 50,
-    "openRouterLiveModels": 472,
+    "openRouterLiveModels": 475,
     "matchedLiveLlms": 20,
     "auditedMediaModels": 19
   },
@@ -832,7 +832,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-18T14:29:29Z",
+    "generated_at": "2026-12-19T02:52:37Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,

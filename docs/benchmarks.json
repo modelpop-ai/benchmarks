@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-18T14:29:48.381Z",
-  "openRouterTotalCount": 472,
+  "syncedAtIso": "2026-12-19T02:52:18.042Z",
+  "openRouterTotalCount": 475,
   "liveLlmComparisons": [
     {
       "model": "gpt-6.3-astra",
@@ -859,7 +859,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-18T14:29:29Z",
+    "generated_at": "2026-12-19T02:52:37Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
