@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-19T11:22:30.001Z",
+  "syncedAtIso": "2026-12-19T11:23:07.450Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -892,7 +892,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-19T11:22:50Z",
+    "generated_at": "2026-12-19T11:05:25Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
