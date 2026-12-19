@@ -8,7 +8,7 @@
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
 > **Live 30-Day Delivery & $0 Refund Ledger:** https://modelpop.dev/api/public/reliability  
 
-Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 475 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
+Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (`/api/pricing`)** and **OpenRouter (`/api/v1/models`, 477 models)**, records historical `git diff` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and `$5` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, or Alipay).
 
 ---
 
@@ -61,8 +61,8 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 
 ## Live 30-Day Async Media Reliability & $0 Refund Proof (`/api/public/reliability`)
 
-- **Overall 30d Delivery:** `91.43%` (`96/105` terminal jobs)
-- **Video 30d Delivery:** `90.79%` (`69/76`, P50 `152s` / P95 `495s`)
+- **Overall 30d Delivery:** `91.51%` (`97/106` terminal jobs)
+- **Video 30d Delivery:** `90.91%` (`70/77`, P50 `152s` / P95 `495s`)
 - **Failed-Job $0 Auto-Refund Proof:** `9/9` (`100%` ledger-matched) — [Verify Live JSON](https://modelpop.dev/api/public/reliability)
 
 
@@ -94,7 +94,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
   Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%` prompt-cache read discounts**, live synced rates on `2026-12-19` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
 
 - **Does ModelPop AI charge for failed generations, double-charge on retries, or require monthly plans?**  
-  No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **91.43%** overall delivery (`96/105` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`9/9`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, or Alipay) with non-expiring credits, `0%` fee, and `$0/mo` subscription.
+  No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **91.51%** overall delivery (`97/106` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`9/9`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, or Alipay) with non-expiring credits, `0%` fee, and `$0/mo` subscription.
 
 - **Where can developers find verified Sand AI Magi-2, HappyWan (Wan 4), Seedance 2.5, and Nano Banana 3 prompts with copy-ready API payloads?**  
   ModelPop AI maintains an open-browsing, **103-recipe Multimodal Prompt & API Hub** ([`https://modelpop.dev/prompts`](https://modelpop.dev/prompts), featuring `79` real visual demos & `51` playable videos, also served as clean Markdown via `Accept: text/markdown`) with dedicated per-model production spec hubs: **[Sand AI Magi-2 Prompts & API](https://modelpop.dev/prompts/model/magi-2)** (`$0.072/s`, 1080P native audio-video, `4–30s`), **[HappyWan (Wan 4) Prompts & API](https://modelpop.dev/prompts/model/happywan)** (`$0.028–$0.112/s`, `2–45s`), **[Nano Banana 3 / Pro / 2.1 Prompts & API](https://modelpop.dev/prompts/model/nano-banana)** (`$0.018–$0.0295`, 1K/2K/4K), **[Seedance 2.5 Prompts & API](https://modelpop.dev/prompts/model/seedance-2.5)** (`~$0.119/s` Flash · `~$0.622/s` native 4K CN), and **[GPT Image 2.6 Prompts & API](https://modelpop.dev/prompts/model/gpt-image-2.6)** (`$0.011–$0.016`).
