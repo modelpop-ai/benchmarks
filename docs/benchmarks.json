@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-19T09:34:41.644Z",
+  "syncedAtIso": "2026-12-19T11:09:06.184Z",
   "openRouterTotalCount": 479,
   "liveLlmComparisons": [
     {
@@ -919,7 +919,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-19T09:31:03Z",
+    "generated_at": "2026-12-19T11:05:25Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -929,20 +929,20 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 109,
-      "delivered_jobs": 100,
+      "total_terminal_jobs": 110,
+      "delivered_jobs": 101,
       "failed_jobs": 9,
-      "delivery_rate_pct": 91.74,
+      "delivery_rate_pct": 91.82,
       "p50_finish_seconds": 145,
       "p95_finish_seconds": 495
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 80,
-        "delivered_jobs": 73,
+        "total_terminal_jobs": 81,
+        "delivered_jobs": 74,
         "failed_jobs": 7,
-        "delivery_rate_pct": 91.25,
+        "delivery_rate_pct": 91.36,
         "p50_finish_seconds": 153,
         "p95_finish_seconds": 516
       },
