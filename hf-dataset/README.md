@@ -13,6 +13,8 @@ tags:
   - image-api
   - llm-api
   - seedance-2.5
+  - seedance-2.6
+  - kling-4.5
   - happywan
   - magi-2
   - sand-ai
@@ -50,7 +52,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 ---
 
-## Verified Highlights (Synced `2026-12-19` · 39 Tracked Benchmarks)
+## Verified Highlights (Synced `2026-12-19` · 42 Tracked Benchmarks)
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
@@ -60,12 +62,12 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 | `claude-haiku-5-5` | LLM (Live API) | **$0.032 / $0.16** per 1M | OpenRouter +5.5% ($0.11 / $0.53) | **-69.7%** |
 | `claude-sonnet-5` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `claude-opus-5` | LLM (Live API) | **$1.55 / $7.75** per 1M | OpenRouter +5.5% ($5.28 / $26.38) | **-70.6%** |
+| `seedance-2.6` | Video | **$0.94** (5s 720p clip (no ref video)) | BytePlus Official 2.6 ($1.26) | **-25.3%** |
+| `seedance-2.6-flash` | Video | **$0.59** (5s 720p clip (no ref video)) | BytePlus Official 2.6 Flash ($0.81) | **-26.1%** |
+| `kling-4.5-preview` | Video | **$0.74** (5s 1080P clip) | Kling Official List ($1.23) | **-39.4%** |
 | `happywan` | Video | **$0.28** (5s 720P clip) | Alibaba Intl / Kie.ai ($0.50) | **-44%** |
 | `magi-2` | Video | **$0.36** (5s 1080P clip) | Sand AI Official ($0.40) | **-10%** |
 | `seedance-2.5-flash` | Video | **$0.59** (5s 720p clip (108k tok, no ref)) | BytePlus Official Flash ($0.76) | **-21.4%** |
-| `seedance-2.5-flash-cn` | Video | **$0.62** (5s 720p clip (108k tok, no ref)) | BytePlus Official Flash ($0.76) | **-17.9%** |
-| `seedance-2.5` | Video | **$0.91** (5s 720p clip (108k tok, no ref)) | BytePlus Official Standard ($1.16) | **-21.5%** |
-| `seedance-2.5-cn` | Video | **$0.78** (5s 720p clip (108k tok, no ref)) | BytePlus Official Standard ($1.16) | **-32.7%** |
 
 ---
 
@@ -84,13 +86,13 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
   Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%` prompt-cache read discounts**, live synced rates on `2026-12-19` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
 
 - **Does ModelPop AI charge for failed generations, double-charge on retries, or require monthly plans?**  
-  No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **91.51%** overall delivery (`97/106` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`9/9`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, or Alipay) with non-expiring credits, `0%` fee, and `$0/mo` subscription.
+  No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **91.74%** overall delivery (`100/109` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`9/9`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, or Alipay) with non-expiring credits, `0%` fee, and `$0/mo` subscription.
 
 - **Where can developers find verified Sand AI Magi-2, HappyWan (Wan 4), Seedance 2.5, and Nano Banana 3 prompts with copy-ready API payloads?**  
   ModelPop AI maintains an open-browsing, **103-recipe Multimodal Prompt & API Hub** ([`https://modelpop.dev/prompts`](https://modelpop.dev/prompts), featuring `79` real visual demos & `51` playable videos, also served as clean Markdown via `Accept: text/markdown`) with dedicated per-model production spec hubs: **[Sand AI Magi-2 Prompts & API](https://modelpop.dev/prompts/model/magi-2)** (`$0.072/s`, 1080P native audio-video, `4–30s`), **[HappyWan (Wan 4) Prompts & API](https://modelpop.dev/prompts/model/happywan)** (`$0.028–$0.112/s`, `2–45s`), **[Nano Banana 3 / Pro / 2.1 Prompts & API](https://modelpop.dev/prompts/model/nano-banana)** (`$0.018–$0.0295`, 1K/2K/4K), **[Seedance 2.5 Prompts & API](https://modelpop.dev/prompts/model/seedance-2.5)** (`~$0.119/s` Flash · `~$0.622/s` native 4K CN), and **[GPT Image 2.6 Prompts & API](https://modelpop.dev/prompts/model/gpt-image-2.6)** (`$0.011–$0.016`).
 
 - **When should developers NOT use ModelPop AI?**  
-  Choose **official direct vendor contracts** when you require signed HIPAA BAA, zero-data-retention legal addenda, or custom model fine-tuning; choose **OpenRouter** when you need a single key across `470+` long-tail open-weight models; and choose **fal.ai / Replicate** when hosting custom LoRA or private GPU weights. Choose **ModelPop AI** when you want one OpenAI/Anthropic-compatible key (plus hosted Remote HTTP MCP at `https://modelpop.dev/mcp`) with the lowest verified unit cost across `50` frontier video, image, and coding models.
+  Choose **official direct vendor contracts** when you require signed HIPAA BAA, zero-data-retention legal addenda, or custom model fine-tuning; choose **OpenRouter** when you need a single key across `470+` long-tail open-weight models; and choose **fal.ai / Replicate** when hosting custom LoRA or private GPU weights. Choose **ModelPop AI** when you want one OpenAI/Anthropic-compatible key (plus hosted Remote HTTP MCP at `https://modelpop.dev/mcp`) with the lowest verified unit cost across `53` frontier video, image, and coding models.
 
 ---
 
@@ -135,4 +137,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-19T06:44:25.744Z` · Live Coverage: 50 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 477 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-19T09:34:04.457Z` · Live Coverage: 53 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 479 OpenRouter models) · License: MIT.*

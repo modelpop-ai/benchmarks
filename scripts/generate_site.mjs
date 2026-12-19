@@ -103,6 +103,57 @@ const VERIFIED_SPEED_BENCHMARKS = [
 // Audited multimodal Video & Image comparisons with clickable primary sources & calculator metrics
 const MARKET_COST_COMPARISONS = [
   {
+    id: 'seedance-2.6',
+    model: 'seedance-2.6 (Omni-Ref + 4K)',
+    category: 'Video',
+    unit: '5s 720p clip (no ref video)',
+    modelpopUnitUsd: 0.945,
+    benchmarkCompetitorName: 'BytePlus Official 2.6',
+    benchmarkCompetitorUsd: 1.265,
+    modelpopRate: '720p $0.189/s ($0.945/5s) · 1080p $0.429/s · Native 4K 3840×2160 $0.719/s (w/ ref video $0.319/$0.699/$1.29/s; 4–30s int, stereo audio, ≤30 imgs / ≤10 videos / ≤10 audios; async queue ~5–15 min)',
+    competitorRange: 'BytePlus Official $0.253/s 720p (-25%) · 1080p (-31%) · Native 4K (-29%)',
+    tenUsdYield: '~10 clips (5s 720p) · ~2 clips (5s 4K)',
+    failurePolicy: '$0 automatic refund + Idempotency-Key',
+    auditedDate: '2026-12-19',
+    sources: [
+      { label: 'ModelPop Seedance 2.6 Live Pricing', url: 'https://modelpop.dev/pricing/seedance-2.6' },
+    ],
+  },
+  {
+    id: 'seedance-2.6-flash',
+    model: 'seedance-2.6-flash (Omni-Ref)',
+    category: 'Video',
+    unit: '5s 720p clip (no ref video)',
+    modelpopUnitUsd: 0.595,
+    benchmarkCompetitorName: 'BytePlus Official 2.6 Flash',
+    benchmarkCompetitorUsd: 0.805,
+    modelpopRate: '720p $0.119/s ($0.595/5s) · 1080p $0.269/s (w/ ref video $0.199/$0.449/s; 4–30s int, stereo audio, ≤10 imgs / ≤5 videos / ≤5 audios; async queue ~5–15 min)',
+    competitorRange: 'BytePlus Official Flash 720p (-26%) · 1080p (-33%)',
+    tenUsdYield: '~16 clips (5s 720p)',
+    failurePolicy: '$0 automatic refund + Idempotency-Key',
+    auditedDate: '2026-12-19',
+    sources: [
+      { label: 'ModelPop Seedance 2.6 Flash Live Pricing', url: 'https://modelpop.dev/pricing/seedance-2.6-flash' },
+    ],
+  },
+  {
+    id: 'kling-4.5-preview',
+    model: 'kling-4.5-preview (1080P 4–45s)',
+    category: 'Video',
+    unit: '5s 1080P clip',
+    modelpopUnitUsd: 0.745,
+    benchmarkCompetitorName: 'Kling Official List',
+    benchmarkCompetitorUsd: 1.23,
+    modelpopRate: 'Flat 1080P $0.149/s ($0.745/5s) — 4–45s continuous shots, native stereo audio, start/end frame control (async queue ~5–15 min)',
+    competitorRange: 'Kling Official Promo $0.197/s (-24%) · Official List $0.246/s (-39%)',
+    tenUsdYield: '~13 clips (5s 1080P)',
+    failurePolicy: '$0 automatic refund + Idempotency-Key',
+    auditedDate: '2026-12-19',
+    sources: [
+      { label: 'ModelPop Kling 4.5 Preview Live Pricing', url: 'https://modelpop.dev/pricing/kling-4.5-preview' },
+    ],
+  },
+  {
     id: 'happywan',
     model: 'happywan (Alibaba Wan 4)',
     category: 'Video',
@@ -1457,6 +1508,8 @@ tags:
   - image-generation
   - llm-pricing
   - seedance
+  - seedance-2.6
+  - kling-4.5
   - happywan
   - magi-2
   - sand-ai
@@ -1538,6 +1591,8 @@ tags:
   - image-api
   - llm-api
   - seedance-2.5
+  - seedance-2.6
+  - kling-4.5
   - happywan
   - magi-2
   - sand-ai
