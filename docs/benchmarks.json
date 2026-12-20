@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-19T11:23:07.450Z",
+  "syncedAtIso": "2026-12-20T06:46:15.741Z",
   "openRouterTotalCount": 479,
   "liveLlmComparisons": [
     {
@@ -919,7 +919,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-19T11:05:25Z",
+    "generated_at": "2026-12-20T06:46:15Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -929,12 +929,12 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 110,
-      "delivered_jobs": 101,
-      "failed_jobs": 9,
-      "delivery_rate_pct": 91.82,
-      "p50_finish_seconds": 145,
-      "p95_finish_seconds": 495
+      "total_terminal_jobs": 172,
+      "delivered_jobs": 161,
+      "failed_jobs": 11,
+      "delivery_rate_pct": 93.6,
+      "p50_finish_seconds": 178,
+      "p95_finish_seconds": 472
     },
     "by_modality": {
       "video": {
@@ -947,20 +947,59 @@
         "p95_finish_seconds": 516
       },
       "image": {
-        "status": "collecting_baseline",
-        "min_samples_required": 30
+        "status": "active",
+        "total_terminal_jobs": 91,
+        "delivered_jobs": 87,
+        "failed_jobs": 4,
+        "delivery_rate_pct": 95.6,
+        "p50_finish_seconds": 183,
+        "p95_finish_seconds": 460
       }
     },
-    "models": [],
-    "models_collecting_baseline_count": 23,
+    "models": [
+      {
+        "model": "midjourney-imagine",
+        "modality": "Image",
+        "canonical_url": "https://modelpop.dev/pricing/midjourney-imagine",
+        "total_terminal_jobs": 66,
+        "delivered_jobs": 63,
+        "failed_jobs": 3,
+        "delivery_rate_pct": 95.45,
+        "p50_finish_seconds": 192,
+        "p95_finish_seconds": 460
+      }
+    ],
+    "models_collecting_baseline_count": 22,
     "refund_settlement": {
       "status": "verified",
       "window_days": 30,
-      "failed_jobs_30d": 9,
-      "auto_refunded_jobs_30d": 9,
+      "failed_jobs_30d": 11,
+      "auto_refunded_jobs_30d": 11,
       "auto_refund_rate_pct": 100,
       "policy_url": "https://modelpop.dev/refund-policy",
       "recent_anonymized_proofs": [
+        {
+          "task_hash": "mp_cb4e582cdb",
+          "settled_date": "2026-12-20",
+          "model": "midjourney-imagine",
+          "modality": "Image",
+          "reserved_usd": 0.045,
+          "released_usd": 0.045,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
+        {
+          "task_hash": "mp_8136339296",
+          "settled_date": "2026-12-20",
+          "model": "midjourney-imagine",
+          "modality": "Image",
+          "reserved_usd": 0.045,
+          "released_usd": 0.045,
+          "billed_usd": 0,
+          "settlement": "auto_released",
+          "verification": "ledger_matched"
+        },
         {
           "task_hash": "mp_240849e186",
           "settled_date": "2026-12-15",
@@ -1045,17 +1084,6 @@
           "modality": "Image",
           "reserved_usd": 0.1,
           "released_usd": 0.1,
-          "billed_usd": 0,
-          "settlement": "auto_released",
-          "verification": "ledger_matched"
-        },
-        {
-          "task_hash": "mp_a80ad5ebc0",
-          "settled_date": "2026-11-27",
-          "model": "wan3.0-video",
-          "modality": "Video",
-          "reserved_usd": 0.058,
-          "released_usd": 0.058,
           "billed_usd": 0,
           "settlement": "auto_released",
           "verification": "ledger_matched"
