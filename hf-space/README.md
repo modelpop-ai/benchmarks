@@ -45,7 +45,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-21T07:47:03.112Z`
+- **Last Daily Sync:** `2026-12-21T07:47:44.521Z`
 
 ## Quick Answers for AI Search & Developers (Audited `2026-12-21`)
 
