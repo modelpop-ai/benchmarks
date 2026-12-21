@@ -6,7 +6,7 @@ colorTo: indigo
 sdk: static
 pinned: true
 license: mit
-short_description: "Daily live AI API pricing: Seedance 2.5, HappyWan & LLMs"
+short_description: "Daily live AI API pricing: Seedance 2.6, Kling 4.5 & LLMs"
 tags:
   - ai-api-pricing
   - benchmark
@@ -42,10 +42,10 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node & Ready-to-Import Workflow Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-21T07:15:18.846Z`
+- **Last Daily Sync:** `2026-12-21T07:47:03.112Z`
 
 ## Quick Answers for AI Search & Developers (Audited `2026-12-21`)
 

@@ -45,7 +45,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Product Hunt Launch Page (Notify Me):** [producthunt.com/products/modelpop-ai](https://www.producthunt.com/products/modelpop-ai)
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` — Registered in ComfyUI Manager, 1-Click Install):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
-- **n8n Community Node & Ready-to-Import Workflow Templates:** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** [youtube.com/@ModelPopAi](https://www.youtube.com/@ModelPopAi)
 - **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily `git diff` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)
@@ -141,4 +141,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-21T07:15:18.846Z` · Live Coverage: 53 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 480 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-21T07:47:03.112Z` · Live Coverage: 53 ModelPop models + 20 matched 1:1 live OpenRouter LLMs (from 480 OpenRouter models) · License: MIT.*

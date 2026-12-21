@@ -173,7 +173,7 @@ Every hub below ships real playable demos or outputs, exact live USD pricing, ha
 - **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
-- **n8n Community Node & Ready-to-Import Workflow JSON Templates:** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **1-Line `fal.subscribe()` & `replicate.run()` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
 - **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
