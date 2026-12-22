@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-22T06:56:14.094Z",
+  "syncedAtIso": "2026-12-22T07:01:14.411Z",
   "openRouterTotalCount": 488,
   "liveLlmComparisons": [
     {
@@ -38,6 +38,23 @@
       "tenUsdBlendedTokensM": 4,
       "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5-6",
       "openRouterUrl": "https://openrouter.ai/anthropic/claude-opus-5.6"
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "openRouterId": "anthropic/claude-sonnet-5.6",
+      "label": "Claude Sonnet 5.6",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 0.62,
+      "modelpopOutput1M": 3.1,
+      "modelpopCacheRead1M": 0.031,
+      "openRouterListInput1M": 2,
+      "openRouterListOutput1M": 10,
+      "openRouterEffInput1M": 2.11,
+      "openRouterEffOutput1M": 10.55,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 8.1,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5-6",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
     },
     {
       "model": "claude-sonnet-5-5",
@@ -936,7 +953,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-22T06:53:22Z",
+    "generated_at": "2026-12-22T07:01:41Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,

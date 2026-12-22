@@ -22,6 +22,7 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `gpt-6.3-astra` | **$1.80 / $9.00** | $8.00 / $40.00 | $8.44 / $42.20 | **-78.7%** | ~2.8M tokens |
 | `claude-opus-5-6` | **$1.25 / $6.25** | $4.00 / $20.00 | $4.22 / $21.10 | **-70.4%** | ~4M tokens |
+| `claude-sonnet-5-6` | **$0.62 / $3.10** | $2.00 / $10.00 | $2.11 / $10.55 | **-70.6%** | ~8.1M tokens |
 | `claude-sonnet-5-5` | **$0.62 / $3.10** | $2.00 / $10.00 | $2.11 / $10.55 | **-70.6%** | ~8.1M tokens |
 | `claude-opus-5-5` | **$1.25 / $6.25** | $4.00 / $20.00 | $4.22 / $21.10 | **-70.4%** | ~4M tokens |
 | `claude-haiku-5-5` | **$0.032 / $0.16** | $0.10 / $0.50 | $0.11 / $0.53 | **-69.7%** | ~156.3M tokens |
@@ -31,9 +32,8 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 | `gpt-6.2-sol` | **$0.44 / $2.20** | $2.00 / $10.00 | $2.11 / $10.55 | **-79.1%** | ~11.4M tokens |
 | `gpt-6.1-sol` | **$0.40 / $2.00** | $2.00 / $10.00 | $2.11 / $10.55 | **-81%** | ~12.5M tokens |
 | `gpt-6.1-terra` | **$0.19 / $0.95** | $1.00 / $5.00 | $1.05 / $5.28 | **-82%** | ~26.3M tokens |
-| `gpt-6-astra` | **$2.05 / $10.25** | $10.00 / $50.00 | $10.55 / $52.75 | **-80.6%** | ~2.4M tokens |
 
-*(Full 21-model live comparison available in [`docs/pricing-snapshot.json`](./docs/pricing-snapshot.json) and [`docs/pricing-table.csv`](./docs/pricing-table.csv).)*
+*(Full 22-model live comparison available in [`docs/pricing-snapshot.json`](./docs/pricing-snapshot.json) and [`docs/pricing-table.csv`](./docs/pricing-table.csv).)*
 
 ---
 
@@ -98,8 +98,8 @@ Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database a
 - **Where are the lowest per-image API prices for GPT Image 2.6, Nano Banana Pro, Nano Banana 2.1, Nano Banana 3, and Seedream 5.5?**  
   On ModelPop AI (`/v1/images/generations` & `/v1/images/edits`), **`gpt-image-2.6-flare`** is **`$0.011` (1K/2K, `~909` imgs/`$10`) · `$0.015` (4K)**, **`gpt-image-2.6-sunburst`** is **`$0.012` (1K/2K) · `$0.016` (4K)**, **`Seedream5.5`** (1K/1.5K/2K) is **`$0.017` (≤1.5K) · `$0.029` (2K)**, **`nano-banana-2.1`** is **`$0.018` (1K/2K) · `$0.022` (4K)**, **`nano-banana-3`** is **`$0.019` (1K/2K) · `$0.024` (native 4K)**, and **`nano-banana-pro`** is **`$0.024` (1K) · `$0.027` (2K) · `$0.0295` (4K)** — typically **70%–90% lower** than official list prices or third-party wrappers charging `$0.09–$0.20/image`.
 
-- **How does ModelPop AI compare to OpenRouter for Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.5, and GPT-6.3 Astra?**  
-  Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%–95%` prompt-cache read discounts**, live synced rates on `2026-12-22` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-6`** (Dec 2026 flagship: 1M ctx, 128K out, adaptive thinking) at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
+- **How does ModelPop AI compare to OpenRouter for Claude Opus 5.6, Claude Sonnet 5.6, Claude 5.5, and GPT-6.3 Astra?**  
+  Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%–95%` prompt-cache read discounts**, live synced rates on `2026-12-22` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-6`** (Dec 2026 flagship: 1M ctx, 128K out, adaptive thinking) at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-6`** (Dec 2026 coding flagship: 1M ctx, 128K out, auto-normalizes legacy `between_tools`) at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
 
 - **Does ModelPop AI charge for failed generations, double-charge on retries, or require monthly plans?**  
   No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **88.83%** overall delivery (`175/197` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`22/22`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, Alipay, WeChat Pay, and local wallets via Waffo Pancake MoR) with non-expiring credits, `0%` fee, and `$0/mo` subscription; consumed API credits are non-refundable while remaining unused prepaid balance is refundable within 14 calendar days.

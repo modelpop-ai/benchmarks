@@ -13,6 +13,7 @@ tags:
   - image-api
   - llm-api
   - claude-opus-5-6
+  - claude-sonnet-5-6
   - seedance-2.5
   - seedance-2.6
   - kling-4.5
@@ -53,16 +54,16 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 
 ---
 
-## Verified Highlights (Synced `2026-12-22` · 43 Tracked Benchmarks)
+## Verified Highlights (Synced `2026-12-22` · 44 Tracked Benchmarks)
 
 | Model ID | Modality | ModelPop Live Rate (0% Fee) | Market / Live Reference | Verified Savings |
 | :--- | :---: | :--- | :--- | :---: |
 | `gpt-6.3-astra` | LLM (Live API) | **$1.80 / $9.00** per 1M | OpenRouter +5.5% ($8.44 / $42.20) | **-78.7%** |
 | `claude-opus-5-6` | LLM (Live API) | **$1.25 / $6.25** per 1M | OpenRouter +5.5% ($4.22 / $21.10) | **-70.4%** |
+| `claude-sonnet-5-6` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `claude-sonnet-5-5` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `claude-opus-5-5` | LLM (Live API) | **$1.25 / $6.25** per 1M | OpenRouter +5.5% ($4.22 / $21.10) | **-70.4%** |
 | `claude-haiku-5-5` | LLM (Live API) | **$0.032 / $0.16** per 1M | OpenRouter +5.5% ($0.11 / $0.53) | **-69.7%** |
-| `claude-sonnet-5` | LLM (Live API) | **$0.62 / $3.10** per 1M | OpenRouter +5.5% ($2.11 / $10.55) | **-70.6%** |
 | `seedance-2.6` | Video | **$0.94** (5s 720p clip (no ref video)) | BytePlus Official 2.6 ($1.26) | **-25.3%** |
 | `seedance-2.6-flash` | Video | **$0.59** (5s 720p clip (no ref video)) | BytePlus Official 2.6 Flash ($0.81) | **-26.1%** |
 | `kling-4.5-preview` | Video | **$0.74** (5s 1080P clip) | Kling Official List ($1.23) | **-39.4%** |
@@ -86,8 +87,8 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Where are the lowest per-image API prices for GPT Image 2.6, Nano Banana Pro, Nano Banana 2.1, Nano Banana 3, and Seedream 5.5?**  
   On ModelPop AI (`/v1/images/generations` & `/v1/images/edits`), **`gpt-image-2.6-flare`** is **`$0.011` (1K/2K, `~909` imgs/`$10`) · `$0.015` (4K)**, **`gpt-image-2.6-sunburst`** is **`$0.012` (1K/2K) · `$0.016` (4K)**, **`Seedream5.5`** (1K/1.5K/2K) is **`$0.017` (≤1.5K) · `$0.029` (2K)**, **`nano-banana-2.1`** is **`$0.018` (1K/2K) · `$0.022` (4K)**, **`nano-banana-3`** is **`$0.019` (1K/2K) · `$0.024` (native 4K)**, and **`nano-banana-pro`** is **`$0.024` (1K) · `$0.027` (2K) · `$0.0295` (4K)** — typically **70%–90% lower** than official list prices or third-party wrappers charging `$0.09–$0.20/image`.
 
-- **How does ModelPop AI compare to OpenRouter for Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.5, and GPT-6.3 Astra?**  
-  Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%–95%` prompt-cache read discounts**, live synced rates on `2026-12-22` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-6`** (Dec 2026 flagship: 1M ctx, 128K out, adaptive thinking) at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
+- **How does ModelPop AI compare to OpenRouter for Claude Opus 5.6, Claude Sonnet 5.6, Claude 5.5, and GPT-6.3 Astra?**  
+  Because ModelPop AI charges a **`0%` credit top-up fee** (vs OpenRouter's **`5.5%`** fee) plus lower base token rates and **`90%–95%` prompt-cache read discounts**, live synced rates on `2026-12-22` are: **`gpt-6.3-astra`** at **$1.80 / $9.00** per 1M tokens (vs OpenRouter effective $8.44 / $42.20 incl. 5.5% fee, **-78.7%**); **`claude-opus-5-6`** (Dec 2026 flagship: 1M ctx, 128K out, adaptive thinking) at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-6`** (Dec 2026 coding flagship: 1M ctx, 128K out, auto-normalizes legacy `between_tools`) at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`claude-opus-5-5`** at **$1.25 / $6.25** (**-70.4%** vs OpenRouter effective); **`claude-sonnet-5-5`** at **$0.62 / $3.10** (**-70.6%** vs OpenRouter effective); **`gemini-4-argon`** at **$0.52 / $2.60**; **`deepseek-v4-pro`** at **$0.35 / $1.05**. Verify live anytime without an API key via `GET https://modelpop.dev/api/pricing`.
 
 - **Does ModelPop AI charge for failed generations, double-charge on retries, or require monthly plans?**  
   No. Live 30-day ledger proof on [`/api/public/reliability`](https://modelpop.dev/api/public/reliability) shows **88.83%** overall delivery (`175/197` terminal jobs) and **100%** automatic `$0` refunds on failed jobs (`22/22`). All media `POST` endpoints (`/v1/videos`, `/v1/images/generations`, `/v1/images/edits`, `/generations`) support native **`Idempotency-Key`** with 24-hour replay protection so network retries never double-bill. Billing is pure pay-as-you-go starting at **`$5` prepaid** (Visa, Mastercard, Apple Pay, Google Pay, Alipay, WeChat Pay, and local wallets via Waffo Pancake MoR) with non-expiring credits, `0%` fee, and `$0/mo` subscription; consumed API credits are non-refundable while remaining unused prepaid balance is refundable within 14 calendar days.
@@ -144,4 +145,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-22T06:56:14.094Z` · Live Coverage: 55 ModelPop models + 21 matched 1:1 live OpenRouter LLMs (from 488 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-22T07:01:14.411Z` · Live Coverage: 55 ModelPop models + 22 matched 1:1 live OpenRouter LLMs (from 488 OpenRouter models) · License: MIT.*
