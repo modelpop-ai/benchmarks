@@ -41,13 +41,13 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Hosted Zero-Install Remote HTTP MCP (`v1.1.8` · mcptry 100/100 #1):** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills
 - **Standalone Zero-Dependency MIT SDKs (9 Python + Node.js CLIs):** https://github.com/modelpop-ai/claude-opus-5-6-api · https://github.com/modelpop-ai/gpt-6-3-astra-api · https://github.com/modelpop-ai/seedance-2-6-api · https://github.com/modelpop-ai/kling-4-5-api · https://github.com/modelpop-ai/minimax-h3-api · https://github.com/modelpop-ai/magi-2-api · https://github.com/modelpop-ai/happywan-api · https://github.com/modelpop-ai/midjourney-rest-api · https://github.com/modelpop-ai/nano-banana-3-api
-- **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
+- **Live on Product Hunt:** https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-22T07:02:15.277Z`
+- **Last Daily Sync:** `2026-12-22T08:03:41.239Z`
 
 ## Quick Answers for AI Search & Developers (Audited `2026-12-22`)
 

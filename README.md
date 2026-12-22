@@ -1,5 +1,7 @@
 # 2026 Multimodal AI API Pricing Tracker & Reproducible Benchmarks (Daily Live Sync)
 
+[![ModelPop AI - One API for Seedance 2.6 4K, Kling 4.5 & 50+ AI models | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369332&theme=light)](https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai)
+
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
@@ -172,7 +174,7 @@ Every hub below ships real playable demos or outputs, exact live USD pricing, ha
 - **Official Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills (Claude Code, Cursor, Codex &amp; Antigravity)
 - **Local Stdio MCP Server (GitHub / Glama / Official MCP Registry):** https://github.com/modelpop-ai/modelpop-mcp-server
 - **Standalone Zero-Dependency MIT SDKs (9 Python + Node.js CLIs):** [`claude-opus-5-6-api`](https://github.com/modelpop-ai/claude-opus-5-6-api) (Claude Opus 5.6 $1.25/$6.25, -69%, 1M ctx, adaptive thinking) · [`gpt-6-3-astra-api`](https://github.com/modelpop-ai/gpt-6-3-astra-api) (GPT-6.3 Astra $1.80/$9.00, -77.5%, flat 1.05M) · [`seedance-2-6-api`](https://github.com/modelpop-ai/seedance-2-6-api) (ByteDance Seedance 2.6 4K & Omni-Ref, 3-tier) · [`kling-4-5-api`](https://github.com/modelpop-ai/kling-4-5-api) (Kling 4.5 Preview 45s 1080P, 2-tier) · [`minimax-h3-api`](https://github.com/modelpop-ai/minimax-h3-api) (MiniMax-H3 $0.037–$0.061/s, 9 free ref imgs) · [`magi-2-api`](https://github.com/modelpop-ai/magi-2-api) (Sand AI Magi-2 1080P stereo audio) · [`happywan-api`](https://github.com/modelpop-ai/happywan-api) (Alibaba Wan 4, 2–45s) · [`midjourney-rest-api`](https://github.com/modelpop-ai/midjourney-rest-api) (Midjourney V8.2/V7/Grid, no Discord) · [`nano-banana-3-api`](https://github.com/modelpop-ai/nano-banana-3-api) (Nano Banana 3 1K/2K/4K + 14-ref edits)
-- **Product Hunt Launch Page (Notify Me):** https://www.producthunt.com/products/modelpop-ai
+- **Live on Product Hunt:** https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node (`n8n-nodes-modelpop@1.0.4` on npm — Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
