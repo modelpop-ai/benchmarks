@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-22T02:47:59.971Z",
+  "syncedAtIso": "2026-12-22T02:48:44.501Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
