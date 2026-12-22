@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-21T15:45:19.442Z",
+  "syncedAtIso": "2026-12-22T02:47:59.971Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -14,9 +14,9 @@
     "llmBlendedRatioInputToOutput": "3:1"
   },
   "counts": {
-    "modelpopLiveModels": 53,
-    "openRouterLiveModels": 484,
-    "matchedLiveLlms": 20,
+    "modelpopLiveModels": 54,
+    "openRouterLiveModels": 488,
+    "matchedLiveLlms": 21,
     "auditedMediaModels": 22
   },
   "liveLlmComparisons": [
@@ -36,6 +36,23 @@
       "tenUsdBlendedTokensM": 2.8,
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.3-astra",
       "openRouterUrl": "https://openrouter.ai/openai/gpt-6.3-astra"
+    },
+    {
+      "model": "claude-opus-5-6",
+      "openRouterId": "anthropic/claude-opus-5.6",
+      "label": "Claude Opus 5.6",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 1.25,
+      "modelpopOutput1M": 6.25,
+      "modelpopCacheRead1M": 0.0625,
+      "openRouterListInput1M": 4,
+      "openRouterListOutput1M": 20,
+      "openRouterEffInput1M": 4.22,
+      "openRouterEffOutput1M": 21.1,
+      "savingsVsOpenRouterEffPct": 70.4,
+      "tenUsdBlendedTokensM": 4,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-opus-5-6",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-opus-5.6"
     },
     {
       "model": "claude-sonnet-5-5",
@@ -892,7 +909,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-21T15:43:42Z",
+    "generated_at": "2026-12-22T02:47:35Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -902,30 +919,30 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 192,
-      "delivered_jobs": 170,
+      "total_terminal_jobs": 197,
+      "delivered_jobs": 175,
       "failed_jobs": 22,
-      "delivery_rate_pct": 88.54,
+      "delivery_rate_pct": 88.83,
       "p50_finish_seconds": 178,
       "p95_finish_seconds": 472
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 87,
-        "delivered_jobs": 79,
+        "total_terminal_jobs": 88,
+        "delivered_jobs": 80,
         "failed_jobs": 8,
-        "delivery_rate_pct": 90.8,
+        "delivery_rate_pct": 90.91,
         "p50_finish_seconds": 164,
-        "p95_finish_seconds": 516
+        "p95_finish_seconds": 495
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 105,
-        "delivered_jobs": 91,
+        "total_terminal_jobs": 109,
+        "delivered_jobs": 95,
         "failed_jobs": 14,
-        "delivery_rate_pct": 86.67,
-        "p50_finish_seconds": 183,
+        "delivery_rate_pct": 87.16,
+        "p50_finish_seconds": 181,
         "p95_finish_seconds": 460
       }
     },

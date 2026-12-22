@@ -35,6 +35,7 @@ const OPENROUTER_TOPUP_FEE = 1.055 // 5.5% credit top-up fee on OpenRouter
 // Explicit 1-to-1 live model ID mapping between ModelPop AI and OpenRouter public /api/v1/models
 const LIVE_LLM_PAIRS = [
   { mp: 'gpt-6.3-astra', or: 'openai/gpt-6.3-astra', label: 'GPT-6.3 Astra', vendor: 'OpenAI' },
+  { mp: 'claude-opus-5-6', or: 'anthropic/claude-opus-5.6', label: 'Claude Opus 5.6', vendor: 'Anthropic' },
   { mp: 'claude-sonnet-5-5', or: 'anthropic/claude-sonnet-5.5', label: 'Claude Sonnet 5.5', vendor: 'Anthropic' },
   { mp: 'claude-opus-5-5', or: 'anthropic/claude-opus-5.5', label: 'Claude Opus 5.5', vendor: 'Anthropic' },
   { mp: 'claude-haiku-5-5', or: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5', vendor: 'Anthropic' },
@@ -1237,7 +1238,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code> — Registered in ComfyUI Manager)</strong></a> — <span style="color:var(--muted)">1-click install via official ComfyUI Manager; dynamic <code>/api/pricing</code> discovery, Seedance 2.6 (4K &amp; Omni-Ref), Kling 4.5 Preview (45s 1080P), Magi-2, MiniMax-H3, GPT Image 2.6, Nano Banana 3, Seedream 5.5 &amp; Midjourney REST with <code>Idempotency-Key</code> and hardened SSRF/path controls.</span></li>
         <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
         <li><a href="https://github.com/modelpop-ai/seedance-2-6-api" target="_blank" rel="noopener"><strong>Standalone Video &amp; Image API SDKs (<code>seedance-2-6-api</code>, <code>kling-4-5-api</code>, <code>magi-2-api</code>, <code>happywan-api</code>, <code>midjourney-rest-api</code>, <code>nano-banana-3-api</code>)</strong></a> — <span style="color:var(--muted)">Zero-dependency MIT Python &amp; Node.js CLIs for <a href="https://github.com/modelpop-ai/seedance-2-6-api" target="_blank" rel="noopener">ByteDance Seedance 2.6 &amp; 2.6-Flash</a> (native 4K <code>$0.719/s</code>, -25%–31%, flat Omni-Ref <code>video_urls</code>), <a href="https://github.com/modelpop-ai/kling-4-5-api" target="_blank" rel="noopener">Kling 4.5 Preview</a> (4–45s 1080P + stereo audio, <code>$0.149/s</code>, -24%–39%), <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Sand AI Magi-2</a> (1080P stereo audio, <code>$0.072/s</code>), <a href="https://github.com/modelpop-ai/happywan-api" target="_blank" rel="noopener">Alibaba HappyWan / Wan 4</a> (2–45s from <code>$0.028/s</code>), <a href="https://github.com/modelpop-ai/midjourney-rest-api" target="_blank" rel="noopener">Midjourney V8.2 / V7 / Async Grid</a> (no Discord, <code>$0.045/grid</code>), and <a href="https://github.com/modelpop-ai/nano-banana-3-api" target="_blank" rel="noopener">Google Nano Banana 3</a> (1K/2K <code>$0.019</code> · 4K <code>$0.024</code>, 14-ref edits) with <code>Idempotency-Key</code> and strict timeout/auth guards.</span></li>
-        <li><a href="https://www.producthunt.com/products/modelpop-ai" target="_blank" rel="noopener"><strong>Product Hunt Upcoming Launch (<code>producthunt.com/products/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Follow &amp; get notified for our upcoming Product Hunt launch featuring 53 frontier video, image &amp; coding models behind one key.</span></li>
+        <li><a href="https://www.producthunt.com/products/modelpop-ai" target="_blank" rel="noopener"><strong>Product Hunt Launch (<code>producthunt.com/products/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Follow our Product Hunt launch featuring 54 frontier video, image &amp; coding models behind one key.</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP + Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
         <li><a href="https://github.com/BerriAI/litellm/pull/57040" target="_blank" rel="noopener"><strong>LiteLLM Integration (Open PR <code>BerriAI/litellm#57040</code>)</strong></a> — <span style="color:var(--muted)">Usable today via LiteLLM's OpenAI-compatible <code>openai/&lt;model&gt;</code> prefix with <code>api_base="https://modelpop.dev/v1"</code>; native provider PR currently open for review.</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters" target="_blank" rel="noopener"><strong>1-Line <code>fal.subscribe()</code> &amp; <code>replicate.run()</code> Drop-In Adapters</strong></a> — <span style="color:var(--muted)">Migrate existing JS/Python media pipelines without rewriting async polling loops.</span></li>
@@ -1321,6 +1322,7 @@ function renderAiQuotableQa(dataset, heading = '## Quick Answers for AI Search &
   const day = dataset.syncedAtIso.slice(0, 10)
   const llmMap = new Map(dataset.liveLlmComparisons.map((r) => [r.model, r]))
   const astra = llmMap.get('gpt-6.3-astra')
+  const opus56 = llmMap.get('claude-opus-5-6')
   const opus = llmMap.get('claude-opus-5-5')
   const sonnet = llmMap.get('claude-sonnet-5-5')
   const gemini = llmMap.get('gemini-4-argon')
@@ -1330,6 +1332,11 @@ function renderAiQuotableQa(dataset, heading = '## Quick Answers for AI Search &
   if (astra) {
     llmParts.push(
       `**\`gpt-6.3-astra\`** at **${fmtUsd(astra.modelpopInput1M)} / ${fmtUsd(astra.modelpopOutput1M)}** per 1M tokens (vs OpenRouter effective ${fmtUsd(astra.openRouterEffInput1M)} / ${fmtUsd(astra.openRouterEffOutput1M)} incl. 5.5% fee, ${fmtSavingsMd(astra.savingsVsOpenRouterEffPct)})`
+    )
+  }
+  if (opus56) {
+    llmParts.push(
+      `**\`claude-opus-5-6\`** (Dec 2026 flagship: 1M ctx, 128K out, adaptive thinking) at **${fmtUsd(opus56.modelpopInput1M)} / ${fmtUsd(opus56.modelpopOutput1M)}** (${fmtSavingsMd(opus56.savingsVsOpenRouterEffPct)} vs OpenRouter effective)`
     )
   }
   if (opus) {
@@ -1413,7 +1420,7 @@ function renderReadme(dataset) {
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
-> **Hosted Zero-Install Remote HTTP MCP (\`v1.1.7\`):** \`https://modelpop.dev/mcp\` ([\`/.well-known/mcp.json\`](https://modelpop.dev/.well-known/mcp.json))  
+> **Hosted Zero-Install Remote HTTP MCP (\`v1.1.8\`):** \`https://modelpop.dev/mcp\` ([\`/.well-known/mcp.json\`](https://modelpop.dev/.well-known/mcp.json))  
 > **Standalone Zero-Dependency MIT SDKs:** [\`seedance-2-6-api\`](https://github.com/modelpop-ai/seedance-2-6-api) · [\`kling-4-5-api\`](https://github.com/modelpop-ai/kling-4-5-api) · [\`gpt-6-3-astra-api\`](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [\`minimax-h3-api\`](https://github.com/modelpop-ai/minimax-h3-api) · [\`magi-2-api\`](https://github.com/modelpop-ai/magi-2-api) · [\`happywan-api\`](https://github.com/modelpop-ai/happywan-api) · [\`midjourney-rest-api\`](https://github.com/modelpop-ai/midjourney-rest-api) · [\`nano-banana-3-api\`](https://github.com/modelpop-ai/nano-banana-3-api)  
 > **Flagship Comparison Guide:** [Seedance 2.6 vs Kling 4.5 Preview API Pricing (2026)](https://modelpop.dev/blog/seedance-2-6-vs-kling-4-5-api-pricing-guide-2026)  
 > **Independent 90-Day Uptime Monitor:** https://modelpop-ai.github.io/status/  
