@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-24T12:18:51.828Z",
+  "syncedAtIso": "2026-12-24T12:42:13.491Z",
   "openRouterTotalCount": 490,
   "liveLlmComparisons": [
     {
@@ -490,7 +490,7 @@
       "modelpopUnitUsd": 0.28,
       "benchmarkCompetitorName": "Alibaba Intl / Kie.ai",
       "benchmarkCompetitorUsd": 0.5,
-      "modelpopRate": "480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, 70 ref assets, multi-tier failover)",
+      "modelpopRate": "480P $0.028/s · 720P $0.056/s ($0.28/5s) · 1080P $0.112/s (2–45s, native audio $0 extra, up to 50 ref images / 70 total ref assets, multi-tier failover)",
       "competitorRange": "Alibaba Global $0.0413/$0.0825/$0.165/s (-32%) · Alibaba Intl & Kie.ai $0.05/$0.10/$0.20/s (-44%) · Protoface 480P $0.0425/s (-34%) · WaveSpeedAI 480P $0.0475/s (-41%)",
       "tenUsdYield": "~35 clips (5s 720P) / ~71 clips (480P)",
       "failurePolicy": "$0 automatic release (ledger-verified)",
@@ -994,7 +994,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-24T12:16:43Z",
+    "generated_at": "2026-12-24T12:39:18Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
