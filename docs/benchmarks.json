@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-24T06:56:31.977Z",
+  "syncedAtIso": "2026-12-24T12:18:03.406Z",
   "openRouterTotalCount": 490,
   "liveLlmComparisons": [
     {
@@ -21,6 +21,23 @@
       "tenUsdBlendedTokensM": 2.8,
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.3-astra",
       "openRouterUrl": "https://openrouter.ai/openai/gpt-6.3-astra"
+    },
+    {
+      "model": "claude-fable-5-2",
+      "openRouterId": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 2.48,
+      "modelpopOutput1M": 12.4,
+      "modelpopCacheRead1M": 0.062,
+      "openRouterListInput1M": 8,
+      "openRouterListOutput1M": 40,
+      "openRouterEffInput1M": 8.44,
+      "openRouterEffOutput1M": 42.2,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 2,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-fable-5-2",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-fable-5.2"
     },
     {
       "model": "claude-opus-5-6",
@@ -381,6 +398,30 @@
     }
   ],
   "marketComparisons": [
+    {
+      "id": "muse-video-2",
+      "model": "muse-video-2 (Meta Muse Video 2.0)",
+      "category": "Video",
+      "unit": "5s 720P clip (incl. audio & refs)",
+      "modelpopUnitUsd": 0.16,
+      "benchmarkCompetitorName": "Meta Official",
+      "benchmarkCompetitorUsd": 0.4,
+      "modelpopRate": "Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (Day-1 async queue ~2–6 min)",
+      "competitorRange": "Meta Official $0.08/s (-60%) · fal.ai $0.04/s (-20%)",
+      "tenUsdYield": "~62 clips (5s 720P)",
+      "failurePolicy": "$0 automatic refund + Idempotency-Key",
+      "auditedDate": "2026-12-24",
+      "sources": [
+        {
+          "label": "ModelPop Meta Muse Video 2.0 Live Pricing",
+          "url": "https://modelpop.dev/pricing/muse-video-2"
+        },
+        {
+          "label": "Meta Provider Hub",
+          "url": "https://modelpop.dev/providers/meta"
+        }
+      ]
+    },
     {
       "id": "seedance-2.6",
       "model": "seedance-2.6 (Omni-Ref + 4K)",
@@ -953,7 +994,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-24T06:56:31Z",
+    "generated_at": "2026-12-24T12:16:43Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -963,21 +1004,21 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 220,
-      "delivered_jobs": 196,
+      "total_terminal_jobs": 221,
+      "delivered_jobs": 197,
       "failed_jobs": 24,
-      "delivery_rate_pct": 89.09,
+      "delivery_rate_pct": 89.14,
       "p50_finish_seconds": 172,
       "p95_finish_seconds": 472
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 89,
-        "delivered_jobs": 81,
+        "total_terminal_jobs": 90,
+        "delivered_jobs": 82,
         "failed_jobs": 8,
-        "delivery_rate_pct": 91.01,
-        "p50_finish_seconds": 166,
+        "delivery_rate_pct": 91.11,
+        "p50_finish_seconds": 164,
         "p95_finish_seconds": 516
       },
       "image": {
@@ -1014,7 +1055,7 @@
         "p95_finish_seconds": 103
       }
     ],
-    "models_collecting_baseline_count": 21,
+    "models_collecting_baseline_count": 22,
     "refund_settlement": {
       "status": "verified",
       "window_days": 30,
@@ -1143,6 +1184,14 @@
   },
   "liveCatalog": [
     {
+      "model": "claude-fable-5-2",
+      "modality": "Text",
+      "endpoints": "/v1/messages + /v1/chat/completions",
+      "sellingPrice": "Input $2.48/1M tokens; Output $12.40/1M tokens; Cache Read $0.062/1M tokens",
+      "detailsUrl": "https://modelpop.dev/pricing/claude-fable-5-2",
+      "provider": "Anthropic"
+    },
+    {
       "model": "claude-haiku-5-5",
       "modality": "Text",
       "endpoints": "/v1/messages + /v1/chat/completions",
@@ -1178,7 +1227,7 @@
       "model": "claude-sonnet-5",
       "modality": "Text",
       "endpoints": "/v1/messages + /v1/chat/completions",
-      "sellingPrice": "Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.062/1M tokens",
+      "sellingPrice": "Input $0.62/1M tokens; Output $3.10/1M tokens; Cache Read $0.062/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5",
       "provider": "Anthropic"
     },
@@ -1186,7 +1235,7 @@
       "model": "claude-sonnet-5-5",
       "modality": "Text",
       "endpoints": "/v1/messages + /v1/chat/completions",
-      "sellingPrice": "Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens",
+      "sellingPrice": "Input $0.62/1M tokens; Output $3.10/1M tokens; Cache Read $0.031/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5-5",
       "provider": "Anthropic"
     },
@@ -1194,7 +1243,7 @@
       "model": "claude-sonnet-5-6",
       "modality": "Text",
       "endpoints": "/v1/messages + /v1/chat/completions",
-      "sellingPrice": "Input $0.62/1M tokens; Output $3.1/1M tokens; Cache Read $0.031/1M tokens",
+      "sellingPrice": "Input $0.62/1M tokens; Output $3.10/1M tokens; Cache Read $0.031/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/claude-sonnet-5-6",
       "provider": "Anthropic"
     },
@@ -1226,7 +1275,7 @@
       "model": "gemini-4-argon",
       "modality": "Text",
       "endpoints": "/v1/chat/completions + /v1beta/models",
-      "sellingPrice": "Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens",
+      "sellingPrice": "Input $0.52/1M tokens; Output $2.60/1M tokens; Cache Read $0.026/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gemini-4-argon",
       "provider": "Gemini"
     },
@@ -1234,7 +1283,7 @@
       "model": "gemini-4-carbon",
       "modality": "Text",
       "endpoints": "/v1/chat/completions + /v1beta/models",
-      "sellingPrice": "Input $0.52/1M tokens; Output $2.6/1M tokens; Cache Read $0.026/1M tokens",
+      "sellingPrice": "Input $0.52/1M tokens; Output $2.60/1M tokens; Cache Read $0.026/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gemini-4-carbon",
       "provider": "Gemini"
     },
@@ -1242,7 +1291,7 @@
       "model": "gemini-4-hydrogen",
       "modality": "Text",
       "endpoints": "/v1/chat/completions + /v1beta/models",
-      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens",
+      "sellingPrice": "Input $0.40/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gemini-4-hydrogen",
       "provider": "Gemini"
     },
@@ -1250,7 +1299,7 @@
       "model": "gemini-4-neon",
       "modality": "Text",
       "endpoints": "/v1/chat/completions + /v1beta/models",
-      "sellingPrice": "Input $1.4/1M tokens; Output $7/1M tokens; Cache Read $0.07/1M tokens",
+      "sellingPrice": "Input $1.40/1M tokens; Output $7/1M tokens; Cache Read $0.07/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gemini-4-neon",
       "provider": "Gemini"
     },
@@ -1266,7 +1315,7 @@
       "model": "gpt-6-sol",
       "modality": "Text",
       "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.04/1M tokens",
+      "sellingPrice": "Input $0.40/1M tokens; Output $2/1M tokens; Cache Read $0.04/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6-sol",
       "provider": "OpenAI"
     },
@@ -1274,7 +1323,7 @@
       "model": "gpt-6.1-sol",
       "modality": "Text",
       "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $0.4/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens",
+      "sellingPrice": "Input $0.40/1M tokens; Output $2/1M tokens; Cache Read $0.02/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.1-sol",
       "provider": "OpenAI"
     },
@@ -1290,7 +1339,7 @@
       "model": "gpt-6.2-astra",
       "modality": "Text",
       "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $1.8/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens",
+      "sellingPrice": "Input $1.80/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-astra",
       "provider": "OpenAI"
     },
@@ -1298,7 +1347,7 @@
       "model": "gpt-6.2-sol",
       "modality": "Text",
       "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $0.44/1M tokens; Output $2.2/1M tokens; Cache Read $0.022/1M tokens",
+      "sellingPrice": "Input $0.44/1M tokens; Output $2.20/1M tokens; Cache Read $0.022/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.2-sol",
       "provider": "OpenAI"
     },
@@ -1306,7 +1355,7 @@
       "model": "gpt-6.3-astra",
       "modality": "Text",
       "endpoints": "/v1/chat/completions",
-      "sellingPrice": "Input $1.8/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens",
+      "sellingPrice": "Input $1.80/1M tokens; Output $9/1M tokens; Cache Read $0.09/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.3-astra",
       "provider": "OpenAI"
     },
@@ -1471,10 +1520,18 @@
       "provider": "MiniMax"
     },
     {
+      "model": "muse-video-2",
+      "modality": "Video",
+      "endpoints": "/v1/videos",
+      "sellingPrice": "720P $0.032/s",
+      "detailsUrl": "https://modelpop.dev/pricing/muse-video-2",
+      "provider": "Meta"
+    },
+    {
       "model": "seedance-2.0",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $5.5/1M tokens; 480p·video $3.4/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens; 1080p·none $6.05/1M tokens; 1080p·video $3.7/1M tokens",
+      "sellingPrice": "480p·none $5.50/1M tokens; 480p·video $3.40/1M tokens; 720p·none $5.50/1M tokens; 720p·video $3.40/1M tokens; 1080p·none $6.05/1M tokens; 1080p·video $3.70/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0",
       "provider": "Seedance"
     },
@@ -1482,7 +1539,7 @@
       "model": "seedance-2.0-cn",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $5.58/1M tokens; 480p·video $3.39/1M tokens; 720p·none $5.56/1M tokens; 720p·video $3.43/1M tokens; 1080p·none $6.13/1M tokens; 1080p·video $3.74/1M tokens; 4k·none $3.19/1M tokens; 4k·video $1.9/1M tokens",
+      "sellingPrice": "480p·none $5.58/1M tokens; 480p·video $3.39/1M tokens; 720p·none $5.56/1M tokens; 720p·video $3.43/1M tokens; 1080p·none $6.13/1M tokens; 1080p·video $3.74/1M tokens; 4k·none $3.19/1M tokens; 4k·video $1.90/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-cn",
       "provider": "Seedance-cn"
     },
@@ -1498,7 +1555,7 @@
       "model": "seedance-2.0-fast-cn",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $3.4/1M tokens; 480p·video $2/1M tokens; 720p·none $3.4/1M tokens; 720p·video $2/1M tokens",
+      "sellingPrice": "480p·none $3.40/1M tokens; 480p·video $2/1M tokens; 720p·none $3.40/1M tokens; 720p·video $2/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
       "provider": "Seedance-cn"
     },
@@ -1514,7 +1571,7 @@
       "model": "seedance-2.0-mini-cn",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $1.8/1M tokens; 480p·video $1.1/1M tokens; 720p·none $1.8/1M tokens; 720p·video $1.1/1M tokens",
+      "sellingPrice": "480p·none $1.80/1M tokens; 480p·video $1.10/1M tokens; 720p·none $1.80/1M tokens; 720p·video $1.10/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
       "provider": "Seedance-cn"
     },
@@ -1522,7 +1579,7 @@
       "model": "seedance-2.5",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $8.4/1M tokens; 480p·video $5/1M tokens; 720p·none $8.4/1M tokens; 720p·video $5/1M tokens; 1080p·none $9.2/1M tokens; 1080p·video $5.5/1M tokens",
+      "sellingPrice": "480p·none $8.40/1M tokens; 480p·video $5/1M tokens; 720p·none $8.40/1M tokens; 720p·video $5/1M tokens; 1080p·none $9.20/1M tokens; 1080p·video $5.50/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5",
       "provider": "Seedance"
     },
@@ -1530,7 +1587,7 @@
       "model": "seedance-2.5-cn",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $7.2/1M tokens; 480p·video $4.3/1M tokens; 720p·none $7.2/1M tokens; 720p·video $4.3/1M tokens; 1080p·none $7.9/1M tokens; 1080p·video $4.75/1M tokens; 4k·none $3.2/1M tokens; 4k·video $1.95/1M tokens",
+      "sellingPrice": "480p·none $7.20/1M tokens; 480p·video $4.30/1M tokens; 720p·none $7.20/1M tokens; 720p·video $4.30/1M tokens; 1080p·none $7.90/1M tokens; 1080p·video $4.75/1M tokens; 4k·none $3.20/1M tokens; 4k·video $1.95/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5-cn",
       "provider": "Seedance-cn"
     },
@@ -1538,7 +1595,7 @@
       "model": "seedance-2.5-flash",
       "modality": "Video",
       "endpoints": "/v1/videos",
-      "sellingPrice": "480p·none $6.8/1M tokens; 720p·none $5.5/1M tokens; 720p·video $3.4/1M tokens",
+      "sellingPrice": "480p·none $6.80/1M tokens; 720p·none $5.50/1M tokens; 720p·video $3.40/1M tokens",
       "detailsUrl": "https://modelpop.dev/pricing/seedance-2.5-flash",
       "provider": "Seedance"
     },

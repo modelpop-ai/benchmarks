@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-24T06:56:31.977Z",
+  "syncedAtIso": "2026-12-24T12:18:03.406Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -14,10 +14,10 @@
     "llmBlendedRatioInputToOutput": "3:1"
   },
   "counts": {
-    "modelpopLiveModels": 55,
+    "modelpopLiveModels": 57,
     "openRouterLiveModels": 490,
-    "matchedLiveLlms": 22,
-    "auditedMediaModels": 22
+    "matchedLiveLlms": 23,
+    "auditedMediaModels": 23
   },
   "liveLlmComparisons": [
     {
@@ -36,6 +36,23 @@
       "tenUsdBlendedTokensM": 2.8,
       "detailsUrl": "https://modelpop.dev/pricing/gpt-6.3-astra",
       "openRouterUrl": "https://openrouter.ai/openai/gpt-6.3-astra"
+    },
+    {
+      "model": "claude-fable-5-2",
+      "openRouterId": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "modelpopInput1M": 2.48,
+      "modelpopOutput1M": 12.4,
+      "modelpopCacheRead1M": 0.062,
+      "openRouterListInput1M": 8,
+      "openRouterListOutput1M": 40,
+      "openRouterEffInput1M": 8.44,
+      "openRouterEffOutput1M": 42.2,
+      "savingsVsOpenRouterEffPct": 70.6,
+      "tenUsdBlendedTokensM": 2,
+      "detailsUrl": "https://modelpop.dev/pricing/claude-fable-5-2",
+      "openRouterUrl": "https://openrouter.ai/anthropic/claude-fable-5.2"
     },
     {
       "model": "claude-opus-5-6",
@@ -396,6 +413,30 @@
     }
   ],
   "auditedMediaComparisons": [
+    {
+      "id": "muse-video-2",
+      "model": "muse-video-2 (Meta Muse Video 2.0)",
+      "category": "Video",
+      "unit": "5s 720P clip (incl. audio & refs)",
+      "modelpopUnitUsd": 0.16,
+      "benchmarkCompetitorName": "Meta Official",
+      "benchmarkCompetitorUsd": 0.4,
+      "modelpopRate": "Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (Day-1 async queue ~2–6 min)",
+      "competitorRange": "Meta Official $0.08/s (-60%) · fal.ai $0.04/s (-20%)",
+      "tenUsdYield": "~62 clips (5s 720P)",
+      "failurePolicy": "$0 automatic refund + Idempotency-Key",
+      "auditedDate": "2026-12-24",
+      "sources": [
+        {
+          "label": "ModelPop Meta Muse Video 2.0 Live Pricing",
+          "url": "https://modelpop.dev/pricing/muse-video-2"
+        },
+        {
+          "label": "Meta Provider Hub",
+          "url": "https://modelpop.dev/providers/meta"
+        }
+      ]
+    },
     {
       "id": "seedance-2.6",
       "model": "seedance-2.6 (Omni-Ref + 4K)",
@@ -926,7 +967,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-24T06:56:31Z",
+    "generated_at": "2026-12-24T12:16:43Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -936,21 +977,21 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 220,
-      "delivered_jobs": 196,
+      "total_terminal_jobs": 221,
+      "delivered_jobs": 197,
       "failed_jobs": 24,
-      "delivery_rate_pct": 89.09,
+      "delivery_rate_pct": 89.14,
       "p50_finish_seconds": 172,
       "p95_finish_seconds": 472
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 89,
-        "delivered_jobs": 81,
+        "total_terminal_jobs": 90,
+        "delivered_jobs": 82,
         "failed_jobs": 8,
-        "delivery_rate_pct": 91.01,
-        "p50_finish_seconds": 166,
+        "delivery_rate_pct": 91.11,
+        "p50_finish_seconds": 164,
         "p95_finish_seconds": 516
       },
       "image": {
@@ -987,7 +1028,7 @@
         "p95_finish_seconds": 103
       }
     ],
-    "models_collecting_baseline_count": 21,
+    "models_collecting_baseline_count": 22,
     "refund_settlement": {
       "status": "verified",
       "window_days": 30,
