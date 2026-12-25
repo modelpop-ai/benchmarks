@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-25T06:58:38.923Z",
+  "syncedAtIso": "2026-12-25T16:15:46.391Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 57,
-    "openRouterLiveModels": 489,
+    "openRouterLiveModels": 490,
     "matchedLiveLlms": 23,
     "auditedMediaModels": 23
   },
@@ -967,7 +967,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-25T06:58:38Z",
+    "generated_at": "2026-12-25T16:15:46Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -977,10 +977,10 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 222,
-      "delivered_jobs": 198,
+      "total_terminal_jobs": 229,
+      "delivered_jobs": 205,
       "failed_jobs": 24,
-      "delivery_rate_pct": 89.19,
+      "delivery_rate_pct": 89.52,
       "p50_finish_seconds": 170,
       "p95_finish_seconds": 472
     },
@@ -996,11 +996,11 @@
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 131,
-        "delivered_jobs": 115,
+        "total_terminal_jobs": 138,
+        "delivered_jobs": 122,
         "failed_jobs": 16,
-        "delivery_rate_pct": 87.79,
-        "p50_finish_seconds": 175,
+        "delivery_rate_pct": 88.41,
+        "p50_finish_seconds": 172,
         "p95_finish_seconds": 450
       }
     },
@@ -1020,11 +1020,11 @@
         "model": "nano-banana-3",
         "modality": "Image",
         "canonical_url": "https://modelpop.dev/pricing/nano-banana-3",
-        "total_terminal_jobs": 31,
-        "delivered_jobs": 28,
+        "total_terminal_jobs": 36,
+        "delivered_jobs": 33,
         "failed_jobs": 3,
-        "delivery_rate_pct": 90.32,
-        "p50_finish_seconds": 55,
+        "delivery_rate_pct": 91.67,
+        "p50_finish_seconds": 57,
         "p95_finish_seconds": 103
       }
     ],
