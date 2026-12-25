@@ -40,7 +40,7 @@ Interactive, open-source pricing tracker comparing **ModelPop AI (`https://model
 - **Try Live on ModelPop ($5 Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily `git diff` History:** https://github.com/modelpop-ai/benchmarks
-- **Hosted Zero-Install Remote HTTP MCP (`v1.1.10` · mcptry 100/100 #1):** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
+- **Hosted Zero-Install Remote HTTP MCP (`v1.1.11` · mcptry 100/100 #1):** `https://modelpop.dev/mcp` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
 - **Official Agent Skills (`npx skills add modelpop-ai/skills` `v1.2.3`):** https://github.com/modelpop-ai/skills
 - **Standalone Zero-Dependency MIT SDKs (9 Python + Node.js CLIs):** https://github.com/modelpop-ai/claude-opus-5-6-api · https://github.com/modelpop-ai/gpt-6-3-astra-api · https://github.com/modelpop-ai/seedance-2-6-api · https://github.com/modelpop-ai/kling-4-5-api · https://github.com/modelpop-ai/minimax-h3-api · https://github.com/modelpop-ai/magi-2-api · https://github.com/modelpop-ai/happywan-api · https://github.com/modelpop-ai/midjourney-rest-api · https://github.com/modelpop-ai/nano-banana-3-api
 - **Live on Product Hunt:** https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai
