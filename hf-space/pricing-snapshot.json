@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-24T13:11:53.924Z",
+  "syncedAtIso": "2026-12-25T06:58:38.923Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -386,9 +386,9 @@
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
       "openRouterListInput1M": 0.89,
-      "openRouterListOutput1M": 1.5016,
+      "openRouterListOutput1M": 1.5069,
       "openRouterEffInput1M": 0.9389,
-      "openRouterEffOutput1M": 1.5842,
+      "openRouterEffOutput1M": 1.5898,
       "savingsVsOpenRouterEffPct": 52.3,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
@@ -967,7 +967,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-24T13:10:10Z",
+    "generated_at": "2026-12-25T06:58:38Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -977,21 +977,21 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 221,
-      "delivered_jobs": 197,
+      "total_terminal_jobs": 222,
+      "delivered_jobs": 198,
       "failed_jobs": 24,
-      "delivery_rate_pct": 89.14,
-      "p50_finish_seconds": 172,
+      "delivery_rate_pct": 89.19,
+      "p50_finish_seconds": 170,
       "p95_finish_seconds": 472
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 90,
-        "delivered_jobs": 82,
+        "total_terminal_jobs": 91,
+        "delivered_jobs": 83,
         "failed_jobs": 8,
-        "delivery_rate_pct": 91.11,
-        "p50_finish_seconds": 164,
+        "delivery_rate_pct": 91.21,
+        "p50_finish_seconds": 166,
         "p95_finish_seconds": 516
       },
       "image": {
