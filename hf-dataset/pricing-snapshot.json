@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-25T16:15:46.391Z",
+  "syncedAtIso": "2026-12-26T06:48:10.465Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 57,
-    "openRouterLiveModels": 490,
+    "openRouterLiveModels": 491,
     "matchedLiveLlms": 23,
     "auditedMediaModels": 23
   },
@@ -967,7 +967,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-25T16:15:46Z",
+    "generated_at": "2026-12-26T06:43:16Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -977,20 +977,20 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 229,
-      "delivered_jobs": 205,
+      "total_terminal_jobs": 230,
+      "delivered_jobs": 206,
       "failed_jobs": 24,
-      "delivery_rate_pct": 89.52,
+      "delivery_rate_pct": 89.57,
       "p50_finish_seconds": 170,
-      "p95_finish_seconds": 472
+      "p95_finish_seconds": 464
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 91,
-        "delivered_jobs": 83,
+        "total_terminal_jobs": 92,
+        "delivered_jobs": 84,
         "failed_jobs": 8,
-        "delivery_rate_pct": 91.21,
+        "delivery_rate_pct": 91.3,
         "p50_finish_seconds": 166,
         "p95_finish_seconds": 516
       },
