@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-26T06:48:10.465Z",
-  "openRouterTotalCount": 491,
+  "syncedAtIso": "2026-12-27T06:48:10.643Z",
+  "openRouterTotalCount": 496,
   "liveLlmComparisons": [
     {
       "model": "gpt-6.3-astra",
@@ -387,11 +387,11 @@
       "modelpopInput1M": 0.08,
       "modelpopOutput1M": 0.32,
       "modelpopCacheRead1M": 0.0016,
-      "openRouterListInput1M": 0.13,
-      "openRouterListOutput1M": 0.59,
-      "openRouterEffInput1M": 0.1371,
-      "openRouterEffOutput1M": 0.6224,
-      "savingsVsOpenRouterEffPct": 45.8,
+      "openRouterListInput1M": 0.05,
+      "openRouterListOutput1M": 0.24,
+      "openRouterEffInput1M": 0.0527,
+      "openRouterEffOutput1M": 0.2532,
+      "savingsVsOpenRouterEffPct": -36.1,
       "tenUsdBlendedTokensM": 71.4,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4.1-flash",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
@@ -994,7 +994,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-26T06:43:16Z",
+    "generated_at": "2026-12-27T06:48:10Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
