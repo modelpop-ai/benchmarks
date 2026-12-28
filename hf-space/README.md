@@ -54,7 +54,7 @@ Interactive, open-source pricing tracker comparing **[ModelPop AI](https://model
 - **Dify Marketplace Plugin (`dify-plugin-modelpop` `v0.1.0` · PR `langgenius/dify-plugins#4588`):** https://github.com/modelpop-ai/dify-plugin-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Last Daily Sync:** `2026-12-28T15:07:52.002Z`
+- **Last Daily Sync:** `2026-12-28T15:08:53.036Z`
 
 ## Quick Answers for AI Search & Developers (Audited `2026-12-28`)
 
