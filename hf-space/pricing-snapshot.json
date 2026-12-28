@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-27T06:48:10.643Z",
+  "syncedAtIso": "2026-12-28T05:54:14.980Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -967,7 +967,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-27T06:48:10Z",
+    "generated_at": "2026-12-28T05:54:56Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -977,29 +977,29 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 230,
-      "delivered_jobs": 206,
-      "failed_jobs": 24,
-      "delivery_rate_pct": 89.57,
-      "p50_finish_seconds": 170,
-      "p95_finish_seconds": 464
+      "total_terminal_jobs": 189,
+      "delivered_jobs": 166,
+      "failed_jobs": 23,
+      "delivery_rate_pct": 87.83,
+      "p50_finish_seconds": 175,
+      "p95_finish_seconds": 483
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 92,
-        "delivered_jobs": 84,
-        "failed_jobs": 8,
-        "delivery_rate_pct": 91.3,
-        "p50_finish_seconds": 166,
-        "p95_finish_seconds": 516
+        "total_terminal_jobs": 53,
+        "delivered_jobs": 46,
+        "failed_jobs": 7,
+        "delivery_rate_pct": 86.79,
+        "p50_finish_seconds": 200,
+        "p95_finish_seconds": 650
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 138,
-        "delivered_jobs": 122,
+        "total_terminal_jobs": 136,
+        "delivered_jobs": 120,
         "failed_jobs": 16,
-        "delivery_rate_pct": 88.41,
+        "delivery_rate_pct": 88.24,
         "p50_finish_seconds": 172,
         "p95_finish_seconds": 450
       }
@@ -1028,12 +1028,12 @@
         "p95_finish_seconds": 103
       }
     ],
-    "models_collecting_baseline_count": 22,
+    "models_collecting_baseline_count": 15,
     "refund_settlement": {
       "status": "verified",
       "window_days": 30,
-      "failed_jobs_30d": 24,
-      "auto_refunded_jobs_30d": 24,
+      "failed_jobs_30d": 23,
+      "auto_refunded_jobs_30d": 23,
       "auto_refund_rate_pct": 100,
       "policy_url": "https://modelpop.dev/refund-policy",
       "recent_anonymized_proofs": [

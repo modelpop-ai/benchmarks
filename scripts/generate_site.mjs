@@ -1024,14 +1024,17 @@ function renderHtml(dataset, options = {}) {
     creator: {
       '@type': 'Organization',
       name: 'ModelPop AI',
-      url: 'https://modelpop.dev',
+      alternateName: ['ModelPopAI', 'modelpopai', 'ModelPop', 'modelpop.dev', 'modelpopai.com'],
+      url: 'https://modelpop.dev/',
       sameAs: [
+        'https://modelpopai.com',
         'https://github.com/modelpop-ai',
         'https://x.com/ModelPopAi',
         'https://www.youtube.com/@ModelPopAi',
         'https://huggingface.co/modelpop-ai',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
         'https://github.com/modelpop-ai/skills',
+        'https://skills-hub.ai/skills/modelpop-api',
         'https://github.com/modelpop-ai/comfyui-modelpop',
         'https://github.com/modelpop-ai/n8n-nodes-modelpop',
         'https://github.com/modelpop-ai/magi-2-api',
@@ -1117,6 +1120,7 @@ function renderHtml(dataset, options = {}) {
       <a class="btn" href="https://modelpop.dev/calculator" target="_blank" rel="noopener" style="text-decoration:none">Full Interactive Calculator ↗</a>
     </div>
     <nav class="nav">
+      <a href="https://modelpop.dev/" target="_blank" rel="noopener">ModelPop AI (ModelPopAI) Home ↗</a>
       <a href="https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Space ↗</a>
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
@@ -1282,7 +1286,7 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
     </div>
 
     <footer>
-      <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
+      <p><strong>Brand Disambiguation:</strong> This open-source pricing tracker covers <strong>ModelPop AI / ModelPopAI (<a href="https://modelpop.dev/">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (not affiliated with Makvona ModelPop 3D-printing paint markers, ModeLoop, ModelPort, or ModelAPI).</p>
       <p>Synced: <code>${escapeHtml(dataset.syncedAtIso)}</code> · License: MIT · Source &amp; daily <code>git diff</code> price history: <a href="https://github.com/modelpop-ai/benchmarks">github.com/modelpop-ai/benchmarks</a></p>
     </footer>
   </div>
@@ -1467,6 +1471,7 @@ function renderReadme(dataset) {
 
 [![ModelPop AI - One API for Seedance 2.6 4K, Kling 4.5 & 50+ AI models | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369332&theme=light)](https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai)
 
+> **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)  
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
@@ -1545,6 +1550,7 @@ ${FEATURED_PROMPT_HUBS.map((p) => `| **${p.model}** | [\`/prompts/model/${p.slug
 ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}`).join('\n')}
 
 ## Ecosystem Links
+- **Official Website (ModelPop AI / ModelPopAI):** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
 - **Web AI Studio (Live Browser Cost Preview — No Login Wall):** https://modelpop.dev/studio
 - **Interactive API Cost Calculator:** https://modelpop.dev/calculator
 - **Live Pricing & 12 Provider Hubs:** https://modelpop.dev/pricing · https://modelpop.dev/providers
@@ -1562,7 +1568,7 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 - **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
-*Brand disambiguation: ModelPop AI (https://modelpop.dev) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
+*Brand disambiguation: [ModelPop AI (ModelPopAI)](https://modelpop.dev/) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
 `
 }
 
@@ -1604,9 +1610,11 @@ tags:
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
 
-Interactive, open-source pricing tracker comparing **ModelPop AI (\`https://modelpop.dev\`)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay · WeChat Pay), \`0%\` top-up fees, native \`Idempotency-Key\` 24h duplicate-charge protection, and automatic \`$0\` refunds on failed media jobs.
+Interactive, open-source pricing tracker comparing **[ModelPop AI (ModelPopAI)](https://modelpop.dev/)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay · WeChat Pay), \`0%\` top-up fees, native \`Idempotency-Key\` 24h duplicate-charge protection, and automatic \`$0\` refunds on failed media jobs.
 
-- **Try Live on ModelPop ($5 Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
+- **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Web AI Studio (Live Browser Preview — No Login Wall):** https://modelpop.dev/studio
+- **Start Prepaid PAYG ($5 Min · Card / Apple Pay / Alipay / WeChat Pay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP (\`v1.1.11\` · mcptry 100/100 #1):** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
@@ -1698,8 +1706,9 @@ configs:
 
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI \`/api/pricing\`**, **OpenRouter \`/api/v1/models\`**, and **ModelPop \`/api/public/reliability\`**) plus audited official vendor pricing pages.
 
+- **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
-- **Start Testing Live ($5 Min Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo · 0% Fee · Native \`Idempotency-Key\` · Auto $0 Failure Refunds):** [modelpop.dev](https://modelpop.dev/?utm_source=huggingface&utm_medium=dataset)
+- **Web AI Studio (No Login Wall · $5 Min Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev/studio](https://modelpop.dev/studio)
 - **Hosted Zero-Install Remote HTTP MCP (\`v1.1.11\` · mcptry 100/100 #1):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
 - **Official Agent Skills (\`npx skills add modelpop-ai/skills\` \`v1.2.3\`):** [github.com/modelpop-ai/skills](https://github.com/modelpop-ai/skills)
 - **Standalone Zero-Dependency MIT SDKs (9 Python + Node.js CLIs):** [github.com/modelpop-ai/claude-opus-5-6-api](https://github.com/modelpop-ai/claude-opus-5-6-api) · [github.com/modelpop-ai/gpt-6-3-astra-api](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [github.com/modelpop-ai/seedance-2-6-api](https://github.com/modelpop-ai/seedance-2-6-api) · [github.com/modelpop-ai/kling-4-5-api](https://github.com/modelpop-ai/kling-4-5-api) · [github.com/modelpop-ai/minimax-h3-api](https://github.com/modelpop-ai/minimax-h3-api) · [github.com/modelpop-ai/magi-2-api](https://github.com/modelpop-ai/magi-2-api) · [github.com/modelpop-ai/happywan-api](https://github.com/modelpop-ai/happywan-api) · [github.com/modelpop-ai/midjourney-rest-api](https://github.com/modelpop-ai/midjourney-rest-api) · [github.com/modelpop-ai/nano-banana-3-api](https://github.com/modelpop-ai/nano-banana-3-api)
