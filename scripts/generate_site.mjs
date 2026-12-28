@@ -1027,7 +1027,6 @@ function renderHtml(dataset, options = {}) {
       alternateName: ['ModelPopAI', 'modelpopai', 'ModelPop', 'modelpop.dev', 'modelpopai.com'],
       url: 'https://modelpop.dev/',
       sameAs: [
-        'https://modelpopai.com',
         'https://github.com/modelpop-ai',
         'https://x.com/ModelPopAi',
         'https://www.youtube.com/@ModelPopAi',
