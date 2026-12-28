@@ -1858,7 +1858,7 @@ function buildFlatMediaPriceFeed(liveCatalog, mpByName, syncedAtIso) {
     if (item.model === 'muse-video-2') {
       notesParts.push('Includes toggleable native audio + up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge')
     } else if (item.model === 'seedance-2.6') {
-      notesParts.push('4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included')
+      notesParts.push('4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included')
     } else if (item.model === 'kling-4.5-preview') {
       notesParts.push('Native 1080P 4-45s continuous shots with native stereo audio')
     } else if (item.model === 'midjourney-imagine') {

@@ -27,7 +27,7 @@
     "Enterprise Wire / USDC ($1,000+)"
   ],
   "priceCorrectionContact": "support@modelpop.dev",
-  "syncedAtIso": "2026-12-28T14:52:22.197Z",
+  "syncedAtIso": "2026-12-28T15:07:52.002Z",
   "counts": {
     "totalMediaModels": 32,
     "imageModels": 11,
@@ -825,7 +825,7 @@
       "billing_mode": "tiered_expr",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included",
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included",
       "tiers": [
         {
           "tier": "720p·none",
@@ -2094,7 +2094,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
@@ -2106,7 +2106,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
@@ -2118,7 +2118,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
@@ -2130,7 +2130,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
@@ -2142,7 +2142,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
@@ -2154,7 +2154,7 @@
       "unit": "per_second",
       "endpoint": "/v1/videos",
       "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
-      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+      "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
       "synced_date": "2026-12-28",
