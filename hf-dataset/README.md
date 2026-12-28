@@ -30,6 +30,7 @@ tags:
   - comfyui
   - litellm
   - n8n
+  - dify
 configs:
   - config_name: default
     data_files:
@@ -41,7 +42,8 @@ configs:
 
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI `/api/pricing`**, **OpenRouter `/api/v1/models`**, and **ModelPop `/api/public/reliability`**) plus audited official vendor pricing pages.
 
-- **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Official Website:** [modelpop.dev](https://modelpop.dev/)
+- **Public Collection (Space + Dataset):** [huggingface.co/collections/modelpop-ai](https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks)
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Web AI Studio (No Login Wall · $5 Min Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev/studio](https://modelpop.dev/studio)
 - **Hosted Zero-Install Remote HTTP MCP (`v1.1.11` · mcptry 100/100 #1):** `claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
@@ -51,6 +53,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` `v1.0.3` — Registered in ComfyUI Manager, 1-Click Install):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
 - **n8n Community Node (`n8n-nodes-modelpop@1.0.6` on npm — Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Dify Marketplace Plugin (`dify-plugin-modelpop` `v0.1.0` · PR `langgenius/dify-plugins#4588`):** [github.com/modelpop-ai/dify-plugin-modelpop](https://github.com/modelpop-ai/dify-plugin-modelpop)
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** [youtube.com/@ModelPopAi](https://www.youtube.com/@ModelPopAi)
 - **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily `git diff` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)
@@ -151,4 +154,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `$0.045/grid async · $0.18–$0.224/call sync` | No Discord required · V8.2 --hd 2K vs V7 unsupported flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-28T07:16:51.481Z` · Live Coverage: 57 ModelPop models + 23 matched 1:1 live OpenRouter LLMs (from 496 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-28T12:19:30.129Z` · Live Coverage: 57 ModelPop models + 23 matched 1:1 live OpenRouter LLMs (from 496 OpenRouter models) · License: MIT.*

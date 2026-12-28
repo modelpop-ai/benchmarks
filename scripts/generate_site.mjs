@@ -1031,11 +1031,13 @@ function renderHtml(dataset, options = {}) {
         'https://x.com/ModelPopAi',
         'https://www.youtube.com/@ModelPopAi',
         'https://huggingface.co/modelpop-ai',
+        'https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
         'https://github.com/modelpop-ai/skills',
         'https://skills-hub.ai/skills/modelpop-api',
         'https://github.com/modelpop-ai/comfyui-modelpop',
         'https://github.com/modelpop-ai/n8n-nodes-modelpop',
+        'https://github.com/modelpop-ai/dify-plugin-modelpop',
         'https://github.com/modelpop-ai/magi-2-api',
         'https://github.com/modelpop-ai/happywan-api',
         'https://github.com/modelpop-ai/midjourney-rest-api',
@@ -1119,7 +1121,8 @@ function renderHtml(dataset, options = {}) {
       <a class="btn" href="https://modelpop.dev/calculator" target="_blank" rel="noopener" style="text-decoration:none">Full Interactive Calculator ↗</a>
     </div>
     <nav class="nav">
-      <a href="https://modelpop.dev/" target="_blank" rel="noopener">ModelPop AI (ModelPopAI) Home ↗</a>
+      <a href="https://modelpop.dev/" target="_blank" rel="noopener">ModelPop AI Home ↗</a>
+      <a href="https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks" target="_blank" rel="noopener">Hugging Face Collection ↗</a>
       <a href="https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Space ↗</a>
       <a href="https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
       <a href="https://modelpop.dev/pricing" target="_blank" rel="noopener">ModelPop Live Catalog ↗</a>
@@ -1127,6 +1130,7 @@ function renderHtml(dataset, options = {}) {
       <a href="https://github.com/modelpop-ai/skills" target="_blank" rel="noopener">Agent Skills ↗</a>
       <a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener">ComfyUI Nodes ↗</a>
       <a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener">n8n Node &amp; Templates ↗</a>
+      <a href="https://github.com/modelpop-ai/dify-plugin-modelpop" target="_blank" rel="noopener">Dify Plugin ↗</a>
       <a href="https://github.com/modelpop-ai/seedance-2-6-api" target="_blank" rel="noopener">Seedance 2.6 SDK ↗</a>
       <a href="https://github.com/modelpop-ai/kling-4-5-api" target="_blank" rel="noopener">Kling 4.5 SDK ↗</a>
       <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Magi-2 SDK ↗</a>
@@ -1274,13 +1278,14 @@ MODELPOP_API_KEY=sk-your-key node scripts/run_benchmark.mjs --mode video --runs 
         <li><a href="https://github.com/modelpop-ai/skills" target="_blank" rel="noopener"><strong>Official Agent Skills (<code>npx skills add modelpop-ai/skills</code> · <code>v1.2.3</code>)</strong></a> — <span style="color:var(--muted)"><code>SKILL.md</code> integration rules for Claude Code, Cursor, Codex &amp; Antigravity covering live <code>/api/pricing</code> discovery, per-family video/image payloads, and <code>Idempotency-Key</code> retry protection.</span></li>
         <li><a href="https://github.com/modelpop-ai/comfyui-modelpop" target="_blank" rel="noopener"><strong>Official ComfyUI Custom Nodes (<code>comfyui-modelpop</code> <code>v1.0.3</code> — Registered in ComfyUI Manager)</strong></a> — <span style="color:var(--muted)">1-click install via official ComfyUI Manager; dynamic <code>/api/pricing</code> discovery, Meta Muse Video 2.0, Seedance 2.6 (4K &amp; Omni-Ref), Kling 4.5 Preview (45s 1080P), Magi-2, MiniMax-H3, GPT Image 2.6, Nano Banana 3, Seedream 5.5 &amp; Midjourney REST with <code>Idempotency-Key</code> and hardened SSRF/path controls.</span></li>
         <li><a href="https://github.com/modelpop-ai/n8n-nodes-modelpop" target="_blank" rel="noopener"><strong>n8n Community Node &amp; Workflow Templates (<code>n8n-nodes-modelpop@1.0.6</code>)</strong></a> — <span style="color:var(--muted)">Unified Video/Image/LLM node (Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 &amp; 21m async queue) with ready-to-import JSON templates (<code>Nano Banana Pro → MiniMax-H3</code> &amp; <code>GPT-6.3 Astra → GPT Image 2.6 Flare</code>).</span></li>
+        <li><a href="https://github.com/modelpop-ai/dify-plugin-modelpop" target="_blank" rel="noopener"><strong>Dify Marketplace Plugin (<code>dify-plugin-modelpop</code> <code>v0.1.0</code> · PR <code>langgenius/dify-plugins#4588</code>)</strong></a> — <span style="color:var(--muted)">Open-source MIT Dify tool plugin for live <code>/api/pricing</code> USD discovery, multi-model image generation/editing (native Dify file uploads), and async video generation with <code>Idempotency-Key</code>.</span></li>
         <li><a href="https://github.com/modelpop-ai/claude-opus-5-6-api" target="_blank" rel="noopener"><strong>9 Standalone Zero-Dependency MIT SDKs (<code>claude-opus-5-6-api</code>, <code>gpt-6-3-astra-api</code>, <code>seedance-2-6-api</code>, <code>kling-4-5-api</code>, <code>minimax-h3-api</code>, <code>magi-2-api</code>, <code>happywan-api</code>, <code>midjourney-rest-api</code>, <code>nano-banana-3-api</code>)</strong></a> — <span style="color:var(--muted)">Zero-dependency MIT Python &amp; Node.js CLIs for <a href="https://github.com/modelpop-ai/claude-opus-5-6-api" target="_blank" rel="noopener">Claude Opus 5.6</a> (<code>$1.25/$6.25</code>, -69%, 1M ctx, adaptive thinking), <a href="https://github.com/modelpop-ai/gpt-6-3-astra-api" target="_blank" rel="noopener">GPT-6.3 Astra</a> (<code>$1.80/$9.00</code>, -77.5%, flat 1.05M), <a href="https://github.com/modelpop-ai/seedance-2-6-api" target="_blank" rel="noopener">ByteDance Seedance 2.6 &amp; 2.6-Flash</a> (native 4K <code>$0.719/s</code>, 3-tier redundancy, flat Omni-Ref <code>video_urls</code>), <a href="https://github.com/modelpop-ai/kling-4-5-api" target="_blank" rel="noopener">Kling 4.5 Preview</a> (4–45s 1080P + stereo audio, <code>$0.149/s</code>, 2-tier redundancy), <a href="https://github.com/modelpop-ai/minimax-h3-api" target="_blank" rel="noopener">MiniMax-H3</a> (<code>$0.037–$0.061/s</code>, 9 free ref imgs), <a href="https://github.com/modelpop-ai/magi-2-api" target="_blank" rel="noopener">Sand AI Magi-2</a> (<code>$0.072/s</code>), <a href="https://github.com/modelpop-ai/happywan-api" target="_blank" rel="noopener">Alibaba HappyWan / Wan 4</a> (<code>$0.028/s</code>), <a href="https://github.com/modelpop-ai/midjourney-rest-api" target="_blank" rel="noopener">Midjourney REST</a> (no Discord, <code>$0.045/grid</code>), and <a href="https://github.com/modelpop-ai/nano-banana-3-api" target="_blank" rel="noopener">Google Nano Banana 3</a> (1K/2K <code>$0.019</code> · 4K <code>$0.024</code>, 14-ref edits) with <code>Idempotency-Key</code> and strict timeout/auth guards.</span></li>
         <li><a href="https://www.producthunt.com/products/modelpop-ai?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-modelpop-ai" target="_blank" rel="noopener"><strong>Live on Product Hunt (<code>producthunt.com/products/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Launching live with ${dataset.liveCatalog.length} frontier video, image &amp; coding models (incl. Day-1 Meta Muse Video 2.0, Claude Fable 5.2, Opus 5.6 &amp; Sonnet 5.6) behind one key.</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener"><strong>ModelPop AI MCP Server (Hosted Remote HTTP <code>https://modelpop.dev/mcp</code> <code>v1.1.11</code> &amp; Local Stdio)</strong></a> — <span style="color:var(--muted)">Zero-install Streamable HTTP MCP (<strong><a href="https://mcptry.com/servers/io.github.modelpop-ai/modelpop-mcp-server" target="_blank" rel="noopener">mcptry 100/100, #1 in Design &amp; Creative</a></strong>) + Official MCP Registry &amp; Glama-listed stdio package for Claude Code, Cursor, and Windsurf.</span></li>
         <li><a href="https://github.com/BerriAI/litellm/pull/57040" target="_blank" rel="noopener"><strong>LiteLLM Integration (Open PR <code>BerriAI/litellm#57040</code>)</strong></a> — <span style="color:var(--muted)">Usable today via LiteLLM's OpenAI-compatible <code>openai/&lt;model&gt;</code> prefix with <code>api_base="https://modelpop.dev/v1"</code>; native provider PR currently open for review.</span></li>
         <li><a href="https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters" target="_blank" rel="noopener"><strong>1-Line <code>fal.subscribe()</code> &amp; <code>replicate.run()</code> Drop-In Adapters</strong></a> — <span style="color:var(--muted)">Migrate existing JS/Python media pipelines without rewriting async polling loops.</span></li>
         <li><a href="https://www.youtube.com/@ModelPopAi" target="_blank" rel="noopener"><strong>YouTube Side-by-Side Model Benchmarks (<code>@ModelPopAi</code>)</strong></a> — <span style="color:var(--muted)">Real wallet-cost &amp; output comparisons across Seedance 2.5, Wan 4, MiniMax-H3, Grok 1.5, GPT-6.3 Astra, Claude Opus 5.5 &amp; Gemini 4.</span></li>
-        <li><a href="https://huggingface.co/modelpop-ai" target="_blank" rel="noopener"><strong>Hugging Face Organization (<code>huggingface.co/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Daily auto-synced DR 90+ Pricing Tracker Space &amp; Parquet/CSV Dataset.</span></li>
+        <li><a href="https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks" target="_blank" rel="noopener"><strong>Hugging Face Public Collection (<code>huggingface.co/modelpop-ai</code>)</strong></a> — <span style="color:var(--muted)">Daily auto-synced DR 90+ Pricing Tracker Space &amp; Parquet/CSV Dataset in one public collection.</span></li>
       </ul>
     </div>
 
@@ -1470,8 +1475,9 @@ function renderReadme(dataset) {
 
 [![ModelPop AI - One API for Seedance 2.6 4K, Kling 4.5 & 50+ AI models | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369332&theme=light)](https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai)
 
-> **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)  
+> **Official Website:** [ModelPop AI](https://modelpop.dev/)  
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Hugging Face Public Collection (DR 90+):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks  
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
@@ -1549,7 +1555,7 @@ ${FEATURED_PROMPT_HUBS.map((p) => `| **${p.model}** | [\`/prompts/model/${p.slug
 ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}`).join('\n')}
 
 ## Ecosystem Links
-- **Official Website (ModelPop AI / ModelPopAI):** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Official Website:** https://modelpop.dev/
 - **Web AI Studio (Live Browser Cost Preview — No Login Wall):** https://modelpop.dev/studio
 - **Interactive API Cost Calculator:** https://modelpop.dev/calculator
 - **Live Pricing & 12 Provider Hubs:** https://modelpop.dev/pricing · https://modelpop.dev/providers
@@ -1562,12 +1568,13 @@ ${FEATURED_DEEP_GUIDES.map((g) => `- **[${g.title}](${g.url})** — ${g.summary}
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\` \`v1.0.3\` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node (\`n8n-nodes-modelpop@1.0.6\` on npm — Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Dify Marketplace Plugin (\`dify-plugin-modelpop\` \`v0.1.0\` · PR \`langgenius/dify-plugins#4588\`):** https://github.com/modelpop-ai/dify-plugin-modelpop
 - **1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
 - **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** https://www.youtube.com/@ModelPopAi
-- **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
+- **Hugging Face Public Collection (Space + Dataset):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
-*Brand disambiguation: [ModelPop AI (ModelPopAI)](https://modelpop.dev/) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
+*Brand disambiguation: [modelpop.dev](https://modelpop.dev/) (ModelPop AI) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
 `
 }
 
@@ -1605,15 +1612,17 @@ tags:
   - comfyui
   - litellm
   - n8n
+  - dify
 ---
 
 # 2026 Multimodal AI API Pricing Tracker (Daily Live Sync)
 
-Interactive, open-source pricing tracker comparing **[ModelPop AI (ModelPopAI)](https://modelpop.dev/)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay · WeChat Pay), \`0%\` top-up fees, native \`Idempotency-Key\` 24h duplicate-charge protection, and automatic \`$0\` refunds on failed media jobs.
+Interactive, open-source pricing tracker comparing **[ModelPop AI](https://modelpop.dev/)** live USD pricing against live **OpenRouter API (\`/api/v1/models\`, incl. 5.5% credit fee)**, **Google / OpenAI / Anthropic / Alibaba / BytePlus official APIs**, **WaveSpeedAI**, **Kie.ai**, and **fal.ai** — showing **32%–90% verified unit-cost savings**, \`$5\` minimum prepaid packs (Card · Apple Pay · Google Pay · Alipay · WeChat Pay), \`0%\` top-up fees, native \`Idempotency-Key\` 24h duplicate-charge protection, and automatic \`$0\` refunds on failed media jobs.
 
-- **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Official Website:** https://modelpop.dev/
 - **Web AI Studio (Live Browser Preview — No Login Wall):** https://modelpop.dev/studio
 - **Start Prepaid PAYG ($5 Min · Card / Apple Pay / Alipay / WeChat Pay · $0/mo):** https://modelpop.dev/sign-up?utm_source=huggingface&utm_medium=space
+- **Public Collection (Space + Dataset):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks
 - **Companion Dataset (Parquet / CSV / JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026
 - **Open Source Repo & Daily \`git diff\` History:** https://github.com/modelpop-ai/benchmarks
 - **Hosted Zero-Install Remote HTTP MCP (\`v1.1.11\` · mcptry 100/100 #1):** \`https://modelpop.dev/mcp\` (Local stdio repo: https://github.com/modelpop-ai/modelpop-mcp-server)
@@ -1623,6 +1632,7 @@ Interactive, open-source pricing tracker comparing **[ModelPop AI (ModelPopAI)](
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\` \`v1.0.3\` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node (\`n8n-nodes-modelpop@1.0.6\` on npm — Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Dify Marketplace Plugin (\`dify-plugin-modelpop\` \`v0.1.0\` · PR \`langgenius/dify-plugins#4588\`):** https://github.com/modelpop-ai/dify-plugin-modelpop
 - **Live 30-Day Delivery & $0 Refund Proof:** https://modelpop.dev/api/public/reliability
 - **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** https://www.youtube.com/@ModelPopAi
 - **Last Daily Sync:** \`${dataset.syncedAtIso}\`
@@ -1694,6 +1704,7 @@ tags:
   - comfyui
   - litellm
   - n8n
+  - dify
 configs:
   - config_name: default
     data_files:
@@ -1705,7 +1716,8 @@ configs:
 
 Open-source, reproducible daily CSV & JSON dataset comparing real developer API costs across frontier **Video**, **Image**, and **Coding LLM** models — generated automatically from live zero-auth public endpoints (**ModelPop AI \`/api/pricing\`**, **OpenRouter \`/api/v1/models\`**, and **ModelPop \`/api/public/reliability\`**) plus audited official vendor pricing pages.
 
-- **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Official Website:** [modelpop.dev](https://modelpop.dev/)
+- **Public Collection (Space + Dataset):** [huggingface.co/collections/modelpop-ai](https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks)
 - **Interactive Pricing Tracker Space:** [huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 - **Web AI Studio (No Login Wall · $5 Min Prepaid · Card / Apple Pay / Alipay / WeChat Pay · $0/mo · 0% Fee · Auto $0 Failure Refunds):** [modelpop.dev/studio](https://modelpop.dev/studio)
 - **Hosted Zero-Install Remote HTTP MCP (\`v1.1.11\` · mcptry 100/100 #1):** \`claude mcp add --transport http modelpop https://modelpop.dev/mcp --header "Authorization: Bearer $MODELPOP_API_KEY"\` (Local stdio repo: [github.com/modelpop-ai/modelpop-mcp-server](https://github.com/modelpop-ai/modelpop-mcp-server))
@@ -1715,6 +1727,7 @@ Open-source, reproducible daily CSV & JSON dataset comparing real developer API 
 - **Official ComfyUI Custom Nodes (\`comfyui-modelpop\` \`v1.0.3\` — Registered in ComfyUI Manager, 1-Click Install):** [github.com/modelpop-ai/comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop)
 - **LiteLLM Integration (Open PR \`BerriAI/litellm#57040\` — usable today via OpenAI-compatible \`base_url\`):** [github.com/BerriAI/litellm/pull/57040](https://github.com/BerriAI/litellm/pull/57040)
 - **n8n Community Node (\`n8n-nodes-modelpop@1.0.6\` on npm — Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** [github.com/modelpop-ai/n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Dify Marketplace Plugin (\`dify-plugin-modelpop\` \`v0.1.0\` · PR \`langgenius/dify-plugins#4588\`):** [github.com/modelpop-ai/dify-plugin-modelpop](https://github.com/modelpop-ai/dify-plugin-modelpop)
 - **Side-by-Side Video & Coding Benchmarks (YouTube \`@ModelPopAi\`):** [youtube.com/@ModelPopAi](https://www.youtube.com/@ModelPopAi)
 - **Live 30-Day Delivery & $0 Refund Proof:** [modelpop.dev/api/public/reliability](https://modelpop.dev/api/public/reliability)
 - **Source Code & Daily \`git diff\` History:** [github.com/modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks)

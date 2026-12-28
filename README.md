@@ -2,8 +2,9 @@
 
 [![ModelPop AI - One API for Seedance 2.6 4K, Kling 4.5 & 50+ AI models | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369332&theme=light)](https://www.producthunt.com/products/modelpop-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelpop-ai)
 
-> **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)  
+> **Official Website:** [ModelPop AI](https://modelpop.dev/)  
 > **Interactive Dashboard & Calculator:** https://modelpop-ai.github.io/benchmarks/  
+> **Hugging Face Public Collection (DR 90+):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks  
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Machine-Readable Daily Snapshots:** [`pricing-snapshot.json`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [`pricing-table.csv`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [`benchmarks.json`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
@@ -172,7 +173,7 @@ Every hub below ships real playable demos or outputs, exact live USD pricing, ha
 - **[Why AI Video SaaS Should Avoid Monthly Credit Subscriptions (2026)](https://modelpop.dev/blog/why-ai-video-saas-should-avoid-monthly-credit-subscriptions-2026)** — Expiring credit-pack breakage vs pay-as-you-go USD billing with $0 failure refunds
 
 ## Ecosystem Links
-- **Official Website (ModelPop AI / ModelPopAI):** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- **Official Website:** https://modelpop.dev/
 - **Web AI Studio (Live Browser Cost Preview — No Login Wall):** https://modelpop.dev/studio
 - **Interactive API Cost Calculator:** https://modelpop.dev/calculator
 - **Live Pricing & 12 Provider Hubs:** https://modelpop.dev/pricing · https://modelpop.dev/providers
@@ -185,9 +186,10 @@ Every hub below ships real playable demos or outputs, exact live USD pricing, ha
 - **Official ComfyUI Custom Nodes (`comfyui-modelpop` `v1.0.3` — Registered in ComfyUI Manager, 1-Click Install):** https://github.com/modelpop-ai/comfyui-modelpop
 - **LiteLLM Integration (Open PR `BerriAI/litellm#57040` — usable today via OpenAI-compatible `base_url`):** https://github.com/BerriAI/litellm/pull/57040
 - **n8n Community Node (`n8n-nodes-modelpop@1.0.6` on npm — Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, Magi-2 & 21m async queue):** https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Dify Marketplace Plugin (`dify-plugin-modelpop` `v0.1.0` · PR `langgenius/dify-plugins#4588`):** https://github.com/modelpop-ai/dify-plugin-modelpop
 - **1-Line `fal.subscribe()` & `replicate.run()` Adapters:** https://github.com/modelpop-ai/modelpop-examples/tree/main/adapters
 - **Side-by-Side Video & Coding Benchmarks (YouTube `@ModelPopAi`):** https://www.youtube.com/@ModelPopAi
-- **Hugging Face Organization (Daily Mirror):** https://huggingface.co/modelpop-ai
+- **Hugging Face Public Collection (Space + Dataset):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks
 - **Pricing & Routing Transparency Guide:** https://modelpop.dev/blog/why-modelpop-ai-is-cheaper-pricing-and-routing-transparency
 
-*Brand disambiguation: [ModelPop AI (ModelPopAI)](https://modelpop.dev/) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
+*Brand disambiguation: [modelpop.dev](https://modelpop.dev/) (ModelPop AI) is an independent unified multimodal AI API gateway and is not affiliated with Makvona ModelPop (3D-printing paint markers), ModeLoop, ModelPort, or ModelAPI.*
