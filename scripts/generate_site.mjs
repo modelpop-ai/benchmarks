@@ -1143,6 +1143,8 @@ function renderHtml(dataset, options = {}) {
       <a href="https://modelpop-ai.github.io/status/" target="_blank" rel="noopener">90-Day Independent Monitor ↗</a>
       <a href="./pricing-snapshot.json">pricing-snapshot.json</a>
       <a href="./pricing-table.csv">pricing-table.csv</a>
+      <a href="./media-prices-flat.json">media-prices-flat.json</a>
+      <a href="./media-prices-flat.csv">media-prices-flat.csv</a>
       <a href="https://github.com/modelpop-ai/benchmarks" target="_blank" rel="noopener">GitHub Source &amp; Diff History ↗</a>
     </nav>
 
@@ -1480,7 +1482,7 @@ function renderReadme(dataset) {
 > **Hugging Face Public Collection (DR 90+):** https://huggingface.co/collections/modelpop-ai/modelpop-ai-multimodal-ai-api-pricing-and-benchmarks  
 > **Hugging Face Space (DR 90+ Mirror):** https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026  
 > **Hugging Face Dataset (CSV/JSON):** https://huggingface.co/datasets/modelpop-ai/multimodal-ai-api-pricing-2026  
-> **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
+> **Machine-Readable Daily Snapshots:** [\`pricing-snapshot.json\`](https://modelpop-ai.github.io/benchmarks/pricing-snapshot.json) · [\`pricing-table.csv\`](https://modelpop-ai.github.io/benchmarks/pricing-table.csv) · [\`media-prices-flat.json\`](https://modelpop-ai.github.io/benchmarks/media-prices-flat.json) · [\`media-prices-flat.csv\`](https://modelpop-ai.github.io/benchmarks/media-prices-flat.csv) · [\`benchmarks.json\`](https://modelpop-ai.github.io/benchmarks/benchmarks.json)  
 > **Hosted Zero-Install Remote HTTP MCP (\`v1.1.11\` · [mcptry 100/100, #1 Design & Creative](https://mcptry.com/servers/io.github.modelpop-ai/modelpop-mcp-server)):** \`https://modelpop.dev/mcp\` ([\`/.well-known/mcp.json\`](https://modelpop.dev/.well-known/mcp.json))  
 > **Standalone Zero-Dependency MIT SDKs (9):** [\`claude-opus-5-6-api\`](https://github.com/modelpop-ai/claude-opus-5-6-api) · [\`gpt-6-3-astra-api\`](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [\`seedance-2-6-api\`](https://github.com/modelpop-ai/seedance-2-6-api) · [\`kling-4-5-api\`](https://github.com/modelpop-ai/kling-4-5-api) · [\`minimax-h3-api\`](https://github.com/modelpop-ai/minimax-h3-api) · [\`magi-2-api\`](https://github.com/modelpop-ai/magi-2-api) · [\`happywan-api\`](https://github.com/modelpop-ai/happywan-api) · [\`midjourney-rest-api\`](https://github.com/modelpop-ai/midjourney-rest-api) · [\`nano-banana-3-api\`](https://github.com/modelpop-ai/nano-banana-3-api)  
 > **Flagship Comparison Guide:** [Seedance 2.6 vs Kling 4.5 Preview API Pricing (2026)](https://modelpop.dev/blog/seedance-2-6-vs-kling-4-5-api-pricing-guide-2026)  
@@ -1819,6 +1821,160 @@ function resolveCanonicalEndpoints(raw, fallbackEndpoint) {
   return fb || '/v1/chat/completions'
 }
 
+function buildFlatMediaPriceFeed(liveCatalog, mpByName, syncedAtIso) {
+  const day = syncedAtIso.slice(0, 10)
+  const mediaItems = liveCatalog.filter((x) => x.modality === 'Image' || x.modality === 'Video')
+  const tiers = []
+  const modelsSummary = []
+
+  const unitMap = (rawUnit) => {
+    const u = rawUnit.trim().toLowerCase()
+    if (u === 's' || u === 'sec' || u === 'second') return 'per_second'
+    if (u === 'img' || u === 'image') return 'per_image'
+    if (u === 'grid') return 'per_4_image_grid'
+    if (u === '1m tokens' || u === '1m video tokens') return 'per_1m_video_tokens'
+    throw new Error('Unexpected media price unit: ' + rawUnit)
+  }
+
+  for (const item of mediaItems) {
+    const raw = mpByName.get(item.model)
+    const expr = String(raw?.billing_expr || '')
+    const parts = String(item.sellingPrice || '')
+      .split(';')
+      .map((x) => x.trim())
+      .filter(Boolean)
+    if (parts.length === 0) {
+      throw new Error('Empty sellingPrice for media model: ' + item.model)
+    }
+
+    const notesParts = []
+    if (/input_video_seconds/.test(expr) && !/input_video_seconds"\)\s*\*\s*0(?![0-9.])/.test(expr)) {
+      notesParts.push('Reference/input video seconds billed at same per-second rate as output')
+    }
+    if (/extra_input_images"\)\s*\*\s*([0-9.]+)/.test(expr)) {
+      const m = expr.match(/extra_input_images"\)\s*\*\s*([0-9.]+)/)
+      if (m && Number(m[1]) > 0) notesParts.push('Extra reference images +$' + m[1] + '/img')
+    }
+    if (item.model === 'muse-video-2') {
+      notesParts.push('Includes toggleable native audio + up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge')
+    } else if (item.model === 'seedance-2.6') {
+      notesParts.push('4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included')
+    } else if (item.model === 'kling-4.5-preview') {
+      notesParts.push('Native 1080P 4-45s continuous shots with native stereo audio')
+    } else if (item.model === 'midjourney-imagine') {
+      notesParts.push('Async 4-image grid without Discord')
+    }
+    const notes = notesParts.join('; ')
+    const pricingPageUrl = 'https://modelpop.dev/pricing/' + encodeURIComponent(item.model)
+    const modelTiers = []
+
+    for (const seg of parts) {
+      const m = seg.match(/^(.+?)\s+\$([0-9]+(?:\.[0-9]+)?)\/(.+)$/)
+      if (!m) {
+        throw new Error('Could not parse media tier segment for ' + item.model + ': ' + seg)
+      }
+      const tierLabel = m[1].trim()
+      const usdPrice = Number(m[2])
+      const unit = unitMap(m[3])
+      if (!Number.isFinite(usdPrice) || usdPrice <= 0) {
+        throw new Error('Invalid USD price for ' + item.model + ' ' + tierLabel + ': ' + m[2])
+      }
+      const row = {
+        synced_date: day,
+        modality: item.modality.toLowerCase(),
+        model_id: item.model,
+        provider: item.provider || '',
+        tier: tierLabel,
+        usd_price: usdPrice,
+        unit,
+        endpoint: item.endpoints || '',
+        pricing_page_url: pricingPageUrl,
+        notes,
+      }
+      tiers.push(row)
+      modelTiers.push({ tier: tierLabel, usd_price: usdPrice, unit })
+    }
+
+    modelsSummary.push({
+      model_id: item.model,
+      modality: item.modality.toLowerCase(),
+      provider: item.provider || '',
+      billing_mode: raw?.billing_mode || 'tiered_expr',
+      endpoint: item.endpoints || '',
+      pricing_page_url: pricingPageUrl,
+      notes,
+      tiers: modelTiers,
+    })
+  }
+
+  const imageModelsCount = modelsSummary.filter((m) => m.modality === 'image').length
+  const videoModelsCount = modelsSummary.filter((m) => m.modality === 'video').length
+
+  const jsonPayload = {
+    schemaVersion: 1,
+    provider: 'ModelPop AI',
+    website: 'https://modelpop.dev/',
+    pricingPage: 'https://modelpop.dev/pricing',
+    pricingApi: 'https://modelpop.dev/api/pricing',
+    pricingApiNote:
+      'ModelPop AI uses billing_mode="tiered_expr" across all models, so the legacy New-API model_price field is 0 by design. Read exact enabled per-tier USD rates from this daily-synced flat feed, /llms.txt, or billing_expr in /api/pricing.',
+    currency: 'USD',
+    topUpFeePct: 0,
+    minPrepaidUsd: 5,
+    freeCreditsForNewUsers: false,
+    failedJobRefundPolicy: 'Automatic $0 charge / full quota release on failed image and async video jobs',
+    paymentMethods: [
+      'Visa',
+      'Mastercard',
+      'AMEX',
+      'JCB',
+      'Apple Pay',
+      'Google Pay',
+      'Alipay',
+      'WeChat Pay',
+      'PayPay',
+      'KakaoPay',
+      'Naver Pay',
+      'Pix',
+      'Mercado Pago',
+      'Enterprise Wire / USDC ($1,000+)',
+    ],
+    priceCorrectionContact: 'support@modelpop.dev',
+    syncedAtIso,
+    counts: {
+      totalMediaModels: modelsSummary.length,
+      imageModels: imageModelsCount,
+      videoModels: videoModelsCount,
+      totalEnabledTiers: tiers.length,
+    },
+    models: modelsSummary,
+    tiers,
+  }
+
+  const headers = [
+    'synced_date',
+    'modality',
+    'model_id',
+    'provider',
+    'tier',
+    'usd_price',
+    'unit',
+    'endpoint',
+    'pricing_page_url',
+    'notes',
+  ]
+  const csvEsc = (v) => {
+    const str = String(v ?? '')
+    return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str
+  }
+  const csvLines = [headers.join(','), ...tiers.map((r) => headers.map((k) => csvEsc(r[k])).join(','))]
+  return {
+    jsonStr: JSON.stringify(jsonPayload, null, 2),
+    csvStr: csvLines.join('\n') + '\n',
+    counts: jsonPayload.counts,
+  }
+}
+
 async function main() {
   fs.mkdirSync(DOCS_DIR, { recursive: true })
   fs.mkdirSync(HF_SPACE_DIR, { recursive: true })
@@ -1903,6 +2059,7 @@ async function main() {
   }
 
   const csvText = renderCsv(dataset)
+  const flatMediaFeed = buildFlatMediaPriceFeed(liveCatalog, mpByName, syncedAtIso)
   const snapshotStr = JSON.stringify(pricingSnapshot, null, 2)
   const benchStr = JSON.stringify(dataset, null, 2)
   const ghHtml = renderHtml(dataset, { isHfSpace: false })
@@ -1913,6 +2070,8 @@ async function main() {
   fs.writeFileSync(path.join(DOCS_DIR, 'benchmarks.json'), benchStr)
   fs.writeFileSync(path.join(DOCS_DIR, 'pricing-snapshot.json'), snapshotStr)
   fs.writeFileSync(path.join(DOCS_DIR, 'pricing-table.csv'), csvText)
+  fs.writeFileSync(path.join(DOCS_DIR, 'media-prices-flat.json'), flatMediaFeed.jsonStr)
+  fs.writeFileSync(path.join(DOCS_DIR, 'media-prices-flat.csv'), flatMediaFeed.csvStr)
   fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), ghHtml)
   fs.writeFileSync(path.join(ROOT, 'README.md'), readmeStr)
 
@@ -1928,7 +2087,7 @@ async function main() {
   fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-snapshot.json'), snapshotStr)
 
   console.log(
-    `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} media_rows=${MARKET_COST_COMPARISONS.length}`
+    `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} media_rows=${MARKET_COST_COMPARISONS.length} flat_media_models=${flatMediaFeed.counts.totalMediaModels} flat_media_tiers=${flatMediaFeed.counts.totalEnabledTiers}`
   )
 }
 

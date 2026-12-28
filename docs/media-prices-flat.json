@@ -1,0 +1,2280 @@
+{
+  "schemaVersion": 1,
+  "provider": "ModelPop AI",
+  "website": "https://modelpop.dev/",
+  "pricingPage": "https://modelpop.dev/pricing",
+  "pricingApi": "https://modelpop.dev/api/pricing",
+  "pricingApiNote": "ModelPop AI uses billing_mode=\"tiered_expr\" across all models, so the legacy New-API model_price field is 0 by design. Read exact enabled per-tier USD rates from this daily-synced flat feed, /llms.txt, or billing_expr in /api/pricing.",
+  "currency": "USD",
+  "topUpFeePct": 0,
+  "minPrepaidUsd": 5,
+  "freeCreditsForNewUsers": false,
+  "failedJobRefundPolicy": "Automatic $0 charge / full quota release on failed image and async video jobs",
+  "paymentMethods": [
+    "Visa",
+    "Mastercard",
+    "AMEX",
+    "JCB",
+    "Apple Pay",
+    "Google Pay",
+    "Alipay",
+    "WeChat Pay",
+    "PayPay",
+    "KakaoPay",
+    "Naver Pay",
+    "Pix",
+    "Mercado Pago",
+    "Enterprise Wire / USDC ($1,000+)"
+  ],
+  "priceCorrectionContact": "support@modelpop.dev",
+  "syncedAtIso": "2026-12-28T14:51:17.692Z",
+  "counts": {
+    "totalMediaModels": 32,
+    "imageModels": 11,
+    "videoModels": 21,
+    "totalEnabledTiers": 111
+  },
+  "models": [
+    {
+      "model_id": "gpt-image-2.5-sunburst",
+      "modality": "image",
+      "provider": "OpenAI",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.5-sunburst",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.012,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.012,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.016,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "gpt-image-2.6-flare",
+      "modality": "image",
+      "provider": "OpenAI",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-flare",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.011,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.011,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.015,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "gpt-image-2.6-sunburst",
+      "modality": "image",
+      "provider": "OpenAI",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.012,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.012,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.016,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "midjourney-imagine",
+      "modality": "image",
+      "provider": "Midjourney",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine",
+      "notes": "Async 4-image grid without Discord",
+      "tiers": [
+        {
+          "tier": "4-image grid",
+          "usd_price": 0.045,
+          "unit": "per_4_image_grid"
+        }
+      ]
+    },
+    {
+      "model_id": "midjourney-imagine-v7",
+      "modality": "image",
+      "provider": "Midjourney",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v7",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.045,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "midjourney-imagine-v8.2",
+      "modality": "image",
+      "provider": "Midjourney",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v8.2",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.045,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.056,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "nano-banana-2.1",
+      "modality": "image",
+      "provider": "NanoBanana",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-2.1",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.018,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.018,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.022,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "nano-banana-3",
+      "modality": "image",
+      "provider": "NanoBanana",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations + /v1/images/edits",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-3",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.019,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.019,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.024,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "nano-banana-pro",
+      "modality": "image",
+      "provider": "NanoBanana",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-pro",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1K",
+          "usd_price": 0.024,
+          "unit": "per_image"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.027,
+          "unit": "per_image"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.0295,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "Seedream5.0pro",
+      "modality": "image",
+      "provider": "Doubao",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.0pro",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "≤1.5K",
+          "usd_price": 0.029,
+          "unit": "per_image"
+        },
+        {
+          "tier": ">1.5K (2K)",
+          "usd_price": 0.058,
+          "unit": "per_image"
+        },
+        {
+          "tier": "input_image",
+          "usd_price": 0.002,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "Seedream5.5",
+      "modality": "image",
+      "provider": "Doubao",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.5",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "≤1.5K",
+          "usd_price": 0.017,
+          "unit": "per_image"
+        },
+        {
+          "tier": ">1.5K (2K)",
+          "usd_price": 0.029,
+          "unit": "per_image"
+        },
+        {
+          "tier": "input_image",
+          "usd_price": 0.0068,
+          "unit": "per_image"
+        }
+      ]
+    },
+    {
+      "model_id": "grok-imagine-video-1.5",
+      "modality": "video",
+      "provider": "X",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/grok-imagine-video-1.5",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p",
+          "usd_price": 0.029,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720p",
+          "usd_price": 0.049,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080p",
+          "usd_price": 0.088,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "happywan",
+      "modality": "video",
+      "provider": "Alibaba",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/happywan",
+      "notes": "Reference/input video seconds billed at same per-second rate as output",
+      "tiers": [
+        {
+          "tier": "480P",
+          "usd_price": 0.028,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720P",
+          "usd_price": 0.056,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080P",
+          "usd_price": 0.112,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "kling-4.5-preview",
+      "modality": "video",
+      "provider": "Kling AI",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/kling-4.5-preview",
+      "notes": "Native 1080P 4-45s continuous shots with native stereo audio",
+      "tiers": [
+        {
+          "tier": "1080P",
+          "usd_price": 0.149,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "magi-2",
+      "modality": "video",
+      "provider": "Sand AI",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/magi-2",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "1080P",
+          "usd_price": 0.072,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "MiniMax-H3",
+      "modality": "video",
+      "provider": "MiniMax",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "768P",
+          "usd_price": 0.037,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080P",
+          "usd_price": 0.049,
+          "unit": "per_second"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.061,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "MiniMax-H3-Max",
+      "modality": "video",
+      "provider": "MiniMax",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3-Max",
+      "notes": "Extra reference images +$0.032/img",
+      "tiers": [
+        {
+          "tier": "768P",
+          "usd_price": 0.076,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080P",
+          "usd_price": 0.098,
+          "unit": "per_second"
+        },
+        {
+          "tier": "2K",
+          "usd_price": 0.12,
+          "unit": "per_second"
+        },
+        {
+          "tier": "4K",
+          "usd_price": 0.144,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "muse-video-2",
+      "modality": "video",
+      "provider": "Meta",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/muse-video-2",
+      "notes": "Includes toggleable native audio + up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge",
+      "tiers": [
+        {
+          "tier": "720P",
+          "usd_price": 0.032,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 5.5,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 3.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 5.5,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 3.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 6.05,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 3.7,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0-cn",
+      "modality": "video",
+      "provider": "Seedance-cn",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 5.58,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 3.39,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 5.56,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 3.43,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 6.13,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 3.74,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "4k·none",
+          "usd_price": 3.19,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "4k·video",
+          "usd_price": 1.9,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0-fast",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 3.95,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 2.35,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 3.95,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 2.35,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0-fast-cn",
+      "modality": "video",
+      "provider": "Seedance-cn",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 3.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 2,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 3.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 2,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0-mini",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 2.25,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 1.35,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 2.25,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 1.35,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.0-mini-cn",
+      "modality": "video",
+      "provider": "Seedance-cn",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 1.8,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 1.1,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 1.8,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 1.1,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.5",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 8.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 5,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 8.4,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 5,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 9.2,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 5.5,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.5-cn",
+      "modality": "video",
+      "provider": "Seedance-cn",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 7.2,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 4.3,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 7.2,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 4.3,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 7.9,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 4.75,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "4k·none",
+          "usd_price": 3.2,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "4k·video",
+          "usd_price": 1.95,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.5-flash",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 6.8,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 5.5,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 3.4,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.5-flash-cn",
+      "modality": "video",
+      "provider": "Seedance-cn",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480p·none",
+          "usd_price": 5.75,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "480p·video",
+          "usd_price": 3.55,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·none",
+          "usd_price": 5.75,
+          "unit": "per_1m_video_tokens"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 3.55,
+          "unit": "per_1m_video_tokens"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.6",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included",
+      "tiers": [
+        {
+          "tier": "720p·none",
+          "usd_price": 0.189,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 0.319,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 0.429,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 0.699,
+          "unit": "per_second"
+        },
+        {
+          "tier": "4k·none",
+          "usd_price": 0.719,
+          "unit": "per_second"
+        },
+        {
+          "tier": "4k·video",
+          "usd_price": 1.29,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "seedance-2.6-flash",
+      "modality": "video",
+      "provider": "Seedance",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6-flash",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "720p·none",
+          "usd_price": 0.119,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720p·video",
+          "usd_price": 0.199,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080p·none",
+          "usd_price": 0.269,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080p·video",
+          "usd_price": 0.449,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "wan3.0-video",
+      "modality": "video",
+      "provider": "Alibaba",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480P",
+          "usd_price": 0.029,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720P",
+          "usd_price": 0.058,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080P",
+          "usd_price": 0.116,
+          "unit": "per_second"
+        }
+      ]
+    },
+    {
+      "model_id": "wan3.0-video-prime",
+      "modality": "video",
+      "provider": "Alibaba",
+      "billing_mode": "tiered_expr",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video-prime",
+      "notes": "",
+      "tiers": [
+        {
+          "tier": "480P",
+          "usd_price": 0.046,
+          "unit": "per_second"
+        },
+        {
+          "tier": "720P",
+          "usd_price": 0.098,
+          "unit": "per_second"
+        },
+        {
+          "tier": "1080P",
+          "usd_price": 0.19,
+          "unit": "per_second"
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.5-sunburst",
+      "provider": "OpenAI",
+      "tier": "1K",
+      "usd_price": 0.012,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.5-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.5-sunburst",
+      "provider": "OpenAI",
+      "tier": "2K",
+      "usd_price": 0.012,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.5-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.5-sunburst",
+      "provider": "OpenAI",
+      "tier": "4K",
+      "usd_price": 0.016,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.5-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-flare",
+      "provider": "OpenAI",
+      "tier": "1K",
+      "usd_price": 0.011,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-flare",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-flare",
+      "provider": "OpenAI",
+      "tier": "2K",
+      "usd_price": 0.011,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-flare",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-flare",
+      "provider": "OpenAI",
+      "tier": "4K",
+      "usd_price": 0.015,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-flare",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-sunburst",
+      "provider": "OpenAI",
+      "tier": "1K",
+      "usd_price": 0.012,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-sunburst",
+      "provider": "OpenAI",
+      "tier": "2K",
+      "usd_price": 0.012,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "gpt-image-2.6-sunburst",
+      "provider": "OpenAI",
+      "tier": "4K",
+      "usd_price": 0.016,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/gpt-image-2.6-sunburst",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "midjourney-imagine",
+      "provider": "Midjourney",
+      "tier": "4-image grid",
+      "usd_price": 0.045,
+      "unit": "per_4_image_grid",
+      "endpoint": "/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine",
+      "notes": "Async 4-image grid without Discord"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "midjourney-imagine-v7",
+      "provider": "Midjourney",
+      "tier": "1K",
+      "usd_price": 0.045,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v7",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "midjourney-imagine-v8.2",
+      "provider": "Midjourney",
+      "tier": "1K",
+      "usd_price": 0.045,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v8.2",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "midjourney-imagine-v8.2",
+      "provider": "Midjourney",
+      "tier": "2K",
+      "usd_price": 0.056,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v8.2",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-2.1",
+      "provider": "NanoBanana",
+      "tier": "1K",
+      "usd_price": 0.018,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-2.1",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-2.1",
+      "provider": "NanoBanana",
+      "tier": "2K",
+      "usd_price": 0.018,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-2.1",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-2.1",
+      "provider": "NanoBanana",
+      "tier": "4K",
+      "usd_price": 0.022,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-2.1",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-3",
+      "provider": "NanoBanana",
+      "tier": "1K",
+      "usd_price": 0.019,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations + /v1/images/edits",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-3",
+      "provider": "NanoBanana",
+      "tier": "2K",
+      "usd_price": 0.019,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations + /v1/images/edits",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-3",
+      "provider": "NanoBanana",
+      "tier": "4K",
+      "usd_price": 0.024,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations + /v1/images/edits",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-pro",
+      "provider": "NanoBanana",
+      "tier": "1K",
+      "usd_price": 0.024,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-pro",
+      "provider": "NanoBanana",
+      "tier": "2K",
+      "usd_price": 0.027,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "nano-banana-pro",
+      "provider": "NanoBanana",
+      "tier": "4K",
+      "usd_price": 0.0295,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/nano-banana-pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.0pro",
+      "provider": "Doubao",
+      "tier": "≤1.5K",
+      "usd_price": 0.029,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.0pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.0pro",
+      "provider": "Doubao",
+      "tier": ">1.5K (2K)",
+      "usd_price": 0.058,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.0pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.0pro",
+      "provider": "Doubao",
+      "tier": "input_image",
+      "usd_price": 0.002,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.0pro",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.5",
+      "provider": "Doubao",
+      "tier": "≤1.5K",
+      "usd_price": 0.017,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.5",
+      "provider": "Doubao",
+      "tier": ">1.5K (2K)",
+      "usd_price": 0.029,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "image",
+      "model_id": "Seedream5.5",
+      "provider": "Doubao",
+      "tier": "input_image",
+      "usd_price": 0.0068,
+      "unit": "per_image",
+      "endpoint": "/v1/images/generations",
+      "pricing_page_url": "https://modelpop.dev/pricing/Seedream5.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "grok-imagine-video-1.5",
+      "provider": "X",
+      "tier": "480p",
+      "usd_price": 0.029,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/grok-imagine-video-1.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "grok-imagine-video-1.5",
+      "provider": "X",
+      "tier": "720p",
+      "usd_price": 0.049,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/grok-imagine-video-1.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "grok-imagine-video-1.5",
+      "provider": "X",
+      "tier": "1080p",
+      "usd_price": 0.088,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/grok-imagine-video-1.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "happywan",
+      "provider": "Alibaba",
+      "tier": "480P",
+      "usd_price": 0.028,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/happywan",
+      "notes": "Reference/input video seconds billed at same per-second rate as output"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "happywan",
+      "provider": "Alibaba",
+      "tier": "720P",
+      "usd_price": 0.056,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/happywan",
+      "notes": "Reference/input video seconds billed at same per-second rate as output"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "happywan",
+      "provider": "Alibaba",
+      "tier": "1080P",
+      "usd_price": 0.112,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/happywan",
+      "notes": "Reference/input video seconds billed at same per-second rate as output"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "kling-4.5-preview",
+      "provider": "Kling AI",
+      "tier": "1080P",
+      "usd_price": 0.149,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/kling-4.5-preview",
+      "notes": "Native 1080P 4-45s continuous shots with native stereo audio"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "magi-2",
+      "provider": "Sand AI",
+      "tier": "1080P",
+      "usd_price": 0.072,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/magi-2",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3",
+      "provider": "MiniMax",
+      "tier": "768P",
+      "usd_price": 0.037,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3",
+      "provider": "MiniMax",
+      "tier": "1080P",
+      "usd_price": 0.049,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3",
+      "provider": "MiniMax",
+      "tier": "2K",
+      "usd_price": 0.061,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3-Max",
+      "provider": "MiniMax",
+      "tier": "768P",
+      "usd_price": 0.076,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3-Max",
+      "notes": "Extra reference images +$0.032/img"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3-Max",
+      "provider": "MiniMax",
+      "tier": "1080P",
+      "usd_price": 0.098,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3-Max",
+      "notes": "Extra reference images +$0.032/img"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3-Max",
+      "provider": "MiniMax",
+      "tier": "2K",
+      "usd_price": 0.12,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3-Max",
+      "notes": "Extra reference images +$0.032/img"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "MiniMax-H3-Max",
+      "provider": "MiniMax",
+      "tier": "4K",
+      "usd_price": 0.144,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/MiniMax-H3-Max",
+      "notes": "Extra reference images +$0.032/img"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "muse-video-2",
+      "provider": "Meta",
+      "tier": "720P",
+      "usd_price": 0.032,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/muse-video-2",
+      "notes": "Includes toggleable native audio + up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "480p·none",
+      "usd_price": 5.5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "480p·video",
+      "usd_price": 3.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 5.5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 3.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "1080p·none",
+      "usd_price": 6.05,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0",
+      "provider": "Seedance",
+      "tier": "1080p·video",
+      "usd_price": 3.7,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·none",
+      "usd_price": 5.58,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·video",
+      "usd_price": 3.39,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·none",
+      "usd_price": 5.56,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·video",
+      "usd_price": 3.43,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "1080p·none",
+      "usd_price": 6.13,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "1080p·video",
+      "usd_price": 3.74,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "4k·none",
+      "usd_price": 3.19,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-cn",
+      "provider": "Seedance-cn",
+      "tier": "4k·video",
+      "usd_price": 1.9,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast",
+      "provider": "Seedance",
+      "tier": "480p·none",
+      "usd_price": 3.95,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast",
+      "provider": "Seedance",
+      "tier": "480p·video",
+      "usd_price": 2.35,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 3.95,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 2.35,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·none",
+      "usd_price": 3.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·video",
+      "usd_price": 2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·none",
+      "usd_price": 3.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-fast-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·video",
+      "usd_price": 2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-fast-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini",
+      "provider": "Seedance",
+      "tier": "480p·none",
+      "usd_price": 2.25,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini",
+      "provider": "Seedance",
+      "tier": "480p·video",
+      "usd_price": 1.35,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 2.25,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 1.35,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·none",
+      "usd_price": 1.8,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·video",
+      "usd_price": 1.1,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·none",
+      "usd_price": 1.8,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.0-mini-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·video",
+      "usd_price": 1.1,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.0-mini-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "480p·none",
+      "usd_price": 8.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "480p·video",
+      "usd_price": 5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 8.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "1080p·none",
+      "usd_price": 9.2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5",
+      "provider": "Seedance",
+      "tier": "1080p·video",
+      "usd_price": 5.5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·none",
+      "usd_price": 7.2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·video",
+      "usd_price": 4.3,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·none",
+      "usd_price": 7.2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·video",
+      "usd_price": 4.3,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "1080p·none",
+      "usd_price": 7.9,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "1080p·video",
+      "usd_price": 4.75,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "4k·none",
+      "usd_price": 3.2,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-cn",
+      "provider": "Seedance-cn",
+      "tier": "4k·video",
+      "usd_price": 1.95,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash",
+      "provider": "Seedance",
+      "tier": "480p·none",
+      "usd_price": 6.8,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 5.5,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 3.4,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·none",
+      "usd_price": 5.75,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash-cn",
+      "provider": "Seedance-cn",
+      "tier": "480p·video",
+      "usd_price": 3.55,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·none",
+      "usd_price": 5.75,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.5-flash-cn",
+      "provider": "Seedance-cn",
+      "tier": "720p·video",
+      "usd_price": 3.55,
+      "unit": "per_1m_video_tokens",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.5-flash-cn",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 0.189,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 0.319,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "1080p·none",
+      "usd_price": 0.429,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "1080p·video",
+      "usd_price": 0.699,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "4k·none",
+      "usd_price": 0.719,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6",
+      "provider": "Seedance",
+      "tier": "4k·video",
+      "usd_price": 1.29,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6",
+      "notes": "4K w/ ref video min 4s = $5.16 (requires $20+ prepaid tier); audio included"
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6-flash",
+      "provider": "Seedance",
+      "tier": "720p·none",
+      "usd_price": 0.119,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6-flash",
+      "provider": "Seedance",
+      "tier": "720p·video",
+      "usd_price": 0.199,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6-flash",
+      "provider": "Seedance",
+      "tier": "1080p·none",
+      "usd_price": 0.269,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "seedance-2.6-flash",
+      "provider": "Seedance",
+      "tier": "1080p·video",
+      "usd_price": 0.449,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/seedance-2.6-flash",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video",
+      "provider": "Alibaba",
+      "tier": "480P",
+      "usd_price": 0.029,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video",
+      "provider": "Alibaba",
+      "tier": "720P",
+      "usd_price": 0.058,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video",
+      "provider": "Alibaba",
+      "tier": "1080P",
+      "usd_price": 0.116,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video-prime",
+      "provider": "Alibaba",
+      "tier": "480P",
+      "usd_price": 0.046,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video-prime",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video-prime",
+      "provider": "Alibaba",
+      "tier": "720P",
+      "usd_price": 0.098,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video-prime",
+      "notes": ""
+    },
+    {
+      "synced_date": "2026-12-28",
+      "modality": "video",
+      "model_id": "wan3.0-video-prime",
+      "provider": "Alibaba",
+      "tier": "1080P",
+      "usd_price": 0.19,
+      "unit": "per_second",
+      "endpoint": "/v1/videos",
+      "pricing_page_url": "https://modelpop.dev/pricing/wan3.0-video-prime",
+      "notes": ""
+    }
+  ]
+}
