@@ -750,25 +750,30 @@ function fmtExactUsd(n) {
   return '$' + s
 }
 
+function formatTokenThreshold(n) {
+  if (!Number.isFinite(n) || n <= 0) return ''
+  return n % 1000 === 0 ? `${n / 1000}K` : String(n)
+}
+
 function extractTierCalls(expr) {
+  const src = String(expr || '')
   const out = []
   const needle = 'tier("'
-  let rest = String(expr || '')
+  let searchFrom = 0
   while (true) {
-    const idx = rest.indexOf(needle)
+    const idx = src.indexOf(needle, searchFrom)
     if (idx < 0) break
-    const afterQuote = rest.slice(idx + needle.length)
-    const labelEnd = afterQuote.indexOf('"')
+    const afterQuoteStart = idx + needle.length
+    const labelEnd = src.indexOf('"', afterQuoteStart)
     if (labelEnd < 0) break
-    const label = afterQuote.slice(0, labelEnd).trim()
-    const afterLabel = afterQuote.slice(labelEnd + 1)
-    const commaIdx = afterLabel.indexOf(',')
+    const label = src.slice(afterQuoteStart, labelEnd).trim()
+    const commaIdx = src.indexOf(',', labelEnd + 1)
     if (commaIdx < 0) break
-    const bodyStart = afterLabel.slice(commaIdx + 1)
+    const bodyStart = commaIdx + 1
     let depth = 1
     let endPos = -1
-    for (let i = 0; i < bodyStart.length; i++) {
-      const ch = bodyStart[i]
+    for (let i = bodyStart; i < src.length; i++) {
+      const ch = src[i]
       if (ch === '(') depth++
       else if (ch === ')') {
         depth--
@@ -779,10 +784,62 @@ function extractTierCalls(expr) {
       }
     }
     if (endPos < 0) break
-    out.push({ label, body: bodyStart.slice(0, endPos).trim() })
-    rest = bodyStart.slice(endPos + 1)
+    out.push({
+      label,
+      body: src.slice(bodyStart, endPos).trim(),
+      start: idx,
+      end: endPos + 1,
+    })
+    searchFrom = endPos + 1
   }
   return out
+}
+
+function extractTierCallsWithRanges(expr) {
+  const src = String(expr || '')
+  const rawCalls = extractTierCalls(src)
+  let prevMax = null
+  return rawCalls.map((call, i) => {
+    const sliceStart = i === 0 ? 0 : rawCalls[i - 1].end
+    const prefix = src.slice(sliceStart, call.start)
+    const leMatch = prefix.match(/\blen\s*(<=|<)\s*([0-9]+)\s*\?/)
+    const gtMatch = !leMatch ? prefix.match(/\blen\s*(>=|>)\s*([0-9]+)\s*\?/) : null
+
+    let minInputTokensExclusive = null
+    let maxInputTokensInclusive = null
+    if (leMatch) {
+      const op = leMatch[1]
+      const rawNum = Number(leMatch[2])
+      minInputTokensExclusive = prevMax
+      maxInputTokensInclusive = op === '<' ? rawNum - 1 : rawNum
+      prevMax = maxInputTokensInclusive
+    } else if (gtMatch) {
+      const op = gtMatch[1]
+      const rawNum = Number(gtMatch[2])
+      minInputTokensExclusive = op === '>=' ? rawNum - 1 : rawNum
+      maxInputTokensInclusive = null
+    } else if (prevMax != null) {
+      minInputTokensExclusive = prevMax
+      maxInputTokensInclusive = null
+    }
+
+    let rangeLabel = ''
+    if (minInputTokensExclusive == null && maxInputTokensInclusive != null) {
+      rangeLabel = `<=${formatTokenThreshold(maxInputTokensInclusive)}`
+    } else if (minInputTokensExclusive != null && maxInputTokensInclusive != null) {
+      rangeLabel = `>${formatTokenThreshold(minInputTokensExclusive)}-${formatTokenThreshold(maxInputTokensInclusive)}`
+    } else if (minInputTokensExclusive != null && maxInputTokensInclusive == null) {
+      rangeLabel = `>${formatTokenThreshold(minInputTokensExclusive)}`
+    }
+
+    return {
+      label: call.label,
+      body: call.body,
+      minInputTokensExclusive,
+      maxInputTokensInclusive,
+      rangeLabel,
+    }
+  })
 }
 
 function parseLLMBranchRates(body) {
@@ -806,27 +863,30 @@ function parseAllLLMPriceTiers(expr) {
   const rawExpr = String(expr || '').trim()
   if (!rawExpr) return null
 
-  const thresholdMatch = rawExpr.match(/\blen\s*<=\s*([0-9]+)/)
-  const thresholdTokens = thresholdMatch ? Number(thresholdMatch[1]) : null
-  const thresholdLabel =
-    thresholdTokens && thresholdTokens > 0
-      ? thresholdTokens % 1000 === 0
-        ? `${thresholdTokens / 1000}K`
-        : String(thresholdTokens)
-      : ''
-
-  const calls = extractTierCalls(rawExpr)
+  const calls = extractTierCallsWithRanges(rawExpr)
   const tiers = []
   for (const call of calls) {
     const parsed = parseLLMBranchRates(call.body)
     if (parsed) {
-      tiers.push({ label: call.label || 'base', ...parsed })
+      tiers.push({
+        label: call.label || 'base',
+        minInputTokensExclusive: call.minInputTokensExclusive,
+        maxInputTokensInclusive: call.maxInputTokensInclusive,
+        rangeLabel: call.rangeLabel,
+        ...parsed,
+      })
     }
   }
   if (tiers.length === 0) {
     const fallback = parseLLMBranchRates(rawExpr)
     if (!fallback) return null
-    tiers.push({ label: 'base', ...fallback })
+    tiers.push({
+      label: 'base',
+      minInputTokensExclusive: null,
+      maxInputTokensInclusive: null,
+      rangeLabel: '',
+      ...fallback,
+    })
   }
 
   const standard =
@@ -836,14 +896,27 @@ function parseAllLLMPriceTiers(expr) {
     standard,
     tiers,
     extraTiers,
-    thresholdTokens,
-    thresholdLabel,
+    thresholdTokens: standard.maxInputTokensInclusive,
+    thresholdLabel: formatTokenThreshold(standard.maxInputTokensInclusive),
   }
 }
 
 function parseTierExprLLM(expr) {
   const parsed = parseAllLLMPriceTiers(expr)
   return parsed ? parsed.standard : null
+}
+
+function serializeLLMTier(t) {
+  return {
+    tier: t.label,
+    ...(t.minInputTokensExclusive != null ? { minInputTokensExclusive: t.minInputTokensExclusive } : {}),
+    ...(t.maxInputTokensInclusive != null ? { maxInputTokensInclusive: t.maxInputTokensInclusive } : {}),
+    modelpopInput1M: round(t.inputPer1M, 4),
+    modelpopOutput1M: round(t.outputPer1M, 4),
+    modelpopCacheRead1M: t.cacheReadPer1M != null ? round(t.cacheReadPer1M, 4) : null,
+    ...(t.cacheWrite5mPer1M != null ? { modelpopCacheWrite5m1M: round(t.cacheWrite5mPer1M, 4) } : {}),
+    ...(t.cacheWrite1hPer1M != null ? { modelpopCacheWrite1h1M: round(t.cacheWrite1hPer1M, 4) } : {}),
+  }
 }
 
 function buildLiveLLMRates(liveCatalog, mpByName) {
@@ -858,32 +931,30 @@ function buildLiveLLMRates(liveCatalog, mpByName) {
     const mpRates = parsed.standard
     let notes = ''
     let longContextTier = null
+    let contextTiers = null
     if (parsed.extraTiers.length > 0) {
       const longTier =
-        parsed.extraTiers.find((t) => t.label.toLowerCase() === 'long_context') || parsed.extraTiers[0]
-      longContextTier = {
-        tier: longTier.label,
-        ...(parsed.thresholdTokens ? { minInputTokensExclusive: parsed.thresholdTokens } : {}),
-        modelpopInput1M: round(longTier.inputPer1M, 4),
-        modelpopOutput1M: round(longTier.outputPer1M, 4),
-        modelpopCacheRead1M: longTier.cacheReadPer1M != null ? round(longTier.cacheReadPer1M, 4) : null,
-        ...(longTier.cacheWrite5mPer1M != null
-          ? { modelpopCacheWrite5m1M: round(longTier.cacheWrite5mPer1M, 4) }
-          : {}),
-        ...(longTier.cacheWrite1hPer1M != null
-          ? { modelpopCacheWrite1h1M: round(longTier.cacheWrite1hPer1M, 4) }
-          : {}),
+        parsed.extraTiers.find((t) => t.label.toLowerCase() === 'long_context') ||
+        parsed.extraTiers[parsed.extraTiers.length - 1]
+      longContextTier = serializeLLMTier(longTier)
+      if (parsed.tiers.length >= 3) {
+        contextTiers = parsed.tiers.map(serializeLLMTier)
       }
-      const noteParts = parsed.extraTiers.map((t) => {
+      const segments = []
+      if (mpRates.rangeLabel) {
+        segments.push(`Standard tier ${mpRates.rangeLabel} input tokens`)
+      }
+      for (const t of parsed.extraTiers) {
         const rateParts = [fmtExactUsd(t.inputPer1M), fmtExactUsd(t.outputPer1M)]
         if (t.cacheReadPer1M != null) rateParts.push(fmtExactUsd(t.cacheReadPer1M))
         const tierName = t.label.replace(/_/g, '-')
-        if (parsed.thresholdLabel && t === longTier) {
-          return `Standard tier <=${parsed.thresholdLabel} input tokens; >${parsed.thresholdLabel} ${tierName} tier is ${rateParts.join('/')} per 1M`
+        if (t.rangeLabel) {
+          segments.push(`${t.rangeLabel} ${tierName} tier is ${rateParts.join('/')} per 1M`)
+        } else {
+          segments.push(`${tierName} tier is ${rateParts.join('/')} per 1M`)
         }
-        return `${tierName} tier is ${rateParts.join('/')} per 1M`
-      })
-      notes = noteParts.join('; ')
+      }
+      notes = segments.join('; ')
     }
     rows.push({
       model: item.model,
@@ -897,6 +968,7 @@ function buildLiveLLMRates(liveCatalog, mpByName) {
       endpoints: item.endpoints || '',
       detailsUrl: `https://modelpop.dev/pricing/${encodeURIComponent(item.model)}`,
       ...(longContextTier ? { longContextTier } : {}),
+      ...(contextTiers ? { contextTiers } : {}),
       ...(notes ? { notes } : {}),
     })
   }
@@ -2246,6 +2318,7 @@ async function main() {
 
 export {
   extractTierCalls,
+  extractTierCallsWithRanges,
   parseLLMBranchRates,
   parseAllLLMPriceTiers,
   parseTierExprLLM,
