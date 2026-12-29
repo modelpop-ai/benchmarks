@@ -741,13 +741,57 @@ function parseCompactLlmsTables(llmsText) {
   return items
 }
 
-function parseTierExprLLM(expr) {
-  if (!expr) return null
-  const inMatch = expr.match(/\bp\s*\*\s*([0-9.]+)/)
-  const outMatch = expr.match(/\bc\s*\*\s*([0-9.]+)/)
-  const crMatch = expr.match(/\bcr\s*\*\s*([0-9.]+)/)
-  const cc5mMatch = expr.match(/\bcc\s*\*\s*([0-9.]+)/)
-  const cc1hMatch = expr.match(/\bcc1h\s*\*\s*([0-9.]+)/)
+function fmtExactUsd(n) {
+  const rounded = Math.round(Number(n) * 1e6) / 1e6
+  let s = rounded.toFixed(6).replace(/0+$/, '').replace(/\.$/, '')
+  if (!s) return '$0'
+  const dot = s.indexOf('.')
+  if (dot >= 0 && s.length - dot - 1 === 1) s += '0'
+  return '$' + s
+}
+
+function extractTierCalls(expr) {
+  const out = []
+  const needle = 'tier("'
+  let rest = String(expr || '')
+  while (true) {
+    const idx = rest.indexOf(needle)
+    if (idx < 0) break
+    const afterQuote = rest.slice(idx + needle.length)
+    const labelEnd = afterQuote.indexOf('"')
+    if (labelEnd < 0) break
+    const label = afterQuote.slice(0, labelEnd).trim()
+    const afterLabel = afterQuote.slice(labelEnd + 1)
+    const commaIdx = afterLabel.indexOf(',')
+    if (commaIdx < 0) break
+    const bodyStart = afterLabel.slice(commaIdx + 1)
+    let depth = 1
+    let endPos = -1
+    for (let i = 0; i < bodyStart.length; i++) {
+      const ch = bodyStart[i]
+      if (ch === '(') depth++
+      else if (ch === ')') {
+        depth--
+        if (depth === 0) {
+          endPos = i
+          break
+        }
+      }
+    }
+    if (endPos < 0) break
+    out.push({ label, body: bodyStart.slice(0, endPos).trim() })
+    rest = bodyStart.slice(endPos + 1)
+  }
+  return out
+}
+
+function parseLLMBranchRates(body) {
+  if (!body) return null
+  const inMatch = body.match(/\bp\s*\*\s*([0-9]+(?:\.[0-9]+)?)/)
+  const outMatch = body.match(/\bc\s*\*\s*([0-9]+(?:\.[0-9]+)?)/)
+  const crMatch = body.match(/\bcr\s*\*\s*([0-9]+(?:\.[0-9]+)?)/)
+  const cc5mMatch = body.match(/\bcc\s*\*\s*([0-9]+(?:\.[0-9]+)?)/)
+  const cc1hMatch = body.match(/\bcc1h\s*\*\s*([0-9]+(?:\.[0-9]+)?)/)
   if (!inMatch || !outMatch) return null
   return {
     inputPer1M: Number(inMatch[1]),
@@ -758,19 +802,88 @@ function parseTierExprLLM(expr) {
   }
 }
 
+function parseAllLLMPriceTiers(expr) {
+  const rawExpr = String(expr || '').trim()
+  if (!rawExpr) return null
+
+  const thresholdMatch = rawExpr.match(/\blen\s*<=\s*([0-9]+)/)
+  const thresholdTokens = thresholdMatch ? Number(thresholdMatch[1]) : null
+  const thresholdLabel =
+    thresholdTokens && thresholdTokens > 0
+      ? thresholdTokens % 1000 === 0
+        ? `${thresholdTokens / 1000}K`
+        : String(thresholdTokens)
+      : ''
+
+  const calls = extractTierCalls(rawExpr)
+  const tiers = []
+  for (const call of calls) {
+    const parsed = parseLLMBranchRates(call.body)
+    if (parsed) {
+      tiers.push({ label: call.label || 'base', ...parsed })
+    }
+  }
+  if (tiers.length === 0) {
+    const fallback = parseLLMBranchRates(rawExpr)
+    if (!fallback) return null
+    tiers.push({ label: 'base', ...fallback })
+  }
+
+  const standard =
+    tiers.find((t) => t.label.toLowerCase() === 'standard' || t.label.toLowerCase() === 'base') || tiers[0]
+  const extraTiers = tiers.filter((t) => t !== standard)
+  return {
+    standard,
+    tiers,
+    extraTiers,
+    thresholdTokens,
+    thresholdLabel,
+  }
+}
+
+function parseTierExprLLM(expr) {
+  const parsed = parseAllLLMPriceTiers(expr)
+  return parsed ? parsed.standard : null
+}
+
 function buildLiveLLMRates(liveCatalog, mpByName) {
   const rows = []
   for (const item of liveCatalog) {
     if (item.modality !== 'Text') continue
     const raw = mpByName.get(item.model)
-    const mpRates = parseTierExprLLM(raw?.billing_expr)
-    if (!mpRates) {
+    const parsed = parseAllLLMPriceTiers(raw?.billing_expr)
+    if (!parsed) {
       throw new Error('Could not parse LLM billing_expr for live text model: ' + item.model)
     }
-    const rawExpr = String(raw?.billing_expr || '')
+    const mpRates = parsed.standard
     let notes = ''
-    if (/len\s*<=\s*100000/.test(rawExpr) && item.model === 'claude-haiku-5-5') {
-      notes = 'Standard tier <=100K input tokens; >100K long-context tier is $0.064/$0.32/$0.0064 per 1M'
+    let longContextTier = null
+    if (parsed.extraTiers.length > 0) {
+      const longTier =
+        parsed.extraTiers.find((t) => t.label.toLowerCase() === 'long_context') || parsed.extraTiers[0]
+      longContextTier = {
+        tier: longTier.label,
+        ...(parsed.thresholdTokens ? { minInputTokensExclusive: parsed.thresholdTokens } : {}),
+        modelpopInput1M: round(longTier.inputPer1M, 4),
+        modelpopOutput1M: round(longTier.outputPer1M, 4),
+        modelpopCacheRead1M: longTier.cacheReadPer1M != null ? round(longTier.cacheReadPer1M, 4) : null,
+        ...(longTier.cacheWrite5mPer1M != null
+          ? { modelpopCacheWrite5m1M: round(longTier.cacheWrite5mPer1M, 4) }
+          : {}),
+        ...(longTier.cacheWrite1hPer1M != null
+          ? { modelpopCacheWrite1h1M: round(longTier.cacheWrite1hPer1M, 4) }
+          : {}),
+      }
+      const noteParts = parsed.extraTiers.map((t) => {
+        const rateParts = [fmtExactUsd(t.inputPer1M), fmtExactUsd(t.outputPer1M)]
+        if (t.cacheReadPer1M != null) rateParts.push(fmtExactUsd(t.cacheReadPer1M))
+        const tierName = t.label.replace(/_/g, '-')
+        if (parsed.thresholdLabel && t === longTier) {
+          return `Standard tier <=${parsed.thresholdLabel} input tokens; >${parsed.thresholdLabel} ${tierName} tier is ${rateParts.join('/')} per 1M`
+        }
+        return `${tierName} tier is ${rateParts.join('/')} per 1M`
+      })
+      notes = noteParts.join('; ')
     }
     rows.push({
       model: item.model,
@@ -783,6 +896,7 @@ function buildLiveLLMRates(liveCatalog, mpByName) {
       modelpopCacheWrite1h1M: mpRates.cacheWrite1hPer1M != null ? round(mpRates.cacheWrite1hPer1M, 4) : null,
       endpoints: item.endpoints || '',
       detailsUrl: `https://modelpop.dev/pricing/${encodeURIComponent(item.model)}`,
+      ...(longContextTier ? { longContextTier } : {}),
       ...(notes ? { notes } : {}),
     })
   }
@@ -2130,7 +2244,17 @@ async function main() {
   )
 }
 
-main().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
+export {
+  extractTierCalls,
+  parseLLMBranchRates,
+  parseAllLLMPriceTiers,
+  parseTierExprLLM,
+  buildLiveLLMRates,
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err)
+    process.exit(1)
+  })
+}
