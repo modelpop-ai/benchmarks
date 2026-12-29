@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-28T15:08:53.036Z",
+  "syncedAtIso": "2026-12-29T00:03:26.255Z",
   "openRouterTotalCount": 491,
   "liveLlmComparisons": [
     {
@@ -329,6 +329,23 @@
       "openRouterUrl": "https://openrouter.ai/google/gemini-4-hydrogen"
     },
     {
+      "model": "gemini-3.8-flash",
+      "openRouterId": "google/gemini-3.8-flash",
+      "label": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "modelpopInput1M": 0.19,
+      "modelpopOutput1M": 0.95,
+      "modelpopCacheRead1M": 0.019,
+      "openRouterListInput1M": 0.825,
+      "openRouterListOutput1M": 4.125,
+      "openRouterEffInput1M": 0.8704,
+      "openRouterEffOutput1M": 4.3519,
+      "savingsVsOpenRouterEffPct": 78.2,
+      "tenUsdBlendedTokensM": 26.3,
+      "detailsUrl": "https://modelpop.dev/pricing/gemini-3.8-flash",
+      "openRouterUrl": "https://openrouter.ai/google/gemini-3.8-flash"
+    },
+    {
       "model": "grok-4.7",
       "openRouterId": "x-ai/grok-4.7",
       "label": "Grok 4.7",
@@ -370,11 +387,11 @@
       "modelpopInput1M": 0.35,
       "modelpopOutput1M": 1.05,
       "modelpopCacheRead1M": 0.0115,
-      "openRouterListInput1M": 0.89,
-      "openRouterListOutput1M": 1.5069,
-      "openRouterEffInput1M": 0.9389,
-      "openRouterEffOutput1M": 1.5898,
-      "savingsVsOpenRouterEffPct": 52.3,
+      "openRouterListInput1M": 0.8587,
+      "openRouterListOutput1M": 1.5217,
+      "openRouterEffInput1M": 0.9059,
+      "openRouterEffOutput1M": 1.6054,
+      "savingsVsOpenRouterEffPct": 51.4,
       "tenUsdBlendedTokensM": 19,
       "detailsUrl": "https://modelpop.dev/pricing/deepseek-v4-pro",
       "openRouterUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro"
@@ -994,7 +1011,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-28T15:08:34Z",
+    "generated_at": "2026-12-29T00:01:22Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,

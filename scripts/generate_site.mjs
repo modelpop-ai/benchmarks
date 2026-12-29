@@ -53,6 +53,7 @@ const LIVE_LLM_PAIRS = [
   { mp: 'gemini-4-carbon', or: 'google/gemini-4-carbon', label: 'Gemini 4 Carbon', vendor: 'Google' },
   { mp: 'gemini-4-neon', or: 'google/gemini-4-neon', label: 'Gemini 4 Neon', vendor: 'Google' },
   { mp: 'gemini-4-hydrogen', or: 'google/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', vendor: 'Google' },
+  { mp: 'gemini-3.8-flash', or: 'google/gemini-3.8-flash', label: 'Gemini 3.8 Flash', vendor: 'Google' },
   { mp: 'grok-4.7', or: 'x-ai/grok-4.7', label: 'Grok 4.7', vendor: 'xAI' },
   { mp: 'grok-4.6', or: 'x-ai/grok-4.6', label: 'Grok 4.6', vendor: 'xAI' },
   { mp: 'deepseek-v4-pro', or: 'deepseek/deepseek-v4-pro', label: 'DeepSeek V4 Pro', vendor: 'DeepSeek' },
@@ -745,12 +746,47 @@ function parseTierExprLLM(expr) {
   const inMatch = expr.match(/\bp\s*\*\s*([0-9.]+)/)
   const outMatch = expr.match(/\bc\s*\*\s*([0-9.]+)/)
   const crMatch = expr.match(/\bcr\s*\*\s*([0-9.]+)/)
+  const cc5mMatch = expr.match(/\bcc\s*\*\s*([0-9.]+)/)
+  const cc1hMatch = expr.match(/\bcc1h\s*\*\s*([0-9.]+)/)
   if (!inMatch || !outMatch) return null
   return {
     inputPer1M: Number(inMatch[1]),
     outputPer1M: Number(outMatch[1]),
     cacheReadPer1M: crMatch ? Number(crMatch[1]) : null,
+    cacheWrite5mPer1M: cc5mMatch ? Number(cc5mMatch[1]) : null,
+    cacheWrite1hPer1M: cc1hMatch ? Number(cc1hMatch[1]) : null,
   }
+}
+
+function buildLiveLLMRates(liveCatalog, mpByName) {
+  const rows = []
+  for (const item of liveCatalog) {
+    if (item.modality !== 'Text') continue
+    const raw = mpByName.get(item.model)
+    const mpRates = parseTierExprLLM(raw?.billing_expr)
+    if (!mpRates) {
+      throw new Error('Could not parse LLM billing_expr for live text model: ' + item.model)
+    }
+    const rawExpr = String(raw?.billing_expr || '')
+    let notes = ''
+    if (/len\s*<=\s*100000/.test(rawExpr) && item.model === 'claude-haiku-5-5') {
+      notes = 'Standard tier <=100K input tokens; >100K long-context tier is $0.064/$0.32/$0.0064 per 1M'
+    }
+    rows.push({
+      model: item.model,
+      provider: item.provider || '',
+      unit: 'per_1m_tokens',
+      modelpopInput1M: round(mpRates.inputPer1M, 4),
+      modelpopOutput1M: round(mpRates.outputPer1M, 4),
+      modelpopCacheRead1M: mpRates.cacheReadPer1M != null ? round(mpRates.cacheReadPer1M, 4) : null,
+      modelpopCacheWrite5m1M: mpRates.cacheWrite5mPer1M != null ? round(mpRates.cacheWrite5mPer1M, 4) : null,
+      modelpopCacheWrite1h1M: mpRates.cacheWrite1hPer1M != null ? round(mpRates.cacheWrite1hPer1M, 4) : null,
+      endpoints: item.endpoints || '',
+      detailsUrl: `https://modelpop.dev/pricing/${encodeURIComponent(item.model)}`,
+      ...(notes ? { notes } : {}),
+    })
+  }
+  return rows
 }
 
 function round(n, digits = 4) {
@@ -2006,6 +2042,7 @@ async function main() {
     console.warn('Warning: OpenRouter live fetch failed, continuing gracefully:', err.message)
   }
   const liveLlmComparisons = buildLiveLLMComparisons(mpPricingData, openRouterModels)
+  const liveLlmRates = buildLiveLLMRates(liveCatalog, mpByName)
 
   // 3. Live 30-day async reliability & $0 refund ledger
   let productionReliability = null
@@ -2050,9 +2087,11 @@ async function main() {
       modelpopLiveModels: liveCatalog.length,
       openRouterLiveModels: openRouterModels.length,
       matchedLiveLlms: liveLlmComparisons.length,
+      allLiveLlms: liveLlmRates.length,
       auditedMediaModels: MARKET_COST_COMPARISONS.length,
     },
     liveLlmComparisons,
+    liveLlmRates,
     auditedMediaComparisons: MARKET_COST_COMPARISONS,
     architectureScopeFit: ARCHITECTURE_SCOPE_FIT,
     productionReliability,
@@ -2087,7 +2126,7 @@ async function main() {
   fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-snapshot.json'), snapshotStr)
 
   console.log(
-    `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} media_rows=${MARKET_COST_COMPARISONS.length} flat_media_models=${flatMediaFeed.counts.totalMediaModels} flat_media_tiers=${flatMediaFeed.counts.totalEnabledTiers}`
+    `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} all_live_llms=${liveLlmRates.length} media_rows=${MARKET_COST_COMPARISONS.length} flat_media_models=${flatMediaFeed.counts.totalMediaModels} flat_media_tiers=${flatMediaFeed.counts.totalEnabledTiers}`
   )
 }
 
