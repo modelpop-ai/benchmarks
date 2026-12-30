@@ -114,7 +114,7 @@ const MARKET_COST_COMPARISONS = [
     modelpopUnitUsd: 0.16,
     benchmarkCompetitorName: 'Meta Official',
     benchmarkCompetitorUsd: 0.4,
-    modelpopRate: 'Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (Day-1 async queue ~2–6 min)',
+    modelpopRate: 'Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (2-tier redundancy, async queue ~2–6 min)',
     competitorRange: 'Meta Official $0.08/s (-60%) · fal.ai $0.04/s (-20%)',
     tenUsdYield: '~62 clips (5s 720P)',
     failurePolicy: '$0 automatic refund + Idempotency-Key',
@@ -387,6 +387,42 @@ const MARKET_COST_COMPARISONS = [
     sources: [
       { label: 'ModelPop Nano Banana 3', url: 'https://modelpop.dev/pricing/nano-banana-3' },
       { label: 'Full Nano Banana 3 Audit', url: 'https://modelpop.dev/blog/nano-banana-3-api-pricing-comparison-guide-2026' },
+    ],
+  },
+  {
+    id: 'midjourney-imagine-v9',
+    model: 'midjourney-imagine-v9 (Sync 1K · 1 Standalone Artwork)',
+    category: 'Image',
+    unit: '1 standalone 1K artwork (No Discord)',
+    modelpopUnitUsd: 0.049,
+    benchmarkCompetitorName: 'Official V9 Extra Fast',
+    benchmarkCompetitorUsd: 0.0667,
+    modelpopRate: 'Sync POST /v1/images/generations: $0.049/img 1K incl. --thinking & --q 2 at $0 extra (single ref image supported, 100 imgs = $4.90)',
+    competitorRange: 'Official V9 ~$0.0667/img (-27%) + $10–$60/mo sub · zero Discord bots',
+    tenUsdYield: '~204 artworks (1K)',
+    failurePolicy: '$0 automatic refund (No Discord)',
+    auditedDate: '2026-12-30',
+    sources: [
+      { label: 'ModelPop Midjourney V9', url: 'https://modelpop.dev/pricing/midjourney-imagine-v9' },
+      { label: 'Midjourney Prompt & API Hub', url: 'https://modelpop.dev/prompts/model/midjourney' },
+    ],
+  },
+  {
+    id: 'midjourney-imagine-v9-hd',
+    model: 'midjourney-imagine-v9 --hd (Sync Native 2K)',
+    category: 'Image',
+    unit: '1 standalone 2K --hd artwork (No Discord)',
+    modelpopUnitUsd: 0.075,
+    benchmarkCompetitorName: 'Official V9 2× GPU Ref (2K)',
+    benchmarkCompetitorUsd: 0.133,
+    modelpopRate: 'Sync POST /v1/images/generations (--hd 2K): $0.075/img native 2K incl. --thinking at $0 extra (100 2K imgs = $7.50)',
+    competitorRange: 'Official V9 2× GPU ref ~$0.133/img (-44%) + $10–$60/mo sub',
+    tenUsdYield: '~133 artworks (2K)',
+    failurePolicy: '$0 automatic refund (No Discord)',
+    auditedDate: '2026-12-30',
+    sources: [
+      { label: 'ModelPop Midjourney V9', url: 'https://modelpop.dev/pricing/midjourney-imagine-v9' },
+      { label: 'Midjourney Prompt & API Hub', url: 'https://modelpop.dev/prompts/model/midjourney' },
     ],
   },
   {
@@ -2083,6 +2119,8 @@ function buildFlatMediaPriceFeed(liveCatalog, mpByName, syncedAtIso) {
       notesParts.push('4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included')
     } else if (item.model === 'kling-4.5-preview') {
       notesParts.push('Native 1080P 4-45s continuous shots with native stereo audio')
+    } else if (item.model === 'midjourney-imagine-v9') {
+      notesParts.push('Sync 1 standalone zero-watermark artwork per call; --thinking and --q 2 at $0 extra; single reference image supported; 4K and n>1 rejected at $0')
     } else if (item.model === 'midjourney-imagine') {
       notesParts.push('Async 4-image grid without Discord')
     }
