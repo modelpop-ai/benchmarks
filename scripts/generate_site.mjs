@@ -1205,7 +1205,7 @@ function fmtSavingsMd(pct) {
 
 function renderHtml(dataset, options = {}) {
   const isHfSpace = Boolean(options.isHfSpace)
-  const canonicalUrl = 'https://modelpop.dev/benchmarks'
+  const canonicalUrl = 'https://modelpop-ai.github.io/benchmarks/'
 
   const llmRows = dataset.liveLlmComparisons
     .map(
