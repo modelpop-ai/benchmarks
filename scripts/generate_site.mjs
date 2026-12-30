@@ -1797,9 +1797,9 @@ function renderReadme(dataset) {
 
 Open-source, **zero-dependency, daily GitHub-Actions-synced** pricing database and benchmark CLI tracking real USD selling rates across **frontier Video, Image, and Coding LLM APIs**. Every daily run pulls live unauthenticated public JSON from **ModelPop AI (\`/api/pricing\`)** and **OpenRouter (\`/api/v1/models\`, ${dataset.openRouterTotalCount} models)**, records historical \`git diff\` price changes, and compares effective developer spend (including OpenRouter's 5.5% credit fee vs ModelPop's 0% top-up fee and \`$5\` minimum prepaid pack via Visa, Mastercard, Apple Pay, Google Pay, Alipay, WeChat Pay, and local wallets).
 
-[![What $5 Prepaid Buys Across 4 Flagship AI Video APIs (2026)](https://modelpop.dev/media/benchmarks/ai-video-api-5usd-budget-comparison-2026.webp)](https://modelpop.dev/benchmarks)
+[![What $5 Prepaid Buys Across 4 Flagship AI Video APIs (2026)](https://modelpop.dev/media/benchmarks/ai-video-api-5usd-budget-comparison-2026.webp?v=20261230b)](https://modelpop.dev/benchmarks)
 
-[![Midjourney V9 vs V8.2 REST API Pricing Without Discord (2026)](https://modelpop.dev/media/benchmarks/midjourney-v9-vs-v8-2-api-pricing-chart-2026.webp)](https://modelpop.dev/blog/midjourney-v9-vs-v8-2-rest-api-without-discord-2026)
+[![Midjourney V9 vs V8.2 REST API Pricing Without Discord (2026)](https://modelpop.dev/media/benchmarks/midjourney-v9-vs-v8-2-api-pricing-chart-2026.webp?v=20261230b)](https://modelpop.dev/blog/midjourney-v9-vs-v8-2-rest-api-without-discord-2026)
 
 ---
 
@@ -2402,11 +2402,15 @@ async function main() {
   fs.writeFileSync(path.join(HF_SPACE_DIR, 'index.html'), hfHtml)
   fs.writeFileSync(path.join(HF_SPACE_DIR, 'pricing-snapshot.json'), snapshotStr)
   fs.writeFileSync(path.join(HF_SPACE_DIR, 'pricing-table.csv'), csvText)
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'media-prices-flat.json'), flatMediaFeed.jsonStr)
+  fs.writeFileSync(path.join(HF_SPACE_DIR, 'media-prices-flat.csv'), flatMediaFeed.csvStr)
 
   // Write Hugging Face Dataset bundle (ready to push to huggingface.co/datasets/...)
   fs.writeFileSync(path.join(HF_DATASET_DIR, 'README.md'), renderHfDatasetReadme(dataset))
   fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-table.csv'), csvText)
   fs.writeFileSync(path.join(HF_DATASET_DIR, 'pricing-snapshot.json'), snapshotStr)
+  fs.writeFileSync(path.join(HF_DATASET_DIR, 'media-prices-flat.json'), flatMediaFeed.jsonStr)
+  fs.writeFileSync(path.join(HF_DATASET_DIR, 'media-prices-flat.csv'), flatMediaFeed.csvStr)
 
   console.log(
     `BENCHMARK_SITE_BUILT modelpop_models=${liveCatalog.length} openrouter_models=${openRouterModels.length} matched_llms=${liveLlmComparisons.length} all_live_llms=${liveLlmRates.length} media_rows=${MARKET_COST_COMPARISONS.length} flat_media_models=${flatMediaFeed.counts.totalMediaModels} flat_media_tiers=${flatMediaFeed.counts.totalEnabledTiers}`
