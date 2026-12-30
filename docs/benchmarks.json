@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-29T07:12:37.026Z",
+  "syncedAtIso": "2026-12-30T00:38:20.225Z",
   "openRouterTotalCount": 491,
   "liveLlmComparisons": [
     {
@@ -423,7 +423,7 @@
       "modelpopUnitUsd": 0.16,
       "benchmarkCompetitorName": "Meta Official",
       "benchmarkCompetitorUsd": 0.4,
-      "modelpopRate": "Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (Day-1 async queue ~2–6 min)",
+      "modelpopRate": "Flat 720P $0.032/s ($0.16/5s · $0.32/10s) — 4–30s int, toggleable native audio, up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge (2-tier redundancy, async queue ~2–6 min)",
       "competitorRange": "Meta Official $0.08/s (-60%) · fal.ai $0.04/s (-20%)",
       "tenUsdYield": "~62 clips (5s 720P)",
       "failurePolicy": "$0 automatic refund + Idempotency-Key",
@@ -780,6 +780,54 @@
       ]
     },
     {
+      "id": "midjourney-imagine-v9",
+      "model": "midjourney-imagine-v9 (Sync 1K · 1 Standalone Artwork)",
+      "category": "Image",
+      "unit": "1 standalone 1K artwork (No Discord)",
+      "modelpopUnitUsd": 0.049,
+      "benchmarkCompetitorName": "Official V9 Extra Fast",
+      "benchmarkCompetitorUsd": 0.0667,
+      "modelpopRate": "Sync POST /v1/images/generations: $0.049/img 1K incl. --thinking & --q 2 at $0 extra (single ref image supported, 100 imgs = $4.90)",
+      "competitorRange": "Official V9 ~$0.0667/img (-27%) + $10–$60/mo sub · zero Discord bots",
+      "tenUsdYield": "~204 artworks (1K)",
+      "failurePolicy": "$0 automatic refund (No Discord)",
+      "auditedDate": "2026-12-30",
+      "sources": [
+        {
+          "label": "ModelPop Midjourney V9",
+          "url": "https://modelpop.dev/pricing/midjourney-imagine-v9"
+        },
+        {
+          "label": "Midjourney Prompt & API Hub",
+          "url": "https://modelpop.dev/prompts/model/midjourney"
+        }
+      ]
+    },
+    {
+      "id": "midjourney-imagine-v9-hd",
+      "model": "midjourney-imagine-v9 --hd (Sync Native 2K)",
+      "category": "Image",
+      "unit": "1 standalone 2K --hd artwork (No Discord)",
+      "modelpopUnitUsd": 0.075,
+      "benchmarkCompetitorName": "Official V9 2× GPU Ref (2K)",
+      "benchmarkCompetitorUsd": 0.133,
+      "modelpopRate": "Sync POST /v1/images/generations (--hd 2K): $0.075/img native 2K incl. --thinking at $0 extra (100 2K imgs = $7.50)",
+      "competitorRange": "Official V9 2× GPU ref ~$0.133/img (-44%) + $10–$60/mo sub",
+      "tenUsdYield": "~133 artworks (2K)",
+      "failurePolicy": "$0 automatic refund (No Discord)",
+      "auditedDate": "2026-12-30",
+      "sources": [
+        {
+          "label": "ModelPop Midjourney V9",
+          "url": "https://modelpop.dev/pricing/midjourney-imagine-v9"
+        },
+        {
+          "label": "Midjourney Prompt & API Hub",
+          "url": "https://modelpop.dev/prompts/model/midjourney"
+        }
+      ]
+    },
+    {
       "id": "midjourney-imagine",
       "model": "midjourney-imagine (Async 4-Img Grid)",
       "category": "Image",
@@ -1011,7 +1059,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-29T07:10:54Z",
+    "generated_at": "2026-12-30T00:33:28Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1021,11 +1069,11 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 189,
-      "delivered_jobs": 166,
+      "total_terminal_jobs": 193,
+      "delivered_jobs": 170,
       "failed_jobs": 23,
-      "delivery_rate_pct": 87.83,
-      "p50_finish_seconds": 175,
+      "delivery_rate_pct": 88.08,
+      "p50_finish_seconds": 172,
       "p95_finish_seconds": 483
     },
     "by_modality": {
@@ -1040,12 +1088,12 @@
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 136,
-        "delivered_jobs": 120,
+        "total_terminal_jobs": 140,
+        "delivered_jobs": 124,
         "failed_jobs": 16,
-        "delivery_rate_pct": 88.24,
-        "p50_finish_seconds": 172,
-        "p95_finish_seconds": 450
+        "delivery_rate_pct": 88.57,
+        "p50_finish_seconds": 163,
+        "p95_finish_seconds": 438
       }
     },
     "models": [
@@ -1053,11 +1101,11 @@
         "model": "midjourney-imagine",
         "modality": "Image",
         "canonical_url": "https://modelpop.dev/pricing/midjourney-imagine",
-        "total_terminal_jobs": 76,
-        "delivered_jobs": 63,
+        "total_terminal_jobs": 80,
+        "delivered_jobs": 67,
         "failed_jobs": 13,
-        "delivery_rate_pct": 82.89,
-        "p50_finish_seconds": 192,
+        "delivery_rate_pct": 83.75,
+        "p50_finish_seconds": 184,
         "p95_finish_seconds": 460
       },
       {
@@ -1446,6 +1494,14 @@
       "endpoints": "/v1/images/generations",
       "sellingPrice": "1K $0.045/img; 2K $0.056/img",
       "detailsUrl": "https://modelpop.dev/pricing/midjourney-imagine-v8.2",
+      "provider": "Midjourney"
+    },
+    {
+      "model": "midjourney-imagine-v9",
+      "modality": "Image",
+      "endpoints": "/v1/images/generations",
+      "sellingPrice": "1K $0.049/img; 2K $0.075/img",
+      "detailsUrl": "https://modelpop.dev/pricing/midjourney-imagine-v9",
       "provider": "Midjourney"
     },
     {
