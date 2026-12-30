@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-30T06:58:21.129Z",
+  "syncedAtIso": "2026-12-30T13:18:45.398Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -1111,10 +1111,10 @@
       "category": "Image",
       "unit": "1 standalone 1K artwork (No Discord)",
       "modelpopUnitUsd": 0.049,
-      "benchmarkCompetitorName": "Official V9 Extra Fast",
-      "benchmarkCompetitorUsd": 0.0667,
-      "modelpopRate": "Sync POST /v1/images/generations: $0.049/img 1K incl. --thinking & --q 2 at $0 extra (single ref image supported, 100 imgs = $4.90)",
-      "competitorRange": "Official V9 ~$0.0667/img (-27%) + $10–$60/mo sub · zero Discord bots",
+      "benchmarkCompetitorName": "3rd-Party REST Grid Proxies ($0.085/call)",
+      "benchmarkCompetitorUsd": 0.085,
+      "modelpopRate": "Sync POST /v1/images/generations: $0.049/call 1K incl. --thinking & --q 2 at $0 extra (1 standalone zero-watermark artwork, single ref image supported, 100 calls = $4.90)",
+      "competitorRange": "~42% lower per API call vs $0.085 3rd-party REST grid proxies when needing 1 finished artwork · zero Discord bots or $10–$60/mo subs",
       "tenUsdYield": "~204 artworks (1K)",
       "failurePolicy": "$0 automatic refund (No Discord)",
       "auditedDate": "2026-12-30",
@@ -1124,8 +1124,8 @@
           "url": "https://modelpop.dev/pricing/midjourney-imagine-v9"
         },
         {
-          "label": "Midjourney Prompt & API Hub",
-          "url": "https://modelpop.dev/prompts/model/midjourney"
+          "label": "Midjourney V9 vs V8.2 Audit",
+          "url": "https://modelpop.dev/blog/midjourney-v9-vs-v8-2-rest-api-without-discord-2026"
         }
       ]
     },
@@ -1135,10 +1135,10 @@
       "category": "Image",
       "unit": "1 standalone 2K --hd artwork (No Discord)",
       "modelpopUnitUsd": 0.075,
-      "benchmarkCompetitorName": "Official V9 2× GPU Ref (2K)",
-      "benchmarkCompetitorUsd": 0.133,
-      "modelpopRate": "Sync POST /v1/images/generations (--hd 2K): $0.075/img native 2K incl. --thinking at $0 extra (100 2K imgs = $7.50)",
-      "competitorRange": "Official V9 2× GPU ref ~$0.133/img (-44%) + $10–$60/mo sub",
+      "benchmarkCompetitorName": "3rd-Party REST Grid Proxies ($0.085/call)",
+      "benchmarkCompetitorUsd": 0.085,
+      "modelpopRate": "Sync POST /v1/images/generations (--hd 2K): $0.075/call native 2K incl. --thinking at $0 extra (100 2K calls = $7.50)",
+      "competitorRange": "~12% lower per call vs $0.085 grid proxies · 36%–68% lower vs $0.117–$0.233 official HD --thinking GPU jobs",
       "tenUsdYield": "~133 artworks (2K)",
       "failurePolicy": "$0 automatic refund (No Discord)",
       "auditedDate": "2026-12-30",
@@ -1148,8 +1148,8 @@
           "url": "https://modelpop.dev/pricing/midjourney-imagine-v9"
         },
         {
-          "label": "Midjourney Prompt & API Hub",
-          "url": "https://modelpop.dev/prompts/model/midjourney"
+          "label": "Midjourney V9 vs V8.2 Audit",
+          "url": "https://modelpop.dev/blog/midjourney-v9-vs-v8-2-rest-api-without-discord-2026"
         }
       ]
     },
@@ -1343,7 +1343,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-30T06:58:21Z",
+    "generated_at": "2026-12-30T13:14:09Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1353,21 +1353,21 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 193,
-      "delivered_jobs": 170,
+      "total_terminal_jobs": 194,
+      "delivered_jobs": 171,
       "failed_jobs": 23,
-      "delivery_rate_pct": 88.08,
-      "p50_finish_seconds": 172,
-      "p95_finish_seconds": 483
+      "delivery_rate_pct": 88.14,
+      "p50_finish_seconds": 173,
+      "p95_finish_seconds": 493
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 53,
-        "delivered_jobs": 46,
+        "total_terminal_jobs": 54,
+        "delivered_jobs": 47,
         "failed_jobs": 7,
-        "delivery_rate_pct": 86.79,
-        "p50_finish_seconds": 200,
+        "delivery_rate_pct": 87.04,
+        "p50_finish_seconds": 219,
         "p95_finish_seconds": 650
       },
       "image": {

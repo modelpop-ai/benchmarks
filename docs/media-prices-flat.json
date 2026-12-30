@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "provider": "ModelPop AI",
   "website": "https://modelpop.dev/",
+  "canonicalBenchmarkHub": "https://modelpop.dev/benchmarks",
+  "canonicalJsonFeed": "https://modelpop.dev/benchmarks/media-prices-flat.json",
+  "canonicalCsvFeed": "https://modelpop.dev/benchmarks/media-prices-flat.csv",
   "pricingPage": "https://modelpop.dev/pricing",
   "pricingApi": "https://modelpop.dev/api/pricing",
   "pricingApiNote": "ModelPop AI uses billing_mode=\"tiered_expr\" across all models, so the legacy New-API model_price field is 0 by design. Read exact enabled per-tier USD rates from this daily-synced flat feed, /llms.txt, or billing_expr in /api/pricing.",
@@ -27,7 +30,7 @@
     "Enterprise Wire / USDC ($1,000+)"
   ],
   "priceCorrectionContact": "support@modelpop.dev",
-  "syncedAtIso": "2026-12-30T06:58:21.129Z",
+  "syncedAtIso": "2026-12-30T13:18:45.398Z",
   "counts": {
     "totalMediaModels": 33,
     "imageModels": 12,
