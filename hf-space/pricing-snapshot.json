@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2026-12-31T10:50:26.956Z",
+  "syncedAtIso": "2026-12-31T14:12:40.069Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 58,
-    "openRouterLiveModels": 491,
+    "openRouterLiveModels": 488,
     "matchedLiveLlms": 24,
     "allLiveLlms": 25,
     "auditedMediaModels": 25
@@ -1343,7 +1343,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-31T10:48:59Z",
+    "generated_at": "2026-12-31T14:12:40Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1353,30 +1353,30 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 318,
-      "delivered_jobs": 272,
+      "total_terminal_jobs": 323,
+      "delivered_jobs": 277,
       "failed_jobs": 46,
-      "delivery_rate_pct": 85.53,
-      "p50_finish_seconds": 212,
-      "p95_finish_seconds": 577
+      "delivery_rate_pct": 85.76,
+      "p50_finish_seconds": 211,
+      "p95_finish_seconds": 600
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 159,
-        "delivered_jobs": 132,
+        "total_terminal_jobs": 160,
+        "delivered_jobs": 133,
         "failed_jobs": 27,
-        "delivery_rate_pct": 83.02,
-        "p50_finish_seconds": 403,
-        "p95_finish_seconds": 618
+        "delivery_rate_pct": 83.13,
+        "p50_finish_seconds": 413,
+        "p95_finish_seconds": 650
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 159,
-        "delivered_jobs": 140,
+        "total_terminal_jobs": 163,
+        "delivered_jobs": 144,
         "failed_jobs": 19,
-        "delivery_rate_pct": 88.05,
-        "p50_finish_seconds": 132,
+        "delivery_rate_pct": 88.34,
+        "p50_finish_seconds": 125,
         "p95_finish_seconds": 438
       }
     },
@@ -1385,12 +1385,12 @@
         "model": "happywan",
         "modality": "Video",
         "canonical_url": "https://modelpop.dev/pricing/happywan",
-        "total_terminal_jobs": 96,
-        "delivered_jobs": 77,
+        "total_terminal_jobs": 97,
+        "delivered_jobs": 78,
         "failed_jobs": 19,
-        "delivery_rate_pct": 80.21,
+        "delivery_rate_pct": 80.41,
         "p50_finish_seconds": 456,
-        "p95_finish_seconds": 610
+        "p95_finish_seconds": 613
       },
       {
         "model": "midjourney-imagine",
