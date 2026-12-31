@@ -2185,7 +2185,7 @@ function buildFlatMediaPriceFeed(liveCatalog, mpByName, syncedAtIso) {
     } else if (item.model === 'kling-4.5-preview') {
       notesParts.push('Native 1080P 4-45s continuous shots with native stereo audio')
     } else if (item.model === 'midjourney-imagine-v9') {
-      notesParts.push('Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0')
+      notesParts.push('Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; up to 4 reference images supported; --4k rejected at $0')
     } else if (item.model === 'midjourney-imagine') {
       notesParts.push('Async 4-image grid without Discord')
     }

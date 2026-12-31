@@ -12,8 +12,8 @@ synced_date,modality,model_id,provider,tier,usd_price,unit,endpoint,pricing_page
 2026-12-31,image,midjourney-imagine-v7,Midjourney,1K,0.045,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v7,
 2026-12-31,image,midjourney-imagine-v8.2,Midjourney,1K,0.045,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v8.2,
 2026-12-31,image,midjourney-imagine-v8.2,Midjourney,2K,0.056,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v8.2,
-2026-12-31,image,midjourney-imagine-v9,Midjourney,1K,0.049,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v9,Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0
-2026-12-31,image,midjourney-imagine-v9,Midjourney,2K,0.075,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v9,Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0
+2026-12-31,image,midjourney-imagine-v9,Midjourney,1K,0.049,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v9,Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; up to 4 reference images supported; --4k rejected at $0
+2026-12-31,image,midjourney-imagine-v9,Midjourney,2K,0.075,per_image,/v1/images/generations,https://modelpop.dev/pricing/midjourney-imagine-v9,Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; up to 4 reference images supported; --4k rejected at $0
 2026-12-31,image,nano-banana-2.1,NanoBanana,1K,0.018,per_image,/v1/images/generations,https://modelpop.dev/pricing/nano-banana-2.1,
 2026-12-31,image,nano-banana-2.1,NanoBanana,2K,0.018,per_image,/v1/images/generations,https://modelpop.dev/pricing/nano-banana-2.1,
 2026-12-31,image,nano-banana-2.1,NanoBanana,4K,0.022,per_image,/v1/images/generations,https://modelpop.dev/pricing/nano-banana-2.1,
