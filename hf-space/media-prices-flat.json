@@ -30,7 +30,7 @@
     "Enterprise Wire / USDC ($1,000+)"
   ],
   "priceCorrectionContact": "support@modelpop.dev",
-  "syncedAtIso": "2026-12-31T03:59:30.426Z",
+  "syncedAtIso": "2026-12-31T09:11:37.266Z",
   "counts": {
     "totalMediaModels": 33,
     "imageModels": 12,
@@ -176,7 +176,7 @@
       "billing_mode": "tiered_expr",
       "endpoint": "/v1/images/generations",
       "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v9",
-      "notes": "Sync 1 standalone zero-watermark artwork per call; --thinking and --q 2 at $0 extra; single reference image supported; 4K and n>1 rejected at $0",
+      "notes": "Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0",
       "tiers": [
         {
           "tier": "1K",
@@ -1134,7 +1134,7 @@
       "unit": "per_image",
       "endpoint": "/v1/images/generations",
       "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v9",
-      "notes": "Sync 1 standalone zero-watermark artwork per call; --thinking and --q 2 at $0 extra; single reference image supported; 4K and n>1 rejected at $0"
+      "notes": "Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0"
     },
     {
       "synced_date": "2026-12-31",
@@ -1146,7 +1146,7 @@
       "unit": "per_image",
       "endpoint": "/v1/images/generations",
       "pricing_page_url": "https://modelpop.dev/pricing/midjourney-imagine-v9",
-      "notes": "Sync 1 standalone zero-watermark artwork per call; --thinking and --q 2 at $0 extra; single reference image supported; 4K and n>1 rejected at $0"
+      "notes": "Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; single reference image supported; --4k rejected at $0"
     },
     {
       "synced_date": "2026-12-31",
