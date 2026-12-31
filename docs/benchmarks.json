@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "service": "ModelPop AI",
   "site": "https://modelpop.dev",
-  "syncedAtIso": "2026-12-31T14:12:40.069Z",
+  "syncedAtIso": "2026-12-31T15:03:56.372Z",
   "openRouterTotalCount": 488,
   "liveLlmComparisons": [
     {
@@ -1059,7 +1059,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2026-12-31T14:12:40Z",
+    "generated_at": "2026-12-31T15:02:54Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1069,11 +1069,11 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 323,
-      "delivered_jobs": 277,
+      "total_terminal_jobs": 328,
+      "delivered_jobs": 282,
       "failed_jobs": 46,
-      "delivery_rate_pct": 85.76,
-      "p50_finish_seconds": 211,
+      "delivery_rate_pct": 85.98,
+      "p50_finish_seconds": 209,
       "p95_finish_seconds": 600
     },
     "by_modality": {
@@ -1088,12 +1088,12 @@
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 163,
-        "delivered_jobs": 144,
+        "total_terminal_jobs": 168,
+        "delivered_jobs": 149,
         "failed_jobs": 19,
-        "delivery_rate_pct": 88.34,
-        "p50_finish_seconds": 125,
-        "p95_finish_seconds": 438
+        "delivery_rate_pct": 88.69,
+        "p50_finish_seconds": 121,
+        "p95_finish_seconds": 396
       }
     },
     "models": [
