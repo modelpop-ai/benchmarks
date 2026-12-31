@@ -161,4 +161,4 @@ print(df[["category", "model_id", "modelpop_usd", "competitor_name", "savings_pc
 | **Midjourney REST (V9 / V8.2 / V7 / Async)** | [`/prompts/model/midjourney`](https://modelpop.dev/prompts/model/midjourney) | `V9 $0.049/$0.075 · $0.045/grid · $0.18–$0.224 sync` | No Discord required · V9 sync 1 standalone artwork (--thinking $0, --hd 2K) + V8.2 vs V7 flag cheat-sheet |
 | **Frontier Coding & Agent LLMs** | [`/prompts/model/llm-agents`](https://modelpop.dev/prompts/model/llm-agents) | `Astra $1.80/$9 · Opus 5.5 $1.25/$6.25` | GPT-6.3 Astra, Claude 5.5, Gemini 4 & DeepSeek V4 system prompt & SDK recipes |
 
-*Last Daily Sync: `2026-12-31T03:59:00.678Z` · Live Coverage: 58 ModelPop models + 24 matched 1:1 live OpenRouter LLMs (from 491 OpenRouter models) · License: MIT.*
+*Last Daily Sync: `2026-12-31T03:59:30.426Z` · Live Coverage: 58 ModelPop models + 24 matched 1:1 live OpenRouter LLMs (from 491 OpenRouter models) · License: MIT.*
