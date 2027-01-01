@@ -30,7 +30,7 @@
     "Enterprise Wire / USDC ($1,000+)"
   ],
   "priceCorrectionContact": "support@modelpop.dev",
-  "syncedAtIso": "2026-12-31T15:04:23.683Z",
+  "syncedAtIso": "2027-01-01T14:47:29.071Z",
   "counts": {
     "totalMediaModels": 33,
     "imageModels": 12,
@@ -969,7 +969,7 @@
   ],
   "tiers": [
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.5-sunburst",
       "provider": "OpenAI",
@@ -981,7 +981,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.5-sunburst",
       "provider": "OpenAI",
@@ -993,7 +993,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.5-sunburst",
       "provider": "OpenAI",
@@ -1005,7 +1005,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-flare",
       "provider": "OpenAI",
@@ -1017,7 +1017,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-flare",
       "provider": "OpenAI",
@@ -1029,7 +1029,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-flare",
       "provider": "OpenAI",
@@ -1041,7 +1041,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-sunburst",
       "provider": "OpenAI",
@@ -1053,7 +1053,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-sunburst",
       "provider": "OpenAI",
@@ -1065,7 +1065,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "gpt-image-2.6-sunburst",
       "provider": "OpenAI",
@@ -1077,7 +1077,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine",
       "provider": "Midjourney",
@@ -1089,7 +1089,7 @@
       "notes": "Async 4-image grid without Discord"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine-v7",
       "provider": "Midjourney",
@@ -1101,7 +1101,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine-v8.2",
       "provider": "Midjourney",
@@ -1113,7 +1113,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine-v8.2",
       "provider": "Midjourney",
@@ -1125,7 +1125,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine-v9",
       "provider": "Midjourney",
@@ -1137,7 +1137,7 @@
       "notes": "Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; up to 4 reference images supported; --4k rejected at $0"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "midjourney-imagine-v9",
       "provider": "Midjourney",
@@ -1149,7 +1149,7 @@
       "notes": "Sync 4 pre-split zero-watermark PNGs per call ($0.196 1K / $0.300 2K --hd); --thinking and --q 2 at $0 extra; up to 4 reference images supported; --4k rejected at $0"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-2.1",
       "provider": "NanoBanana",
@@ -1161,7 +1161,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-2.1",
       "provider": "NanoBanana",
@@ -1173,7 +1173,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-2.1",
       "provider": "NanoBanana",
@@ -1185,7 +1185,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-3",
       "provider": "NanoBanana",
@@ -1197,7 +1197,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-3",
       "provider": "NanoBanana",
@@ -1209,7 +1209,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-3",
       "provider": "NanoBanana",
@@ -1221,7 +1221,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-pro",
       "provider": "NanoBanana",
@@ -1233,7 +1233,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-pro",
       "provider": "NanoBanana",
@@ -1245,7 +1245,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "nano-banana-pro",
       "provider": "NanoBanana",
@@ -1257,7 +1257,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.0pro",
       "provider": "Doubao",
@@ -1269,7 +1269,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.0pro",
       "provider": "Doubao",
@@ -1281,7 +1281,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.0pro",
       "provider": "Doubao",
@@ -1293,7 +1293,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.5",
       "provider": "Doubao",
@@ -1305,7 +1305,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.5",
       "provider": "Doubao",
@@ -1317,7 +1317,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "image",
       "model_id": "Seedream5.5",
       "provider": "Doubao",
@@ -1329,7 +1329,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "grok-imagine-video-1.5",
       "provider": "X",
@@ -1341,7 +1341,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "grok-imagine-video-1.5",
       "provider": "X",
@@ -1353,7 +1353,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "grok-imagine-video-1.5",
       "provider": "X",
@@ -1365,7 +1365,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "happywan",
       "provider": "Alibaba",
@@ -1377,7 +1377,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "happywan",
       "provider": "Alibaba",
@@ -1389,7 +1389,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "happywan",
       "provider": "Alibaba",
@@ -1401,7 +1401,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "kling-4.5-preview",
       "provider": "Kling AI",
@@ -1413,7 +1413,7 @@
       "notes": "Native 1080P 4-45s continuous shots with native stereo audio"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "magi-2",
       "provider": "Sand AI",
@@ -1425,7 +1425,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3",
       "provider": "MiniMax",
@@ -1437,7 +1437,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3",
       "provider": "MiniMax",
@@ -1449,7 +1449,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3",
       "provider": "MiniMax",
@@ -1461,7 +1461,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3-Max",
       "provider": "MiniMax",
@@ -1473,7 +1473,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output; Extra reference images +$0.032/img"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3-Max",
       "provider": "MiniMax",
@@ -1485,7 +1485,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output; Extra reference images +$0.032/img"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3-Max",
       "provider": "MiniMax",
@@ -1497,7 +1497,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output; Extra reference images +$0.032/img"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "MiniMax-H3-Max",
       "provider": "MiniMax",
@@ -1509,7 +1509,7 @@
       "notes": "Reference/input video seconds billed at same per-second rate as output; Extra reference images +$0.032/img"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "muse-video-2",
       "provider": "Meta",
@@ -1521,7 +1521,7 @@
       "notes": "Includes toggleable native audio + up to 20 imgs / 5 videos / 5 audios at $0 extra surcharge"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1533,7 +1533,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1545,7 +1545,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1557,7 +1557,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1569,7 +1569,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1581,7 +1581,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0",
       "provider": "Seedance",
@@ -1593,7 +1593,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1605,7 +1605,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1617,7 +1617,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1629,7 +1629,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1641,7 +1641,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1653,7 +1653,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1665,7 +1665,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1677,7 +1677,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-cn",
       "provider": "Seedance-cn",
@@ -1689,7 +1689,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast",
       "provider": "Seedance",
@@ -1701,7 +1701,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast",
       "provider": "Seedance",
@@ -1713,7 +1713,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast",
       "provider": "Seedance",
@@ -1725,7 +1725,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast",
       "provider": "Seedance",
@@ -1737,7 +1737,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast-cn",
       "provider": "Seedance-cn",
@@ -1749,7 +1749,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast-cn",
       "provider": "Seedance-cn",
@@ -1761,7 +1761,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast-cn",
       "provider": "Seedance-cn",
@@ -1773,7 +1773,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-fast-cn",
       "provider": "Seedance-cn",
@@ -1785,7 +1785,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini",
       "provider": "Seedance",
@@ -1797,7 +1797,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini",
       "provider": "Seedance",
@@ -1809,7 +1809,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini",
       "provider": "Seedance",
@@ -1821,7 +1821,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini",
       "provider": "Seedance",
@@ -1833,7 +1833,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini-cn",
       "provider": "Seedance-cn",
@@ -1845,7 +1845,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini-cn",
       "provider": "Seedance-cn",
@@ -1857,7 +1857,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini-cn",
       "provider": "Seedance-cn",
@@ -1869,7 +1869,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.0-mini-cn",
       "provider": "Seedance-cn",
@@ -1881,7 +1881,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1893,7 +1893,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1905,7 +1905,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1917,7 +1917,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1929,7 +1929,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1941,7 +1941,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5",
       "provider": "Seedance",
@@ -1953,7 +1953,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -1965,7 +1965,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -1977,7 +1977,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -1989,7 +1989,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -2001,7 +2001,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -2013,7 +2013,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -2025,7 +2025,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -2037,7 +2037,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-cn",
       "provider": "Seedance-cn",
@@ -2049,7 +2049,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash",
       "provider": "Seedance",
@@ -2061,7 +2061,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash",
       "provider": "Seedance",
@@ -2073,7 +2073,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash",
       "provider": "Seedance",
@@ -2085,7 +2085,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash-cn",
       "provider": "Seedance-cn",
@@ -2097,7 +2097,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash-cn",
       "provider": "Seedance-cn",
@@ -2109,7 +2109,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash-cn",
       "provider": "Seedance-cn",
@@ -2121,7 +2121,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.5-flash-cn",
       "provider": "Seedance-cn",
@@ -2133,7 +2133,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2145,7 +2145,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2157,7 +2157,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2169,7 +2169,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2181,7 +2181,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2193,7 +2193,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6",
       "provider": "Seedance",
@@ -2205,7 +2205,7 @@
       "notes": "4K with reference video starts at $5.16 for 4 seconds. A $5 balance alone is insufficient; native audio included"
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6-flash",
       "provider": "Seedance",
@@ -2217,7 +2217,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6-flash",
       "provider": "Seedance",
@@ -2229,7 +2229,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6-flash",
       "provider": "Seedance",
@@ -2241,7 +2241,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "seedance-2.6-flash",
       "provider": "Seedance",
@@ -2253,7 +2253,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video",
       "provider": "Alibaba",
@@ -2265,7 +2265,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video",
       "provider": "Alibaba",
@@ -2277,7 +2277,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video",
       "provider": "Alibaba",
@@ -2289,7 +2289,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video-prime",
       "provider": "Alibaba",
@@ -2301,7 +2301,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video-prime",
       "provider": "Alibaba",
@@ -2313,7 +2313,7 @@
       "notes": ""
     },
     {
-      "synced_date": "2026-12-31",
+      "synced_date": "2027-01-01",
       "modality": "video",
       "model_id": "wan3.0-video-prime",
       "provider": "Alibaba",
