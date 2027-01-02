@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAtIso": "2027-01-01T14:47:29.071Z",
+  "syncedAtIso": "2027-01-02T13:23:30.973Z",
   "sources": {
     "modelpopPricingApi": "https://modelpop.dev/api/pricing",
     "modelpopLlmsIndex": "https://modelpop.dev/llms.txt",
@@ -15,7 +15,7 @@
   },
   "counts": {
     "modelpopLiveModels": 58,
-    "openRouterLiveModels": 489,
+    "openRouterLiveModels": 491,
     "matchedLiveLlms": 24,
     "allLiveLlms": 25,
     "auditedMediaModels": 25
@@ -1343,7 +1343,7 @@
   "productionReliability": {
     "schema_version": "1.0",
     "window_days": 30,
-    "generated_at": "2027-01-01T14:47:29Z",
+    "generated_at": "2027-01-02T13:23:30Z",
     "cache_ttl_seconds": 300,
     "thresholds": {
       "min_overall_samples": 30,
@@ -1353,29 +1353,29 @@
     },
     "overall": {
       "status": "active",
-      "total_terminal_jobs": 372,
-      "delivered_jobs": 325,
+      "total_terminal_jobs": 374,
+      "delivered_jobs": 327,
       "failed_jobs": 47,
-      "delivery_rate_pct": 87.37,
+      "delivery_rate_pct": 87.43,
       "p50_finish_seconds": 231,
-      "p95_finish_seconds": 577
+      "p95_finish_seconds": 600
     },
     "by_modality": {
       "video": {
         "status": "active",
-        "total_terminal_jobs": 202,
-        "delivered_jobs": 175,
+        "total_terminal_jobs": 205,
+        "delivered_jobs": 178,
         "failed_jobs": 27,
-        "delivery_rate_pct": 86.63,
+        "delivery_rate_pct": 86.83,
         "p50_finish_seconds": 415,
-        "p95_finish_seconds": 618
+        "p95_finish_seconds": 632
       },
       "image": {
         "status": "active",
-        "total_terminal_jobs": 170,
-        "delivered_jobs": 150,
+        "total_terminal_jobs": 169,
+        "delivered_jobs": 149,
         "failed_jobs": 20,
-        "delivery_rate_pct": 88.24,
+        "delivery_rate_pct": 88.17,
         "p50_finish_seconds": 114,
         "p95_finish_seconds": 396
       }
@@ -1418,10 +1418,10 @@
         "model": "muse-video-2",
         "modality": "Video",
         "canonical_url": "https://modelpop.dev/pricing/muse-video-2",
-        "total_terminal_jobs": 24,
-        "delivered_jobs": 20,
+        "total_terminal_jobs": 28,
+        "delivered_jobs": 24,
         "failed_jobs": 4,
-        "delivery_rate_pct": 83.33,
+        "delivery_rate_pct": 85.71,
         "p50_finish_seconds": 261,
         "p95_finish_seconds": 1307
       }
